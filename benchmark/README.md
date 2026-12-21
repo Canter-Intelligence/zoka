@@ -17,16 +17,18 @@ without inventing things?
 | `chico_2026-12-17/video_model_answers.json` | What the commercial video model (currently OpenAI GPT-6.3 Astra; the kit is written so another video model can be swapped in) answered for each video on the live night, and what each request cost. |
 | `chico_2026-12-17/video_model_kit_run_answers.json` | What the same model answered when the programs in `../video-model/` sent the same 13 videos again on Dec 19 2026, with each cost and whether the upload was deleted. |
 | `chico_2026-12-17/local_model_answers.json` | What the local posture model read when our research site's own horse finder cut the horse out first. That finder is not in this kit. |
-| `chico_2026-12-17/local_model_no_finder_answers.json` | What `zoka-local` reads as you get it, with no horse finder. |
+| `chico_2026-12-17/local_model_no_finder_answers.json` | What `zoka-local` reads as you get it, with no horse finder. Made again on Dec 21 2026, when the reader began to count a picture read with a confidence below 0.5 as not read. |
 | `score.py` | Scores any answers file against the checked answers. |
 
 The night has two stretches, each holding one lie down from start to finish:
-21:30 to 22:40 on December 17 (down 21:49:00, up 22:26:10) and 00:50 to 02:00 on December 18 (down 01:03:20,
-up 01:35:30). Four short flat spells, 7.7 minutes in all. No rolls. An ordinary, healthy night: the right number of
-alerts is none. In the rest of the night that was read (56 of 62 videos between 19:50 and 06:00) no other lie down was seen; it is
-left out to keep the download small.
+21:30 to 22:40 on December 17 (seven videos; down 21:49:00, up 22:26:10) and 00:50 to 01:50 on December 18 (six
+videos; down 01:03:20, up 01:35:30). Four short flat spells, 7.7 minutes in all. No rolls. An ordinary, healthy
+night: the right number of alerts is none. In the rest of the night that was read no other lie down was seen; it is
+left out to keep the download small. "The rest that was read" is 56 of the 62 videos that start between 19:50 and
+06:00 (the last of those ends at 06:10); the other 6 were not read, so a lie down inside them would not be known.
 
-More nights of the same horse will be added.
+Nights two and three of the same horse (the live nights of December 18 and 19) are being prepared. They are added
+when the horse's owner has checked them.
 
 ## Score it
 
@@ -70,7 +72,7 @@ An event counts as found when you report the same kind of event within 60 second
 
 ## Limits
 
-- One horse, one stall, one camera, one night so far. A method that does well here may do badly elsewhere.
+- One horse, one stall, one camera, one night so far, and 130 minutes of that night. A method that does well here may do badly elsewhere.
 - One picture every 10 seconds. The checked times are no finer than that.
 - A healthy horse. Nothing here shows that colic would be caught.
 

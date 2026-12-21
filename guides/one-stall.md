@@ -1,15 +1,17 @@
 # Watch your own horse at night: one stall
 
 This guide is for a horse owner, not an engineer. It takes you from nothing to a computer in your barn that keeps a
-picture of your horse every 10 seconds through the night, tells you in the morning when the horse lay down and got
-up, and shows you a current picture on your phone with one tap.
+picture of your horse every 10 seconds through the night, shows you a current picture on your phone with one tap,
+and writes a morning summary of what it read.
 
-**Be clear about what you are getting.** This is a research tool, not a substitute for barn checks or a
-veterinarian. The free local model still falls short on real overnight video and is being improved: on our test
-night it would have sent three alerts when nothing was wrong (the numbers are in `../zoka-local/README.md`). Until
-that is fixed, treat the local path as a way to see your horse and to read the morning summary, and do not rely on
-its alerts. The optional upgrade in step 10 reads nights far better, costs money, and sends pictures off your
-property.
+**Be clear about what you are getting.** This is an evolving monitoring tool, not a substitute for barn checks or a
+veterinarian. The free local model still falls short on real overnight video and is being improved. On our test
+night it missed the start and the end of one of the horse's two lie downs, read lie downs and get ups that did not
+happen, and would have sent three alerts when nothing was wrong (the numbers are in `../zoka-local/README.md`). It
+never reports a roll, and it does not know what is usual for your horse. Until that is better, treat the local path
+as a way to see your horse, read its morning summary as a rough guide and not as a record of the night, and do not
+rely on its alerts. The optional upgrade in step 10 reads nights far better, costs money, and sends pictures off
+your property.
 
 **What has been tested.** These steps were run on a Mac, with a recorded video standing in for the camera. They have
 not yet been run on a Jetson or another Linux computer, or by someone outside the project. Lines that are not yet
@@ -27,7 +29,8 @@ A camera needs power and a network connection at the stall. There are three ways
 
 - **An outlet near the stall.** A Wi-Fi camera plugs into it and reaches the barn computer over Wi-Fi.
 - **A network cable run to the stall.** A PoE camera ("power over Ethernet") takes both power and network from that
-  one cable.
+  one cable. The other end of the cable must then be plugged into a network switch that supplies PoE, or into a small
+  PoE injector; an ordinary router socket gives the camera no power.
 - **A wireless link from the barn computer to the stall.** The barn computer, or a small wireless access point
   beside it, sits close enough to give the camera its own Wi-Fi. The camera still needs power where it hangs.
 
@@ -36,13 +39,19 @@ permit, and often a licensed electrician. The rules differ from place to place, 
 before you start. The author worked through the rules of Oregon and of Clackamas County.
 
 Look at your own stall before you choose a camera: where is the nearest outlet, and can the horse reach anything
-between it and the camera?
+between it and the camera? Think of the next stall too: the horse there must not reach the cable either.
+
+A barn is dusty, damp and full of bedding and hay, and a barn fire is the worst thing that can happen in one. Do not
+run the camera for months from an extension cord or a power strip lying in the aisle: an extension cord is for a
+trial, not for a permanent setup. Keep power adapters and spare loops of cable off the floor, away from bedding, hay
+and cobwebs, and out of reach of horses. Use equipment made for damp and dusty places, or put it in a closed box.
+If you are not sure, ask an electrician.
 
 ## 1. What you need
 
 | | |
 |---|---|
-| A camera | Any network camera that sees in the dark (infrared) and offers an "RTSP stream". Most wired security cameras do; many small battery or doorbell cameras do not. Check the maker's manual for the word RTSP before you buy. |
+| A camera | Any network camera that sees in the dark (infrared) and offers a standard "RTSP" video stream. Most wired models from TP-Link Tapo, Reolink, Amcrest, Hikvision and Dahua do. These do not: cloud-only cameras such as Ring and Blink; Tapo battery models; Reolink battery models, which need the maker's hub; and Amcrest Smart Home ("ASH") models. Makers change their models, so check the manual of the exact model for the word RTSP before you buy. We have run this kit's software with a recorded video only, not yet with each of these makes. |
 | A place to mount it | High in a corner of the stall, looking down, so the whole floor is in view. The horse must not be able to reach it or its cable. |
 | A small computer that stays on | A Mac or a Linux computer made in the last few years. It sits on the same network as the camera. |
 | A phone | For the picture page, and for alerts if you want them. |
@@ -119,13 +128,18 @@ path in the Terminal shows a `\` before a space, leave the `\` out between the q
 never read or kept.
 
 The kit plays the video again and again as if it were a live camera, so the picture page shows a moving picture
-and the readings repeat. Messages that arrive during such a trial mean nothing.
+and the readings repeat. So that such a trial can never be taken for a real watch, the kit marks it everywhere:
+every message begins with the word TEST, the horse's card on the picture page says TEST, and the trial keeps its
+pictures and answers in a folder of its own (`zoka-local/run-recorded-video/`), apart from the real watch. Messages
+that arrive during such a trial mean nothing. Step 8 (starting by itself) refuses to run while a video file is on
+the `camera_address` line.
 
 The watch reads only between `night_start` and `night_end`. To see it read during the day, set those two lines for
 now to hours that include the present time, for example `13:00` and `17:00` in the afternoon. The first reading
 appears 10 to 20 minutes after the watch starts.
 
-When your camera is mounted, put its address on the same line, set the hours back, and start the watch again.
+When your camera is mounted, put its address on the same line, set the hours back, and start the watch again. The
+real watch starts clean: nothing from the trial is carried over. You can delete `zoka-local/run-recorded-video/`.
 
 ## 5. Mount the camera and find its address
 
@@ -150,7 +164,7 @@ second pair of quote marks. Keep every quote mark and every comma where it is.
 | `horse_id` | Leave it as `horse1`. |
 | `camera_address` | The RTSP address, without user name and password. |
 | `camera_user`, `camera_password` | The camera's user name and password. This file stays on your computer. Do not share it or post it. |
-| `night_start`, `night_end` | When to watch, on the computer's clock. `20:00` and `07:00` to begin with. |
+| `night_start`, `night_end` | When to watch, on the computer's clock. `20:00` and `07:00` to begin with. Each must be on a 10 minute mark (`20:00`, `20:10`, not `20:07`), because the night is read in 10 minute pieces. |
 | `ntfy_topic` | Leave empty for now. Step 9. |
 
 Leave the other lines as they are. Save the file. Then check:
@@ -183,6 +197,23 @@ In a second terminal window:
 If the Mac asks whether Python may accept incoming network connections, choose **Allow**. Without that, your phone
 cannot open the page.
 
+**Who can see the picture page.** The page has no login. Anyone on the same network as the barn computer can open
+it and see the pictures, your horse's name and your notes. On a barn Wi-Fi shared with boarders, staff or guests,
+that is all of them. Nobody outside that network can; this kit does not open anything to the internet. To keep the
+page to yourself, do one of these:
+
+- Run it only on a network that is yours alone (your own router, or a separate network for the camera and the barn
+  computer), not on a shared or guest Wi-Fi.
+- If you use a private network app such as Tailscale or WireGuard, add `--address` and the address the barn computer
+  has in that app to the end of the `serve.py` line. The page then answers only to your own devices, and you can
+  also open it when you are away.
+- Add `--address 127.0.0.1` to the end of the line. The page then answers only on the barn computer itself.
+- Leave the second window out. The watch and the phone messages work without the page.
+
+The same goes for the camera: this kit sends no picture anywhere, but many cameras can send pictures to their
+maker's own app or cloud service. This kit can neither see nor stop that. If you do not want it, turn it off in the
+camera's own settings.
+
 It prints an address. Open it on your phone while the phone is on the same Wi-Fi. Your horse is already on the
 page: the page takes the name from the settings you filled in, and there is nothing else to set up. Tap your horse
 and add that page to your phone's home screen; from then on, one tap shows the current picture.
@@ -193,13 +224,20 @@ picture is live all day, and the watch reads the horse only between `night_start
 appears 10 to 20 minutes after the start hour.
 
 Leave both windows open. The watch keeps the last 24 hours of pictures and deletes older ones. It never records
-sound.
+sound. If the computer's disk is nearly full, the watch says so in a message.
+
+One more thing to know about the camera password: while the watch runs, the camera address with its password can be
+seen in the computer's list of running programs by anyone else who has an account on that computer. Use a computer
+that only you log in to.
 
 ## 8. Have it start by itself
 
 As set up in step 7, the watch stops when you close its window, when the computer restarts, and after a power cut.
 On a Mac, one line makes the watch and the picture page start by themselves every time you log in, and start again
 if they ever stop:
+
+First stop the two programs of step 7: click into each of the two terminal windows and press Ctrl-C. Otherwise two
+watches would run at once. Then:
 
 ```
 .venv/bin/python shared/autostart.py on
@@ -238,28 +276,41 @@ On Linux, use a systemd service; we have not yet written or tested steps for tha
 2. Think of a long topic name that nobody could guess, for example a few unrelated words and numbers run together.
    Anyone who knows the name can read your messages, so treat it like a password.
 3. In the app, subscribe to that topic. Put the same name between the quote marks of the `ntfy_topic` line in `zoka-local/settings.json`. Stop the watch
-   with Ctrl-C and start it again.
+   with Ctrl-C and start it again. If the watch starts by itself (step 8), there is no window to press Ctrl-C in:
+   type the `on` line of step 8 again.
 
 You will get a morning summary every day, and an alert when a rule is met. The summary comes shortly after
-`night_end`. **If you have no morning message by 8 AM, the watch is not running:** go and look at the computer.
+`night_end`. **If you have no morning message by 8 AM, the watch is not running, or its messages are not getting
+through:** go and look at the computer. (8 AM is for a night that ends at 07:00. The message itself always names the
+hour: one hour after your `night_end`.)
+
+Three things to know about messages:
+
+- **They are not instant.** The night is read in 10 minute pieces, so an alert reaches you up to about 12 minutes
+  after the thing it is about, and sometimes 10 minutes later than that.
+- **They need the internet.** A message that cannot be sent is kept and tried again every few minutes for 24 hours;
+  when it arrives late it begins with the word DELAYED and the time it was written. During a power cut or an
+  internet failure at the barn nothing can reach you, including the warning about the failure. That is what the
+  morning message is for.
+- **Try it once.** After the first night, check that the morning summary arrived on your phone.
 
 | Alert | When |
 |---|---|
 | Down | Down more than 2 hours in a row |
 | Flat | Lying flat more than 30 minutes in a row |
-| Down and up twice | Down, up and down again within 30 minutes |
-| The watch is down | Nothing could be read for about 40 minutes |
+| Down, up and down again | Down, up and down again within 30 minutes |
+| The watch is down | Nothing could be read for about 40 minutes: no pictures, a camera frozen on one picture, or pictures the model could not read |
 
-An alert means "go and look", nothing more. With the local model as it is today, expect false alerts, mostly "down
-and up twice". Only the text of a message goes through the ntfy service; no picture does.
+An alert means "go and look", nothing more. With the local model as it is today, expect false alerts, mostly "down,
+up and down again". Only the text of a message goes through the ntfy service; no picture does.
 
 ## 10. The optional upgrade
 
 `../video-model/` reads the same pictures with a commercial video model. It read our checked
-nights closely, with one known kind of mistake: a blanketed horse standing still for 10 minutes is sometimes read as lying
-(4 times that we know of; none led to an alert). It costs roughly 4 US dollars for one horse for one night, and one small
+nights closely, with one known kind of mistake: a standing horse in a blanket is sometimes read as lying
+(7 times that we know of; none led to an alert). It costs about 4 to 6 US dollars for one horse for one night, and one small
 picture every 10 seconds leaves your property. You need your own account and your own key with the provider, which is
-currently OpenAI. Read
+currently OpenAI. It does not start by itself after a restart. Read
 `../video-model/README.md` before you decide. You run one or the other on a camera, not both.
 
 ## When something is wrong
@@ -274,12 +325,16 @@ currently OpenAI. Read
 | The card on the picture page says "Not read yet" | It is before the start hour, or the watch started less than 20 minutes ago. Step 7. |
 | The card on the picture page says "No new picture for ... minutes" in red | The camera or the watch has stopped. Look at the terminal window of the watch; run the `--check` line of step 6 again. |
 | No morning message by 8 AM | The watch is not running. Is the computer on and logged in? Then step 8: the `status` line, and the `on` line again. |
-| The summary says few windows were read | The camera stream is dropping. A network cable is steadier than Wi-Fi. |
+| The summary says few windows were read | Most often the camera stream is dropping; a network cable is steadier than Wi-Fi. It can also mean pictures the model could not read (a dark or blocked view), or, with the optional upgrade, that the spending limit stopped the night. The terminal window of the watch, or `Library/Logs/zoka-watch.log` in your home folder, says which. |
+| `night_start must be on a 10 minute mark` | Step 6: use times such as `20:00` or `20:10`. |
+| A message that begins with TEST | A video file is on the `camera_address` line (step 4). Put the camera's address there. |
+| A message that begins with DELAYED | It could not be sent when it was written, because the internet was down at the barn. |
 | The phone cannot open the picture page | The phone must be on the same Wi-Fi as the computer. Seeing the page from elsewhere needs a private network of your own choosing; this kit does not open anything to the internet. |
 
 ## What this does not do
 
 - It does not replace walking through the barn.
 - It does not know what is normal for your horse.
+- The local model does not report rolls, and without a horse finder it cannot tell an empty stall from a horse.
 - It sees one picture every 10 seconds. Something that begins and ends between two pictures is not seen.
 - It has never been shown to catch colic. Every night it has been tested on was a healthy night.

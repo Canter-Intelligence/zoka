@@ -41,6 +41,11 @@ share.
 .venv/bin/python zoka-local/watch.py --settings zoka-local/stall4.json
 ```
 
+On a Mac, type `caffeinate -i` and a space in front of each line, so the computer does not go to sleep. If you set
+up step 8 of the one stall guide (starting by itself), turn it off first with `.venv/bin/python shared/autostart.py
+off`: it starts one watch from `zoka-local/settings.json`, which would run beside these four. Then move
+`zoka-local/settings.json` out of that folder or delete it, or its horse shows on the picture page as a fifth card.
+
 **One picture page.** Start `horse-page/serve.py` once. It finds the four settings files by itself and shows the
 four horses; there is nothing to list by hand.
 
@@ -54,7 +59,7 @@ restart that watch, or the morning summary will carry the wrong name.
 
 ## If you use the optional upgrade
 
-The cost is for each horse: four horses are roughly four times 4 US dollars a night. The spending limit in each
+The cost is for each horse: four horses are four times about 4 to 6 US dollars a night. The spending limit in each
 settings file is also for each horse.
 
 ## The network

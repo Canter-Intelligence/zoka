@@ -5,7 +5,7 @@ DRAFT. Three nights are given as times only; their horses are called Horse A, Ho
 ## What worked
 
 - **Single pictures.** On a fixed test set of 110 labelled pictures that the model never trained on, the local posture model went from 90.9 percent correct to 99.1 percent over four versions.
-- **The commercial video model on whole nights.** The model is currently OpenAI GPT-6.3 Astra; the kit is written so another video model can be swapped in. Given one picture every 10 seconds, it found every lie down and every get up in the parts of three nights that a person had checked, each within a minute and most within 10 seconds (tables below).
+- **The commercial video model on whole nights.** The model is currently OpenAI GPT-6.3 Astra; the kit is written so another video model can be swapped in. Given one picture every 10 seconds, it found every lie down and every get up in the parts of three nights that a person had checked, each within a minute and most within 10 seconds (tables below). One of those get ups was not reported as an event; it was read from the posture at the start of the next recording.
 - **Few alerts.** Replayed over those three nights and one more, the alert rules in this kit would have sent nothing. All four nights were ordinary, healthy nights.
 - **A picture feed instead of video.** Taking one small picture every 10 seconds from the camera is light enough to run beside the rest of the barn software.
 
@@ -13,9 +13,12 @@ DRAFT. Three nights are given as times only; their horses are called Horse A, Ho
 
 - **The local model on real overnight video.** It works well on single pictures but still falls short on real overnight video (for example a horse at the back wall, or a dog read as a horse). We are still working to improve it. The first scores on a real night are in the section on the benchmark night below.
 - **Finding the horse from above.** The posture model needs the horse cut out of the picture first. The freely available general purpose finders found the horse in none of the 780 pictures of the benchmark night. Our research site's own finder does much better but is not in this kit (see `../LICENSES.md`), and it still lost a standing horse at the wall in 42 of 60 pictures of one stretch. Without any finder, one lie down is read as several, and that sets off alerts.
-- **The commercial model makes one kind of mistake we know of: a blanketed horse standing still is read as lying for a whole 10 minute recording.** We have seen it four times. On the night of Horse B, once, with the horse asleep on his feet and seen from behind. And on Dec 19 2026, when this kit sent the 13 benchmark videos to the provider four times, in 3 of the 52 readings: the 21:30 video was read as lying in two runs and correctly in two (and correctly on the live night), and the 00:50 video was read as lying flat in one run. In all of them Chico stands at the wall in his blanket. None led to an alert. The alert rules set such a recording aside when the recordings before and after it show the horse standing, or, for the first recording of a night, when the next one starts with the horse standing.
+- **The commercial model makes one kind of mistake we know of: a standing horse in a blanket is read as lying.** We have seen it seven times, and none led to an alert.
+  - Six times a horse standing still was read as lying for a whole 10 minute recording. Once on the night of Horse B, with the horse asleep on his feet and seen from behind. Three times on Dec 19 2026, when this kit sent the 13 benchmark videos to the provider four times: of the 52 readings, the 21:30 video was read as lying in two runs and correctly in two (and correctly on the live night), and the 00:50 video was read as lying flat in one run. And twice on Chico's live night of December 19 (21:50 and 22:20). The alert rules set such a recording aside when the recordings before and after it show the horse standing, or, for the first recording of a night, when the next one starts with the horse standing; and they hold it back for one recording before it may send anything.
+  - Once, on Chico's live night of December 18 (20:09), he stood with his head down in the hay and the model reported a lie down, with a confidence of 0.98. The two recordings after it were not read, so nothing corrected it that night. The rules have no safeguard for this one: had he then been read getting up and lying down again within 30 minutes, an alert would have gone out.
+  - Separately from that kind of mistake, one of the 52 readings placed a get up 10 seconds late.
 - **Events at the end of a recording.** On the night of Horse C the get up fell 3 seconds before the end of a recording and was not reported as an event. The posture at the start of the next recording showed it. The rules now count it.
-- **Gaps.** On the first live night, 6 of 62 recordings were not read: a short network loss, and safeguards of our own that stopped the pictures when they did not need to. Those safeguards are changed.
+- **Gaps.** On the first live night, 6 of the 62 recordings that start between 19:50 and 06:00 were not read: a short network loss, and safeguards of our own that stopped the pictures when they did not need to. Those safeguards are changed.
 - **A fixed crop is not a substitute for a horse finder.** We also tried giving the posture model a fixed rectangle around the stall floor in place of a finder: on the benchmark night it found all four lie downs and get ups but still invented events and alerts. The result changed with a 40 pixel shift of the rectangle.
 - **Small numbers.** Parts of three checked nights and one live night are not enough to say how often it is wrong. No sick horse was in any of them, so nothing here shows that colic would be caught.
 
@@ -87,8 +90,16 @@ The second row is the programs in `../video-model/` sending the same 13 videos t
 
 The row is one run of four. All four found the four events (one get up 10 seconds off in one run) and none would have sent an alert. Flat minutes read were 7.5, 7.5, 7.7 and 7.3. For each of the 13 videos, the number of runs that gave the same postures and events: 4 of 4 for ten videos, 3 of 4 for two (00:50, read once as lying flat; 22:20, the get up placed 10 seconds later once), and 2 of 4 for one (21:30). The four runs cost 4.39 US dollars together.
 
-`python3 benchmark/score.py chico_2026-12-17` prints these numbers from the files in the kit.
+The last row changed on Dec 21 2026. The local reader now counts a picture as not read when the posture model gives its answer a confidence below 0.5; before that change the same row read 2, 10, 10.2 and 4.
+
+`python3 benchmark/score.py chico_2026-12-17` prints the four rows of the table from the files in the kit.
+
+## What you can check from this kit, and what you cannot
+
+You can check: the four rows of the benchmark table, the cost of the first kit run (add up `cost_usd` in `video_model_kit_run_answers.json`), that its 13 uploads were recorded as deleted, and every rule and safeguard through the self tests.
+
+You cannot check from this kit, because the records are not in it: the three checked nights of Horses A, B and C (times only, above); the scores on single pictures and the test sets behind them; runs two to four of the four kit runs and their cost; the trial of the added prompt sentence; the two live nights of December 18 and 19; the replay over earlier nights; and the comparison of horse finders. Those rest on our own records. Nights two and three of the benchmark are being prepared so that more of this can be checked.
 
 ## Cost of the commercial model
 
-About 5 to 8 US cents for each 10 minute recording. The first live night for one horse cost 3.67 US dollars for 56 recordings.
+Between 5 and 11 US cents for each 10 minute recording. Three live nights of one horse cost 3.67, 4.40 and 4.43 US dollars for 56, 62 and 67 recordings read (about 6.6 cents each). The four kit runs of the benchmark videos cost 4.39 US dollars for 52 recordings (about 8.4 cents each). For 66 recordings, 20:00 to 07:00, that is 4 to 6 US dollars for one horse for one night. The whole of a live night cannot be added up from this kit, which holds 13 of its recordings.

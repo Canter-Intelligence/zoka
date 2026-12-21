@@ -11,7 +11,7 @@ the honest state of it, not a finished product. The numbers are below.
 | File | What it does |
 |---|---|
 | `watch.py` | The night watch. Keeps one picture every 10 seconds, reads each 10 minutes, sends alerts, writes a morning summary, feeds the horse page. |
-| `reader.py` | Reads one picture: finds the horse if a horse finder is set, cuts it out, asks the posture model. |
+| `reader.py` | Reads one picture: finds the horse if a horse finder is set, cuts it out, asks the posture model. A picture counts as not read when it is blank, when the finder sees no horse, or when the posture model gives its answer a confidence below 0.5. |
 | `weights/zoka_posture.onnx` | The posture model. It has its own license, AGPL-3.0; see `weights/README.md`. |
 | `settings.example.json` | Copy to `settings.json` and fill in. |
 | `requirements.txt` | The three Python packages needed: ONNX Runtime, NumPy and Pillow. |
@@ -46,7 +46,17 @@ One night of one horse is in `../benchmark/`. The horse's owner confirmed every 
 
 Read the middle row carefully: **as you get it, this folder would have woken you three times on an ordinary night.**
 The posture model was trained on pictures of a horse already cut out of the stall. Given the whole stall it reads a
-lying horse as lying only part of the time, so one lie down turns into several.
+lying horse as lying only part of the time, so one lie down turns into several. On this night it also missed the
+start and the end of the first lie down altogether, so its morning summary was wrong about when the horse lay down
+and got up.
+
+**It cannot tell an empty stall from a horse.** Without a horse finder nothing checks that a horse is in the
+picture: the posture model answers standing, on the chest or flat for whatever it is shown. Two things are caught. A
+picture the model is unsure of (confidence below 0.5) counts as not read, and so does a blank picture from a covered
+or dark lens; when most pictures of a 10 minute window are like that, the window counts as not read. A camera that
+has frozen on one picture is caught too. A clear view of an empty stall is not caught. The limit of 0.5 is a setting
+(`"posture_min_confidence"`): on the benchmark night a higher limit sent fewer false alerts and read fewer windows
+(0.6: one alert, one window of 13 not read; 0.7: no alert, four not read, and only one of the four events found).
 
 The last row shows what the same posture model does when a horse finder cuts the horse out first. That finder is the
 one our research site runs. It is not in this kit, because it was trained on a public dataset whose terms we have not
@@ -54,8 +64,8 @@ finished checking. Even with it, the flat lying time is read at about twice what
 with the horse standing at the wall went unread because the finder lost the horse in 42 of 60 pictures. We also tried
 the freely available general purpose finders: from this camera height they found the horse in none of 780 pictures.
 
-So, today: use this folder to try the idea, to get the picture page and the morning summary, and to help improve it.
-Do not rely on its alerts. An openly licensed horse finder for the view from above is the next piece of work.
+So, today: use this folder to try the idea, to get the picture page, and to help improve it. Read its morning summary
+as a rough guide, not as a record of the night. Do not rely on its alerts. An openly licensed horse finder for the view from above is the next piece of work.
 
 ## If you have a horse finder
 
@@ -68,6 +78,9 @@ give). `reader.py` then cuts the horse out before the posture model sees it.
 - It never records or keeps sound.
 - It never reports a roll. It reads single pictures 10 seconds apart; a roll is a movement.
 - It does not know your horse. The same limits apply to every horse.
-- It keeps the pictures of the last 24 hours and then deletes them.
+- It keeps the pictures of the last 24 hours and then deletes them. The newest picture on the horse page and the
+  folders of trials (`run-trial/`, `run-recorded-video/`) stay until you delete them.
+- It does not hide the camera password from other people who use the same computer: while the watch runs, the camera
+  address with its password can be seen in the computer's list of running programs.
 
 It is a research tool, not a substitute for barn checks or a veterinarian.
