@@ -35,11 +35,15 @@
 <p class="up"><a href="/research/">All research</a></p>
 
 <h1>Zoka: watching a horse overnight, and telling someone when it matters</h1>
-<p class="sub">An open research project from Canter Intelligence. Updated December 21, 2026; builds on the Zoka technical paper, version 1.2, of September 2026.</p>
+<p class="sub">An open research project from Canter Intelligence. Updated December 21, 2026.</p>
 
-<p>Colic is one of the leading causes of death in horses, and it is still found almost entirely by someone happening to look at the right stall at the right moment. Zoka began after exactly that: two people at one barn, Zoe and Beka, caught a colic episode in time because they looked. The project is named for them. Its aim is to catch what a person watching all night would catch, when nobody is watching.</p>
+<p>Colic is one of the leading causes of death in horses, and today it is caught almost entirely by someone happening to look at the right stall at the right moment.</p>
 
-<p>This page says what we built, what we measured, where it falls short, and what we are releasing so that any horse owner can try it on their own horse.</p>
+<p>Zoka is named for Zoe and Beka, who caught and treated a colic episode in Roman, the author's horse. That catch is the whole design goal: a tireless extra set of eyes on the stall, all night long, that comes to know each horse well enough to notice when something is off, before it becomes an emergency.</p>
+
+<p>An overnight watch asks nothing of barn staff and changes nothing about how a barn already runs. A camera alone shows a live picture. What matters is turning a night of pictures into something an owner can act on: when the horse lay down, whether it lay flat in the deep sleep a horse reaches only when it feels safe, when it got up, and whether that night was normal for that horse.</p>
+
+<p>We are sharing what we built and what we learned, including what did not work, so that other owners, barns, veterinarians and builders can start where we are now instead of where we began.</p>
 
 <p class="buttons">
 <a href="https://github.com/Canter-Intelligence/zoka/blob/main/guides/one-stall.md">Read the guide</a>
@@ -83,6 +87,7 @@
 <li><strong>Alerts can be rare.</strong> Replayed silently over 38 nights and 266 horse-nights, the first alert rules would have fired three times.</li>
 <li><strong>A blind camera is not a quiet horse.</strong> When the barn computer lost power for nine hours, the system reported "camera dark", not seven horses refusing to lie down. A heartbeat from each camera makes that difference.</li>
 <li><strong>Stalls are not horses.</strong> When a different horse moved into a watched stall, its nights began to count toward the absent horse's history. The record now follows the horse, not the stall.</li>
+<li><strong>Power and connectivity, not the model, decide which horse is watched.</strong> A camera needs power and a network connection at the stall, and the barn needs internet for alerts to reach a phone. A wireless setup, with the barn computer and a wireless link near the stall (see the guide), now makes this much easier.</li>
 <li><strong>Dogs.</strong> Barn dogs that came into stalls to eat grain were read as horses, because the detector had only ever been shown horses and riders.</li>
 </ul>
 

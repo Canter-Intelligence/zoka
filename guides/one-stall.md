@@ -15,6 +15,29 @@ property.
 not yet been run on a Jetson or another Linux computer, or by someone outside the project. Lines that are not yet
 tested say so.
 
+## Before you buy anything: power and connectivity
+
+Settle this first. It took the author longer than the software did.
+
+The barn needs internet for messages to reach your phone and for the optional upgrade. Many barns have none. Options
+include satellite internet such as Starlink, a cellular router, or an existing broadband line. Without internet, the
+watch and the picture page still work on the barn's own Wi-Fi, but nothing reaches your phone away from the barn.
+
+A camera needs power and a network connection at the stall. There are three ways to get them there:
+
+- **An outlet near the stall.** A Wi-Fi camera plugs into it and reaches the barn computer over Wi-Fi.
+- **A network cable run to the stall.** A PoE camera ("power over Ethernet") takes both power and network from that
+  one cable.
+- **A wireless link from the barn computer to the stall.** The barn computer, or a small wireless access point
+  beside it, sits close enough to give the camera its own Wi-Fi. The camera still needs power where it hangs.
+
+Many barns have no outlet near the stalls. Adding outlets or running cable in a barn usually needs an electrical
+permit, and often a licensed electrician. The rules differ from place to place, so check with your state and county
+before you start. The author worked through the rules of Oregon and of Clackamas County.
+
+Look at your own stall before you choose a camera: where is the nearest outlet, and can the horse reach anything
+between it and the camera?
+
 ## 1. What you need
 
 | | |
