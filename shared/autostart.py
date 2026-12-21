@@ -75,6 +75,8 @@ def on():
     sys.path.insert(0, str(HERE)); import night
     s = night.load_settings(KIT / "zoka-local" / "settings.json")
     if night.camera_missing(s): sys.exit(night.camera_missing(s) + "\nFill in zoka-local/settings.json first (step 6 of the guide).")
+    if night.stand_in(s): sys.exit("camera_address in zoka-local/settings.json names a recorded video, not a camera. That is for trying things out (step 4 of the guide).\n"
+                                   "A watch that starts by itself is for a real camera: put the camera's address there first (step 6), then run this again.")
     ffmpeg = shutil.which("ffmpeg")
     if not ffmpeg: sys.exit("ffmpeg is not installed (see the guide, step 2)")
     if not (KIT / ".venv").exists() or KIT / ".venv" not in Path(sys.executable).parents: sys.exit("Start this with the kit's own Python, as the guide shows:  .venv/bin/python shared/autostart.py on")

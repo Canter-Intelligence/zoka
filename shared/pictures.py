@@ -9,7 +9,7 @@ Needs: ffmpeg on the PATH, and pillow.
 
   python3 pictures.py --selftest
 """
-import datetime as dt, re, shutil, subprocess, sys, tempfile
+import datetime as dt, hashlib, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 SIZE = (768, 432)
@@ -25,6 +25,23 @@ def ffmpeg():
     return f
 
 
+def redact(text, url=""):
+    """Text from ffmpeg with the camera address, and any user name and password inside an address, taken out. Whatever is
+    printed ends up in a log file, and a log file gets shared when something goes wrong."""
+    text = str(text)
+    if url: text = text.replace(url, "the camera address")
+    return re.sub(r"([a-z][a-z0-9+.-]*://)[^\s/@]*@", r"\1...@", text, flags=re.I)
+
+
+def distinct(pictures):
+    """How many really different pictures a window holds. A camera that has frozen, or a stream that repeats its last
+    picture, gives the same picture again and again under new clock times."""
+    seen = {}
+    for _, p in pictures:
+        if p not in seen: seen[p] = hashlib.sha1(Path(p).read_bytes()).hexdigest()
+    return len(set(seen.values()))
+
+
 def camera_command(url, outdir):
     """The one long running ffmpeg that keeps a picture every 10 seconds from a camera stream. No sound (-an)."""
     src = ["-rtsp_transport", "tcp", "-i", url] if "://" in url else ["-re", "-stream_loop", "-1", "-threads", "1", "-i", url]      # a file path: a recorded video played again and again at its own speed, for trying things out
@@ -37,7 +54,7 @@ def one_picture(url, dst):
     src = ["-rtsp_transport", "tcp", "-i", url] if "://" in url else ["-i", url]
     try: r = subprocess.run([ffmpeg(), "-nostdin", "-loglevel", "error", "-y", *src, "-an", "-frames:v", "1", "-vf", f"scale={SIZE[0]}:{SIZE[1]}", "-q:v", "3", "-update", "1", str(dst)], capture_output=True, text=True, timeout=40)
     except subprocess.TimeoutExpired: return "no answer from the camera within 40 seconds"
-    if r.returncode or not Path(dst).exists(): return (r.stderr.strip().splitlines() or ["no picture came back"])[-1].replace(url, "the camera address")[:200]
+    if r.returncode or not Path(dst).exists(): return redact((r.stderr.strip().splitlines() or ["no picture came back"])[-1], url)[:200]
     return ""
 
 
@@ -56,7 +73,7 @@ def from_video(video, start, outdir):
                             "-vf", f"fps=1/{STEP_S}:start_time=0,scale={SIZE[0]}:{SIZE[1]}", "-q:v", "3", str(tmp / "f_%05d.jpg")],
                            capture_output=True, text=True)
         frames = sorted(tmp.glob("f_*.jpg"))
-        if r.returncode or not frames: sys.exit("could not read the video: " + r.stderr[-300:])
+        if r.returncode or not frames: raise RuntimeError("could not read the video: " + redact(r.stderr[-300:], str(video)))
         out = []
         for k, f in enumerate(frames):
             p = outdir / f"p_{start + dt.timedelta(seconds=STEP_S * k):%Y%m%d_%H%M%S}.jpg"
@@ -121,11 +138,11 @@ def make_video(pictures, dst):
         r = subprocess.run([ffmpeg(), "-nostdin", "-loglevel", "error", "-y", "-framerate", f"1/{STEP_S}", "-i", str(tmp / "f_%05d.jpg"), "-an",
                             "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-pix_fmt", "yuv420p", "-r", f"1/{STEP_S}",
                             "-map_metadata", "-1", "-movflags", "+faststart", str(dst)], capture_output=True, text=True)
-        if r.returncode: sys.exit("could not write the video: " + r.stderr[-300:])
+        if r.returncode: raise RuntimeError("could not write the video: " + r.stderr[-300:])
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     info = probe(dst)
-    if info["sound"]: sys.exit("the video has a sound track: stopping")
+    if info["sound"]: dst.unlink(); raise RuntimeError("the video has a sound track; it was deleted and is not sent")
     return info
 
 
@@ -155,6 +172,7 @@ def selftest():
         check("60 slots, 3 of them empty", len(slots) == 60 and sum(1 for _, p in slots if p is None) == 3)
         pics, n = filled(slots)
         check("the 3 missing pictures are filled with the picture before", pics is not None and n == 3 and pics[5][1] == pics[4][1] and pics[6][1] == pics[4][1])
+        check("a frozen view is seen: 60 clock times, one picture", distinct([(t0, pics[0][1])] * 60) == 1 and distinct(pics) == 57)
         check("a window that crosses midnight keeps its pictures", window_start(t0 + dt.timedelta(minutes=9, seconds=59)) == t0 and slots[59][1] is not None)
         info = make_video(pics, td / "w.mp4")
         check("the video has 60 frames, 600 seconds, no sound", info["frames"] == 60 and abs(info["seconds"] - 600) < 1 and not info["sound"])
@@ -163,6 +181,7 @@ def selftest():
         for _, p in slots[10:25]:
             if p: p.unlink()
         check("15 missing pictures: the window is not used", filled(window_pictures(td, t0))[0] is None)
+        check("a camera address with a user name and password is taken out of anything printed", "made-up-word" not in redact("rtsp://someone:made-up-word@192.0.2.20:554/s: Connection refused") and "someone" not in redact("x rtsp://someone:made-up-word@192.0.2.20/s", "rtsp://someone:made-up-word@192.0.2.20/s"))
         cmd = camera_command("rtsp://camera.example/stream", td)
         check("the camera command drops the sound and takes one picture every 10 seconds", "-an" in cmd and "fps=1/10,scale=768:432" in cmd)
     finally:

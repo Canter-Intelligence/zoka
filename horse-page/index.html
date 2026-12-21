@@ -28,7 +28,10 @@
   #one .note, #one .stall { color: #cfc8b6; }
   #back { display: inline-block; margin-top: 12px; padding: 7px 14px; border: 1px solid #cfc8b6; border-radius: 4px; color: #f8f5ec; text-decoration: none; }
   #back:hover { background: #33312b; }
-  #problem { margin: 16px; padding: 10px 14px; border-left: 5px solid #8b2e24; background: #fff; display: none; }
+  #problem { position: fixed; top: 0; left: 0; right: 0; z-index: 10; padding: 12px 16px; background: #8b2e24; color: #fff; font-weight: 600; display: none; }
+  body.stale img { opacity: 0.35; filter: grayscale(1); }
+  body.stale #cards, body.stale #one .text { opacity: 0.6; }
+  .tag.test { background: #8b2e24; color: #fff; }
 </style>
 </head>
 <body>
@@ -39,64 +42,52 @@
 
 <script>
 // One small page: a card for each stall, and one tap to a current picture of any horse.
-// The horses come from the night watch's own settings, handed over by serve.py as settings.json. The night watch keeps pictures/<id>.jpg and status/<id>.json fresh.
+// serve.py works out what each card says (cards.json), with the clock of the watching computer, so a phone in another time zone or with a wrong clock shows the same. The night watch keeps pictures/<id>.jpg fresh.
 // Save the address ending in #<id> on your phone's home screen and one tap opens that horse's current picture.
-let S = null, STATUS = {};
+let S = null, LOST = null;
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-const WORDS = { standing: "Standing", lying: "Lying down", unknown: "Not read", "not read yet": "Not read yet" };
-
-function age(text) {                      // minutes since a "YYYY-MM-DD HH:MM:SS" time on the watching computer's clock
-  if (!text) return null;
-  const t = new Date(text.replace(" ", "T"));
-  return isNaN(t) ? null : Math.max(0, Math.round((Date.now() - t.getTime()) / 60000));
-}
-function lines(h) {
-  const st = STATUS[h.id], out = { tag: "No reading yet", down: false, note: h.note || "", old: "" };
-  if (!st) { out.old = "No picture from the watch yet"; return out; }
-  out.tag = WORDS[st.posture] || st.posture; out.down = st.posture === "lying";
-  const a = age(st.picture_time);
-  if (a != null && a > (S.picture_old_after_minutes || 3)) out.old = "No new picture for " + a + " minutes";
-  else if (st.picture_time) out.note = "Picture " + st.picture_time.slice(11, 16) + (st.read_up_to ? ", read up to " + st.read_up_to.slice(11, 16) : "") + (out.note ? ". " + out.note : "");
-  return out;
-}
+const hhmm = d => d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 function src(h) { return "pictures/" + encodeURIComponent(h.id) + ".jpg?t=" + Date.now(); }
 function fallback(img) { img.onerror = null; img.src = "pictures/no-picture.svg"; }
+function tagText(h) { return (h.test ? "TEST, recorded video: " : "") + h.tag; }
 
 function draw() {
   const id = decodeURIComponent(location.hash.slice(1)), h = S.horses.find(x => x.id === id);
   $("one").style.display = h ? "block" : "none";
   if (h) {
-    const L = lines(h), img = $("oneimg"); img.onerror = () => fallback(img); img.src = src(h); img.alt = "Current picture of " + h.name;
+    const img = $("oneimg"); img.onerror = () => fallback(img); img.src = src(h); img.alt = "Current picture of " + h.name;
     $("onename").textContent = h.name; $("onestall").textContent = h.stall || "";
-    $("oneline").textContent = L.tag; $("onenote").textContent = L.old || L.note; $("onenote").className = L.old ? "note old" : "note";
+    $("oneline").textContent = tagText(h); $("onenote").textContent = h.old || h.note; $("onenote").className = h.old ? "note old" : "note";
     document.title = h.name; return;
   }
   document.title = S.title || "Horses";
   const box = $("cards"); box.replaceChildren();
   for (const h of S.horses) {
-    const L = lines(h), card = el("div", "card"), img = el("img"), text = el("div", "text");
+    const card = el("div", "card"), img = el("img"), text = el("div", "text");
     img.alt = "Current picture of " + h.name; img.onerror = () => fallback(img); img.src = src(h);
     text.append(el("span", "stall", h.stall || ""), el("div", "name", h.name));
-    const line = el("div", "line"); line.append(el("span", "tag" + (L.down ? " down" : ""), L.tag)); text.append(line);
-    text.append(el("div", L.old ? "note old" : "note", L.old || L.note));
+    const line = el("div", "line"); line.append(el("span", "tag" + (h.down ? " down" : "") + (h.test ? " test" : ""), tagText(h))); text.append(line);
+    text.append(el("div", h.old ? "note old" : "note", h.old || h.note));
     card.append(img, text); card.addEventListener("click", () => { location.hash = h.id; });
     box.append(card);
   }
-  $("when").textContent = "Updated " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  $("when").textContent = "Updated " + S.clock + " (barn computer's clock)";
+}
+function lost(why) {
+  // The barn computer did not answer. Nothing on the page is redrawn (the pictures would break), everything shown is marked as old, and the warning sits on top of whatever is open, the full screen picture included.
+  if (!LOST) LOST = new Date();
+  $("problem").textContent = S ? "NO CONNECTION to the barn computer since " + hhmm(LOST) + " (this phone's clock). The pictures and words below are from before that and are OLD."
+                               : "This page could not reach its small server (" + why + "). Open it through the server (python3 serve.py), not by double clicking the file.";
+  $("problem").style.display = "block"; document.body.classList.add("stale");
 }
 async function refresh() {
   try {
-    { S = await (await fetch("settings.json", { cache: "no-store" })).json(); S.horses = S.horses || S.example_horses || []; $("title").textContent = S.title || "Horses"; }
-    await Promise.all(S.horses.map(async h => {
-      try { const r = await fetch("status/" + encodeURIComponent(h.id) + ".json", { cache: "no-store" }); STATUS[h.id] = r.ok ? await r.json() : null; }
-      catch (e) { STATUS[h.id] = null; }
-    }));
-    $("problem").style.display = "none"; draw();
-  } catch (e) {
-    $("problem").textContent = "This page could not read settings.json. Open it through the small server (python3 serve.py), not by double clicking the file.";
-    $("problem").style.display = "block";
-  }
+    const r = await fetch("cards.json", { cache: "no-store" });
+    if (!r.ok) throw new Error("answer " + r.status);
+    S = await r.json(); LOST = null; $("title").textContent = S.title || "Horses";
+    $("problem").style.display = "none"; document.body.classList.remove("stale"); draw();
+  } catch (e) { lost(e && e.message ? e.message : "no answer"); }
 }
 window.addEventListener("hashchange", () => { if (S) draw(); });
 refresh();

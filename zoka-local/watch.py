@@ -24,7 +24,9 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent / "shared"))
 import night, rules
 NOT_INSTALLED = "A package this kit needs is not installed in this Python ({}). Run the pip line of step 2 of guides/one-stall.md, and start the kit with .venv/bin/python as the guide shows."
-try: from reader import Reader
+try:
+    import reader
+    from reader import Reader
 except ImportError as e: sys.exit(NOT_INSTALLED.format(e.name))
 
 
@@ -34,7 +36,9 @@ def make_reader(s):
     finder = s.get("horse_finder_model") or None
     if not posture.exists(): sys.exit(f"{posture} is missing")
     if finder and not (base / finder).exists(): sys.exit(f"{base / finder} is missing (horse_finder_model in settings.json)")
-    try: return Reader(posture, base / finder if finder else None)
+    low = s.get("posture_min_confidence", reader.POSTURE_MIN)
+    if isinstance(low, bool) or not isinstance(low, (int, float)) or not 0.34 <= low <= 0.99: sys.exit('posture_min_confidence in settings.json must be a number from 0.34 to 0.99 (leave the line out for the usual 0.5)')
+    try: return Reader(posture, base / finder if finder else None, low)
     except ImportError as e: sys.exit(NOT_INSTALLED.format(e.name))
 
 
@@ -43,7 +47,7 @@ def main():
     ap.add_argument("--settings", default=str(HERE / "settings.json")); ap.add_argument("--video", nargs="+"); ap.add_argument("--start")
     ap.add_argument("--out"); ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
-    s = night.load_settings(a.settings); rd = make_reader(s); state = {"before": None}
+    s = night.load_settings(a.settings); rd = make_reader(s); state = {"before": None, "at": None}
     from PIL import Image
 
     def read_window(t0, pics):
@@ -51,9 +55,13 @@ def main():
         for t, p in pics:
             r = rd.read(Image.open(p)); samples.append((t, r["posture"]))
             with open(n.dir / "readings.jsonl", "a") as f: f.write(json.dumps({"time": t.strftime(night.F), **r}) + "\n")
-        answer, state["before"] = rules.answer_from_samples(t0, samples, state["before"])
-        found = sum(1 for _, w in samples if w != "not_found")
-        return (None if answer["start_posture"] == "cannot_tell" else answer), f"horse found in {found} of {len(samples)} pictures"
+        if state["at"] != t0: state["before"] = None            # the window before this one was not read: nothing is carried over from an earlier hour or an earlier night
+        answer, state["before"] = rules.answer_from_samples(t0, samples, state["before"]); state["at"] = t0 + dt.timedelta(seconds=600)
+        count = lambda *words: sum(1 for _, w in samples if w in words)
+        read = count("standing", "lying_sternal", "lying_flat")
+        note = f"a posture read in {read} of {len(samples)} pictures" + "".join(f"; {count(w)} {words}" for w, words in (("unsure", "too unsure to count"), ("not_found", "with no horse found"), ("no_view", "blank")) if count(w))
+        if not rd.finder: note += "; no horse finder, so an empty stall cannot be told from a horse"
+        return (None if answer["start_posture"] == "cannot_tell" else answer), note
 
     n = night.Night(s, read_window, "local posture model" + ("" if rd.finder else " (no horse finder)"), a.out or (night.trial_folder(s) if a.video else None))
     if a.check:

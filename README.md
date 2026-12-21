@@ -33,7 +33,7 @@ It is a research tool, not a substitute for barn checks or a veterinarian.
 
 ## The main path and the optional upgrade
 
-**The main path is local and free.** The small computer in your barn keeps one picture from the camera every 10 seconds. The software reads the pictures there, shows you the newest one on your phone, and writes a morning summary. No picture leaves your property. Its alerts cannot be relied on yet: on our benchmark night the local model, as it is in this kit, would have sent four alerts when nothing was wrong.
+**The main path is local and free.** The small computer in your barn keeps one picture from the camera every 10 seconds. The software reads the pictures there, shows you the newest one on your phone, and writes a morning summary. No picture leaves your property. Its alerts cannot be relied on yet: on our benchmark night the local model, as it is in this kit, would have sent three alerts when nothing was wrong.
 
 **The optional upgrade costs money and sends pictures out.** One small picture every 10 seconds is sent to a commercial video model (currently OpenAI GPT-6.3 Astra; the kit is written so another video model can be swapped in), which reads each 10 minutes and answers with what the horse did. In our tests this cost about 6 US cents for each 10 minutes, which is roughly 4 dollars for one horse for one night. How it scored on the benchmark night, and the caution that goes with that score, are in `benchmark/README.md`. You need your own account with the provider. Read `video-model/README.md` before you decide.
 

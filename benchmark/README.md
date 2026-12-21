@@ -42,7 +42,7 @@ Results on this night:
 | Commercial video model, live night | 4 | 0, 0, 0, 0 | 0 | 7.5 | 0 | 0 |
 | Commercial video model, run by this kit | 4 | 0, 0, 0, 0 | 0 | 7.5 | 0 | 0 |
 | Local posture model after the site's horse finder | 4 | 0, 10, 0, 30 | 0 | 16.2 | 0 | 1 |
-| Local posture model, no horse finder | 2 | 0, 0 | 10 | 10.2 | 4 | 0 |
+| Local posture model, no horse finder | 2 | 0, 0 | 8 | 8.7 | 3 | 0 |
 
 **How the answers were checked.** The checked answers began as the video model's own reading. The horse's owner then
 looked at the pictures around every change, confirmed the four events, and corrected one flat stretch by 10 seconds.

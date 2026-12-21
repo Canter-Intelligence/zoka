@@ -12,6 +12,16 @@ Alert only when:
   cycles    down, up and down again within 30 minutes (sent at the second lie down)
 Every other event is kept for the morning summary and wakes nobody.
 
+Three things keep a wrong or unclear answer from turning into a false alert or a false "all is well":
+  usable()     an answer that is empty, malformed, holds a time that is not a clock time, or says the horse could not
+               be seen from start to end, counts as a recording that was NOT read.
+  summary()    recordings in which the reader listed a stretch of a minute or more as skipped or cannot_tell are
+               named in the morning summary. They do not change the timeline: the video model lists the 10 seconds
+               between two pictures around every change as cannot_tell, and has listed a whole recording that way
+               while reading the horse as standing in every picture, so the list cannot be taken as "not seen".
+  alerts()     a newest recording read as lying from start to end, with standing (or nothing) before it, is held for
+               one recording: it sends nothing until the next recording shows whether it must be set aside.
+
 These limits are a starting point from a small number of checked nights. They are not veterinary advice. Change them
 at the top of this file for your own horse.
 
@@ -28,6 +38,7 @@ DOWN_S, FLAT_S, CYCLE_S = 2 * 3600, 30 * 60, 30 * 60
 ROLL_FROM_STANDING_S, ROLL_MANY, ROLL_STAY_S = 60, 3, 10 * 60
 BRIDGE_S = 660          # one unread recording inside a lie down is bridged
 FLAT_JOIN_S, ROLL_JOIN_S = 20, 30
+UNSURE_S = 60           # a stretch the reader lists as skipped or cannot_tell is named in the summary from this length on
 BOUNDARY_S = 30         # two recordings this close are neighbours: a posture change between them is an event
 LYING = ("lying_sternal", "lying_flat", "lying")
 
@@ -36,6 +47,7 @@ def clock(t0, hms):
     """A clock time HH:MM:SS from an answer, as a datetime near the recording that starts at t0 (handles midnight)."""
     try: h, m, s = (int(x) for x in str(hms).strip().split(":")[:3])
     except (ValueError, TypeError): return None
+    if not (0 <= h <= 23 and 0 <= m <= 59 and 0 <= s <= 59): return None          # 25:00:00 is not a clock time
     t = t0.replace(hour=h, minute=m, second=s, microsecond=0)
     if t < t0 - dt.timedelta(hours=12): t += dt.timedelta(days=1)
     if t > t0 + dt.timedelta(hours=12): t -= dt.timedelta(days=1)
@@ -43,6 +55,52 @@ def clock(t0, hms):
 
 
 def st(p): return "lying" if p in LYING else "standing" if p == "standing" else "unknown"
+
+
+POSTURES = LYING + ("standing", "not_in_view", "cannot_tell")
+_T0 = dt.datetime(2000, 1, 1)
+
+
+def usable(ans):
+    """(answer, "") when an answer can be used, or (None, why) when it must count as a recording that was not read.
+    Not usable: anything that is not an object, a start or end posture that is missing or not one of the known words,
+    an event or flat stretch with a time that is not a clock time, and an answer in which the horse could not be seen
+    at the start and at the end and no lie down or get up was seen in between."""
+    if not isinstance(ans, dict): return None, "the answer is not an object"
+    for k in ("start_posture", "end_posture"):
+        if ans.get(k) not in POSTURES: return None, f"{k} is missing or is not a known word"
+    for k in ("events", "flat_stretches", "skipped", "cannot_tell"):
+        v = ans.get(k)
+        if v is not None and (not isinstance(v, list) or any(not isinstance(e, dict) for e in v)): return None, f"{k} is not a list of entries"
+    for e in ans.get("events") or []:
+        if e.get("kind") not in ("lie_down", "get_up", "roll"): return None, "an event is of an unknown kind"
+        if clock(_T0, e.get("time")) is None: return None, "an event has a time that is not a clock time"
+    for k in ("flat_stretches", "skipped", "cannot_tell"):
+        for f in ans.get(k) or []:
+            if clock(_T0, f.get("start")) is None or clock(_T0, f.get("end")) is None: return None, f"an entry of {k} has a time that is not a clock time"
+    if st(ans["start_posture"]) == st(ans["end_posture"]) == "unknown" and not [e for e in ans.get("events") or [] if e["kind"] in ("lie_down", "get_up")]:
+        return None, f"the horse could not be seen (start: {ans['start_posture']}, end: {ans['end_posture']})"
+    return ans, ""
+
+
+def _moves(ans): return sorted((e for e in ans.get("events") or [] if e.get("kind") in ("lie_down", "get_up")), key=lambda e: str(e.get("time")))
+def _whole(ans): return isinstance(ans, dict) and not _moves(ans) and st(ans.get("start_posture")) == st(ans.get("end_posture")) != "unknown"
+def _end(ans):
+    cur = st(ans.get("start_posture"))
+    for e in _moves(ans): cur = "lying" if e["kind"] == "lie_down" else "standing"
+    return cur
+
+
+def held(recs):
+    """True when the newest recording must wait for the next one before it may send anything: it is read as lying from
+    start to end with no event, and the recording before it ended standing, was not read, or does not exist. That is
+    exactly the reading islands() sets aside once the next recording starts standing. Without the wait, a wrong
+    recording could send an alert 10 minutes before the rules find out it was wrong."""
+    if not recs or not _whole(recs[-1][1]) or st(recs[-1][1].get("start_posture")) != "lying": return False
+    if len(recs) == 1: return True
+    (ta, a), (tb, _) = recs[-2], recs[-1]
+    if not isinstance(a, dict) or abs((tb - ta).total_seconds() - 600) > BOUNDARY_S: return True
+    return _end(a) != "lying"
 
 
 def islands(recs):
@@ -55,11 +113,7 @@ def islands(recs):
     benchmark night, a horse standing at the wall in a blanket read as lying). What this gives up: a horse that really
     lay through the whole first recording and got up exactly at the join loses those 10 minutes of lying."""
     out = []
-    def whole(ans): return isinstance(ans, dict) and not [e for e in ans.get("events") or [] if e.get("kind") in ("lie_down", "get_up")] and st(ans.get("start_posture")) == st(ans.get("end_posture")) != "unknown"
-    def end(ans):
-        cur = st(ans.get("start_posture"))
-        for e in sorted((e for e in ans.get("events") or [] if e.get("kind") in ("lie_down", "get_up")), key=lambda e: str(e.get("time"))): cur = "lying" if e["kind"] == "lie_down" else "standing"
-        return cur
+    whole, end = _whole, _end
     if len(recs) > 1:
         (tb, b), (tc, c) = recs[0], recs[1]
         if whole(b) and isinstance(c, dict) and abs((tc - tb).total_seconds() - 600) <= BOUNDARY_S and st(b.get("start_posture")) == "lying" and st(c.get("start_posture")) == "standing": out.append(tb)
@@ -95,11 +149,13 @@ def timeline(recs):
             t = clock(t0, e.get("time"))
             if t is None or e.get("kind") not in ("lie_down", "get_up", "roll"): continue
             evs.append((min(max(t, t0), t1), e["kind"], e.get("confidence")))
+        mine = []
         for t, kind, conf in sorted(evs, key=lambda x: x[0]):
             events.append((t, kind, conf))
             if kind == "roll": continue
-            segs.append((a, t, cur)); a, cur = t, ("lying" if kind == "lie_down" else "standing")
-        segs.append((a, t1, cur)); prev = (t1, cur)
+            mine.append((a, t, cur)); a, cur = t, ("lying" if kind == "lie_down" else "standing")
+        mine.append((a, t1, cur))
+        segs += mine; prev = (t1, mine[-1][2])
         for f in ans.get("flat_stretches") or []:
             fa, fb = clock(t0, f.get("start")), clock(t0, f.get("end"))
             if fa and fb and fb >= fa: flats.append((fa, fb, f.get("confidence")))
@@ -137,7 +193,8 @@ NOT_FOUND_MAX = 0.5     # local pictures: a window with more than half its pictu
 
 def answer_from_samples(t0, samples, before=None):
     """One 10 minute window read picture by picture, as the same kind of answer the video model gives.
-    samples: [(datetime, word)] in time order, word one of standing, lying_sternal, lying_flat, not_found.
+    samples: [(datetime, word)] in time order, word one of standing, lying_sternal, lying_flat, or any other word
+    (not_found, unsure, no_view) for a picture that gave no reading.
     before: the posture ("standing" or "lying") at the end of the window before, or None.
     A change of posture counts only when CONFIRM_N pictures in a row show it; its time is the first of them.
     Returns (answer, posture at the end) so the next window can start from it."""
@@ -145,7 +202,7 @@ def answer_from_samples(t0, samples, before=None):
     if not samples or len(words) < (1 - NOT_FOUND_MAX) * len(samples):
         return {"start_posture": "cannot_tell", "end_posture": "cannot_tell", "events": [], "flat_stretches": [],
                 "skipped": [], "cannot_tell": [{"start": t0.strftime("%H:%M:%S"), "end": (t0 + dt.timedelta(seconds=600)).strftime("%H:%M:%S"),
-                                                "reason": "the horse was not found in most pictures"}]}, None
+                                                "reason": "most pictures gave no reading"}]}, None
     state = before or st(words[0][1])
     start, events, run = state, [], []
     for t, w in words:
@@ -181,8 +238,14 @@ def summary(recs):
     recordings that could not be read or were set aside."""
     segs, events, flats = timeline(recs)
     odd = islands(recs)
-    return {"lie_downs": [{"down": a.strftime("%Y-%m-%d %H:%M:%S"), "up_or_last_seen": b.strftime("%Y-%m-%d %H:%M:%S"),
+    rose = lambda b: any(k == "get_up" and abs((t - b).total_seconds()) < 1 for t, k, _ in events)
+    def long_(t0, u):
+        a, b = clock(t0, u.get("start")), clock(t0, u.get("end"))
+        return a is not None and b is not None and (b - a).total_seconds() >= UNSURE_S
+    unsure = [t for t, ans in recs if isinstance(ans, dict) and t not in odd and any(long_(t, u) for u in (ans.get("skipped") or []) + (ans.get("cannot_tell") or []))]
+    return {"lie_downs": [{"down": a.strftime("%Y-%m-%d %H:%M:%S"), "up_or_last_seen": b.strftime("%Y-%m-%d %H:%M:%S"), "get_up_seen": rose(b),
                            "minutes": round((b - a).total_seconds() / 60, 1), "one_recording_unread_inside": bridged} for a, b, bridged in lying_bouts(segs)],
+            "partly_unseen": [t.strftime("%Y-%m-%d %H:%M:%S") for t in unsure],
             "flat": [{"start": a.strftime("%Y-%m-%d %H:%M:%S"), "end": b.strftime("%Y-%m-%d %H:%M:%S"), "minutes": round((b - a).total_seconds() / 60, 1)} for a, b, _ in join(flats, FLAT_JOIN_S)],
             "rolls": [t.strftime("%Y-%m-%d %H:%M:%S") for t, k, _ in events if k == "roll"],
             "not_read": [t.strftime("%Y-%m-%d %H:%M:%S") for t, ans in recs if not isinstance(ans, dict)],
@@ -196,9 +259,12 @@ def conf_txt(c): return f" (confidence {c:.2f})" if isinstance(c, (int, float)) 
 def alerts(recs, since):
     """Every alert the night so far calls for: [{key, rule, time, at, title, message}]. `time` is the event's own time,
     `at` the moment to show in the clip. Alerts about anything before `since` are left out."""
+    if held(recs): recs = list(recs[:-1]) + [(recs[-1][0], None)]          # wait one recording; see held()
     segs, events, flats = timeline(recs)
     if not segs: return []
     seen_to = segs[-1][1]
+    rose = lambda b: any(k == "get_up" and abs((t - b).total_seconds()) < 1 for t, k, _ in events)
+    now_ = lambda b: (seen_to - b).total_seconds() <= 30                    # still so at the end of what has been read
     S = lambda sec: dt.timedelta(seconds=sec)
     hms = lambda t: t.strftime("%-I:%M:%S %p")
     out = []
@@ -209,14 +275,15 @@ def alerts(recs, since):
             still = b >= seen_to
             out.append({"key": f"down@{a:%Y%m%d_%H%M%S}", "rule": "down", "time": a, "at": min(a + S(DOWN_S), seen_to - S(20)),
                         "title": f"{HORSE} down more than 2 hours",
-                        "message": f"{HORSE} went down at {hm(a)} and " + (f"is still down after {mins} minutes" if still else f"stayed down {mins} minutes, up at {hm(b)}")
+                        "message": f"{HORSE} went down at {hm(a)} and " + (f"is still down after {mins} minutes" if still else f"stayed down {mins} minutes, up at {hm(b)}" if rose(b)
+                                                                                 else f"was down for {mins} minutes, last seen down at {hm(b)}; what came after could not be read")
                                    + (" (one recording in between could not be read)" if bridged else "") + "."})
     for a, b, c in join(flats, FLAT_JOIN_S):
         mins = int((b - a).total_seconds() // 60)
         if (b - a).total_seconds() > FLAT_S and a >= since:
             out.append({"key": f"flat@{a:%Y%m%d_%H%M%S}", "rule": "flat", "time": a, "at": min(a + S(FLAT_S), seen_to - S(20)),
                         "title": f"{HORSE} flat more than 30 minutes",
-                        "message": f"{HORSE} has been lying flat since {hm(a)}, {mins} minutes so far" + conf_txt(c) + "."})
+                        "message": (f"{HORSE} has been lying flat since {hm(a)}, {mins} minutes so far" if now_(b) else f"{HORSE} lay flat from {hm(a)} to {hm(b)}, {mins} minutes") + conf_txt(c) + "."})
     rolls = [(t, c) for t, k, c in events if k == "roll" and t >= since]
     used = set()
     for a, b, _ in bouts:
@@ -237,7 +304,7 @@ def alerts(recs, since):
             if (b - t).total_seconds() >= ROLL_STAY_S:
                 out.append({"key": f"rollstay@{a:%Y%m%d_%H%M%S}", "rule": "roll_then_stays_down", "time": t, "at": min(t + S(ROLL_STAY_S), seen_to - S(20)),
                             "title": f"{HORSE} rolled and stayed down",
-                            "message": f"{HORSE} rolled at {hms(t)} and is still down {int((b - t).total_seconds() // 60)} minutes later" + conf_txt(c) + "."})
+                            "message": f"{HORSE} rolled at {hms(t)} and " + (f"is still down {int((b - t).total_seconds() // 60)} minutes later" if now_(b) else f"stayed down for {int((b - t).total_seconds() // 60)} more minutes" + (f", up at {hm(b)}" if rose(b) else f", last seen down at {hm(b)}")) + conf_txt(c) + "."})
                 break
     for t, c in rolls:                                              # a roll with no lie-down read around it
         if t in used or any(0 < (t - u).total_seconds() <= ROLL_JOIN_S for u, _ in rolls): continue
@@ -250,7 +317,7 @@ def alerts(recs, since):
         if t2 >= since and (t2 - t1).total_seconds() <= CYCLE_S and any(t1 < u < t2 for u in ups):
             u = max(x for x in ups if t1 < x < t2)
             out.append({"key": f"cycles@{t2:%Y%m%d_%H%M%S}", "rule": "cycles", "time": t2, "at": t2 - S(8),
-                        "title": f"{HORSE} down and up twice in 30 minutes",
+                        "title": f"{HORSE} down, up and down again within 30 minutes",
                         "message": f"{HORSE} lay down at {hm(t1)}, got up at {hm(u)} and lay down again at {hm(t2)}" + conf_txt(c2) + "."})
     return sorted(out, key=lambda x: x["time"])
 
@@ -304,7 +371,36 @@ def selftest():
     smp = grid("06:30:00", 20, "standing") + grid("06:33:20", 40, "not_found")
     ans, end = answer_from_samples(T("06:30:00"), smp, before="standing")
     check("single pictures: horse not found in most pictures is cannot_tell, not standing", ans["start_posture"] == "cannot_tell" and end is None)
+    smp = grid("06:30:00", 20, "standing") + grid("06:33:20", 40, "unsure")
+    check("single pictures: most pictures too unsure to count is cannot_tell as well, and not usable as a reading", answer_from_samples(T("06:30:00"), smp, before="standing")[0]["start_posture"] == "cannot_tell" and usable(answer_from_samples(T("06:30:00"), smp)[0])[0] is None)
+    # an outside review, blocker 5: answers that must not count as read, and times that are not clock times
+    bad = R("standing", "standing", [("lie_down", "25:00:00")])
+    check("an event at 25:00:00 is not a clock time: no crash, and the answer is not usable", clock(D("20:00:00"), "25:00:00") is None and timeline([(D("20:00:00"), bad)])[1] == [] and usable(bad)[0] is None)
+    check("an empty answer, and an answer that is not an object, are not usable", usable({})[0] is None and usable([])[0] is None and usable(None)[0] is None)
+    check("cannot_tell or not_in_view from start to end with no event is not usable, and says why", usable(st_("cannot_tell"))[0] is None and "could not be seen" in usable(st_("not_in_view"))[1])
+    check("an ordinary answer is usable as it is", usable(night[0][1]) == (night[0][1], "") and usable(st_("standing"))[0] is not None)
+    part = dict(st_("lying_sternal"), cannot_tell=[{"start": "02:03:00", "end": "02:05:50", "reason": "dark"}])
+    short = dict(st_("lying_sternal"), cannot_tell=[{"start": "02:03:00", "end": "02:03:10", "reason": "between two pictures"}])
+    check("the summary names a recording with a stretch of a minute or more the reader was unsure of, and not one with the 10 seconds between two pictures", summary([(D("02:00:00"), part)])["partly_unseen"] == ["2026-01-10 02:00:00"] and summary([(D("02:00:00"), short)])["partly_unseen"] == [])
+    # blocker 6: a whole recording read as lying waits for the next one
+    wr = [(D("20:00:00"), R("standing", "standing", [("lie_down", "20:01:00"), ("get_up", "20:05:00")])), (D("20:10:00"), st_("lying_sternal")), (D("20:20:00"), st_("standing"))]
+    check("down 20:01, up 20:05, then a whole recording read as lying: nothing is sent yet", held(wr[:2]) and rules(wr[:2]) == [])
+    check("the next recording starts standing: the lying one is set aside, and nothing was ever sent", rules(wr) == [] and islands(wr) == [D("20:10:00")])
+    wr2 = wr[:2] + [(D("20:20:00"), st_("lying_sternal"))]
+    check("the next recording is lying too: the alert is sent then, one recording later", not held(wr2) and rules(wr2) == ["cycles"])
+    check("the next recording could not be read: the alert is sent then, not held for ever", rules(wr[:2] + [(D("20:20:00"), None)]) == ["cycles"])
+    check("a recording that holds a real lie down is never held", not held(cy) and rules(cy) == ["cycles"])
+    check("a lying recording after a lying one is not held (a long lie down still alerts on time)", not held(long) and rules(long) == ["down"])
+    # item 31: the words of an alert say only what was seen
+    gap = [(D("01:00:00"), R("standing", "lying_sternal", [("lie_down", "01:04:00")]))] + [(D("01:00:00") + dt.timedelta(minutes=10 * i), st_("lying_sternal")) for i in range(1, 13)] + [(D("03:10:00"), None), (D("03:20:00"), None)]
+    msg = alerts(gap, since)[0]["message"]
+    check("a lie down that ends in recordings that could not be read is not called up", "last seen down" in msg and "up at" not in msg)
+    check("a lie down that ends with a get up is called up", "up at" in alerts(long + [(D("03:10:00"), R("lying_sternal", "standing", [("get_up", "03:12:00")]))], since)[0]["message"])
+    over = fl + [(D("02:40:00"), R("lying_sternal", "standing", [("get_up", "02:41:00")]))]
+    going = fl[:3] + [FL("02:30:00", "02:30:00", "02:39:50")]
+    check("a flat stretch that has ended is not described as going on", "so far" in alerts(going, since)[0]["message"] and "so far" not in alerts(over, since)[0]["message"] and "lay flat from" in alerts(over, since)[0]["message"])
     sm = summary(night)
+    check("the summary says whether the get up was seen", sm["lie_downs"][0]["get_up_seen"] is True and summary(gap)["lie_downs"][0]["get_up_seen"] is False)
     check("summary: one lie down of 34 minutes and one roll", len(sm["lie_downs"]) == 1 and 33 < sm["lie_downs"][0]["minutes"] < 35 and len(sm["rolls"]) == 1)
     print("SELFTEST " + ("PASS" if ok else "FAIL")); return 0 if ok else 1
 

@@ -41,10 +41,10 @@ One night of one horse is in `../benchmark/`. The horse's owner confirmed every 
 | | Lie downs and get ups found (of 4) | Events that did not happen | Flat lying (7.7 minutes checked) | Alerts sent (right number: 0) |
 |---|---|---|---|---|
 | The commercial video model (`../video-model/`) | 4 | 0 | 7.5 minutes | 0 |
-| This folder as you get it: the posture model reads the whole picture | 2 | 10 | 10.2 minutes | 4 |
+| This folder as you get it: the posture model reads the whole picture | 2 | 8 | 8.7 minutes | 3 |
 | The posture model after our research site's own horse finder | 4 | 0 | 16.2 minutes | 0 |
 
-Read the middle row carefully: **as you get it, this folder would have woken you four times on an ordinary night.**
+Read the middle row carefully: **as you get it, this folder would have woken you three times on an ordinary night.**
 The posture model was trained on pictures of a horse already cut out of the stall. Given the whole stall it reads a
 lying horse as lying only part of the time, so one lie down turns into several.
 

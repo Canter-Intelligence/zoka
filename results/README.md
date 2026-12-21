@@ -81,7 +81,7 @@ No person appears in any benchmark picture: the horse's owner looked through all
 | Commercial video model, live night | 4 | 0 | 7.5 | 0 |
 | Commercial video model, run by this kit (the same videos sent again on Dec 19 2026; the first of four runs) | 4 | 0 | 7.5 | 0 |
 | Local posture model after the research site's horse finder (finder not in this kit) | 4, within 30 seconds | 0 | 16.2 | 0 |
-| Local posture model as it is in this kit (no horse finder) | 2 | 10 | 10.2 | 4 |
+| Local posture model as it is in this kit (no horse finder) | 2 | 8 | 8.7 | 3 |
 
 The second row is the programs in `../video-model/` sending the same 13 videos to the provider: all 13 read, 1.02 US dollars, every upload deleted and confirmed gone. In that run the 21:30 video was read as lying while the horse stands. The score shows no event that did not happen only because the rules set that video aside; without that rule the reading would add a 10 minute lie down and a get up at 21:40.
 

@@ -6,7 +6,7 @@ up, and shows you a current picture on your phone with one tap.
 
 **Be clear about what you are getting.** This is a research tool, not a substitute for barn checks or a
 veterinarian. The free local model still falls short on real overnight video and is being improved: on our test
-night it would have sent four alerts when nothing was wrong (the numbers are in `../zoka-local/README.md`). Until
+night it would have sent three alerts when nothing was wrong (the numbers are in `../zoka-local/README.md`). Until
 that is fixed, treat the local path as a way to see your horse and to read the morning summary, and do not rely on
 its alerts. The optional upgrade in step 10 reads nights far better, costs money, and sends pictures off your
 property.
