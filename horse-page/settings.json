@@ -1,0 +1,9 @@
+{
+  "title": "Horses",
+  "picture_old_after_minutes": 3,
+  "example_horses": [
+    { "id": "horse1", "name": "Marzipan", "stall": "Stall 1", "note": "Example horse. Blanketed at night." },
+    { "id": "horse2", "name": "Thimble",  "stall": "Stall 2", "note": "Example horse." },
+    { "id": "horse3", "name": "Quince",   "stall": "Stall 3", "note": "Example horse. No camera yet." }
+  ]
+}

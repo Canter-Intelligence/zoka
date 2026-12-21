@@ -1,0 +1,20 @@
+This is a 10 minute recording from a camera mounted high in a horse stall, looking down. It shows one horse.
+The recording starts at {start} ({timezone}). A moment N seconds into the video is {start} plus N seconds.
+The video holds one frame every 10 seconds. Each frame shows its clock time in the top left corner.
+There is no sound.
+
+Report, with clock times (HH:MM:SS) and a confidence from 0 to 1 for each:
+- every lie down (the moment the horse is down), every get up (the moment the horse is standing),
+- every roll (the horse goes over or onto its back),
+- every stretch of flat lying (lying fully on its side, head and neck down), with start and end,
+- the posture at the very start and at the very end of the recording: standing, lying_sternal, lying_flat, not_in_view or cannot_tell.
+A standing horse in a blanket, seen from above and behind, can look like a lying horse: judge the posture by how high the back and head are against the stall wall and by whether the legs are visible.
+Say "cannot_tell" whenever you are not sure. List any part of the recording you skipped or could not see, with times.
+Do not guess. Use only what you see in this recording.
+
+Answer with JSON only, in this form:
+{"start_posture": "...", "end_posture": "...",
+  "events": [{"kind": "lie_down|get_up|roll", "time": "HH:MM:SS", "confidence": 0.0, "note": "..."}],
+  "flat_stretches": [{"start": "HH:MM:SS", "end": "HH:MM:SS", "confidence": 0.0}],
+  "skipped": [{"start": "HH:MM:SS", "end": "HH:MM:SS", "reason": "..."}],
+  "cannot_tell": [{"start": "HH:MM:SS", "end": "HH:MM:SS", "reason": "..."}]}

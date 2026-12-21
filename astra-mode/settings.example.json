@@ -1,0 +1,19 @@
+{
+  "horse": "Your horse",
+  "horse_id": "horse1",
+
+  "camera_address": "rtsp://CAMERA_ADDRESS:554/stream",
+  "camera_user": "",
+  "camera_password": "",
+
+  "night_start": "20:00",
+  "night_end": "07:00",
+  "timezone_words": "local time",
+
+  "spend_limit_usd_per_night": 10,
+
+  "ntfy_topic": "",
+
+  "data_folder": "run",
+  "horse_page_folder": "../horse-page"
+}

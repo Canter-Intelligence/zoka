@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Zoka: an open research project on watching horses overnight</title>
+<style>
+  body { font: 17px/1.6 -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; color: #2b2a26; background: #f8f5ec; margin: 0; }
+  main { max-width: 720px; margin: 0 auto; padding: 36px 20px 80px; }
+  .draft { background: #8b2e24; color: #fff; padding: 8px 20px; font-size: 15px; }
+  h1 { font-size: 2em; line-height: 1.2; margin: 0 0 6px; color: #23402b; }
+  .sub { color: #5d5a50; margin: 0 0 28px; }
+  h2 { font-size: 1.3em; color: #23402b; margin: 44px 0 8px; border-top: 1px solid #d9d2bf; padding-top: 22px; }
+  h3 { font-size: 1.05em; margin: 26px 0 4px; }
+  .status { background: #fff; border: 1px solid #d9d2bf; border-left: 6px solid #23402b; border-radius: 4px; padding: 6px 20px; margin: 26px 0; }
+  .status p { margin: 12px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 15.5px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #d9d2bf; vertical-align: top; }
+  th { color: #5d5a50; font-weight: 600; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .note { color: #5d5a50; font-size: 15px; }
+  a { color: #23402b; }
+  li { margin: 6px 0; }
+</style>
+</head>
+<body>
+<div class="draft">DRAFT for review. Not published.</div>
+<main>
+
+<h1>Zoka: watching a horse overnight, and telling someone when it matters</h1>
+<p class="sub">An open research project from Canter Intelligence. Updated December 21, 2026; builds on the Zoka technical paper, version 1.2, of September 2026.</p>
+
+<p>Colic is one of the leading causes of death in horses, and it is still found almost entirely by someone happening to look at the right stall at the right moment. Zoka began after exactly that: two people at one barn, Zoe and Beka, caught a colic episode in time because they looked. The project is named for them. Its aim is to catch what a person watching all night would catch, when nobody is watching.</p>
+
+<p>This page says what we built, what we measured, where it falls short, and what we are releasing so that any horse owner can try it on their own horse.</p>
+
+<div class="status">
+<p>The local Zoka model works well on single pictures but still falls short on real overnight video (for example a horse at the back wall, or a dog read as a horse). We are still working to improve it.</p>
+<p>In the meantime, our own monitoring uses a commercial video model, OpenAI GPT-6.3 Astra, which read our checked nights closely, with one known kind of mistake: a blanketed horse standing still through a whole 10 minute recording is sometimes read as lying. On live nights it happened three times (once on an earlier night, and twice on Chico's night of December 19), and in 3 of 52 readings when this kit sent the 13 benchmark videos four times. None led to an alert.</p>
+<p>Our goal remains a complete, end to end open source solution, and this project will return to it.</p>
+<p>It is a research tool, not a substitute for barn checks or a veterinarian.</p>
+</div>
+
+<h2>What Zoka does</h2>
+<p>A camera looks down into the stall. At our research site the software finds the horse several times a second and asks one question: what posture is this horse in right now? The released kit is simpler: it keeps one picture every 10 seconds, holds no horse finder, and asks the same question of each picture. Standing, resting on its chest, or lying flat on its side. Flat lying matters twice over. It is the only posture in which a horse reaches deep sleep, and it is the posture of a horse that is cast or down with colic.</p>
+<p>From that stream of answers come the things an owner wants to know in the morning: when the horse lay down, how long it stayed down, whether it lay flat, whether it rolled, when it got up, and how that compares with its own usual night.</p>
+<p>Three choices shaped the design at our research site. It runs on a small computer in the barn. It learns each horse's own normal, because one limit for every horse does not work. And a simple hand-written rule runs underneath the learned model, so a failure of the model leaves the simple rule working. Only the first of these is in the released kit: the kit applies the same limits to every horse, and the hand-written rule is not in it.</p>
+
+<h2>A view no existing model understood</h2>
+<p>Computer vision for horses had been built for a side view: gait, lameness, biomechanics. A stall camera does not see that horse. It looks down from the ceiling through a wide lens, because that is the only mount that covers a whole stall. From above, a horse can look like a featureless oval, and the difference that matters most, standing against resting on the chest, barely changes the outline. The pictures to teach a model this view did not exist, so the data set and the model were both built from nothing, from real horses in real stalls, across blankets, bedding and night lighting.</p>
+
+<h2>What we measured on single pictures</h2>
+<p>The scoreboard is a fixed test set: 110 labelled pictures from two full days that the model never trains on. Because the test never changes, the versions can be compared fairly. A new version replaced the old one only if it was better on this set and no worse on any number that matters for safety.</p>
+<table>
+<tr><th>On the fixed test set (110 pictures)</th><th class="n">June</th><th class="n">July</th><th class="n">Early August</th><th class="n">Late August</th></tr>
+<tr><td>Correct overall</td><td class="n">90.9%</td><td class="n">96.4%</td><td class="n">98.2%</td><td class="n">99.1%</td></tr>
+<tr><td>Lying horses found</td><td class="n">90.1%</td><td class="n">95.8%</td><td class="n">97.2%</td><td class="n">98.6%</td></tr>
+<tr><td>"Lying" calls that were right</td><td class="n">95.5%</td><td class="n">98.6%</td><td class="n">100.0%</td><td class="n">100.0%</td></tr>
+<tr><td>"Standing" calls that were right</td><td class="n">83.7%</td><td class="n">92.7%</td><td class="n">95.1%</td><td class="n">97.5%</td></tr>
+</table>
+<p>These are scores on pictures of a horse already cut out by the research site's own horse finder, all from one barn. They did not carry over to whole nights; see "Where it falls short: real overnight video" below.</p>
+<p>The learned model replaced a hand-written rule that missed about seven of every eight real lie downs. On 16 pictures of horses lying flat, the rule got none and the learned model got all 16.</p>
+<p>By mid September the training set held 2,210 labelled pictures, 986 of them of lying horses and 130 of horses lying flat. Flat lying is rare, so we stopped looking for it by shape and searched instead for pictures that resemble confirmed flat ones. That search returned flat pictures at sixteen times the rate of random sampling.</p>
+<p class="note">One correction belongs on the record. For two weeks in September the pipeline added each day's pictures to the training set before a person had reviewed the labels. The cause was found, the affected rounds were rebuilt from reviewed labels, and the test set and the running model were not affected.</p>
+
+<h2>What the barn taught us</h2>
+<ul>
+<li><strong>Horses differ by a factor of three.</strong> Seven horses averaged about two hours of lying rest a night, but the range ran from under one hour to four and a half. The longest single lie down that was normal for one horse was about an hour; for Chico it was more than three. One limit for the whole barn would be useless.</li>
+<li><strong>The simple rule misses the dangerous posture.</strong> On one night the old rule read horses as standing through tens of thousands of pictures in which they were lying flat, including one unbroken 92 minute stretch of deep sleep for Chico.</li>
+<li><strong>Alerts can be rare.</strong> Replayed silently over 38 nights and 266 horse-nights, the first alert rules would have fired three times.</li>
+<li><strong>A blind camera is not a quiet horse.</strong> When the barn computer lost power for nine hours, the system reported "camera dark", not seven horses refusing to lie down. A heartbeat from each camera makes that difference.</li>
+<li><strong>Stalls are not horses.</strong> When a different horse moved into a watched stall, its nights began to count toward the absent horse's history. The record now follows the horse, not the stall.</li>
+<li><strong>Dogs.</strong> Barn dogs that came into stalls to eat grain were read as horses, because the detector had only ever been shown horses and riders.</li>
+</ul>
+
+<h2>Where it falls short: real overnight video</h2>
+<p>Good scores on single pictures did not carry over to whole nights. On real overnight video the local model still makes mistakes that matter: a horse standing at the back wall is lost or misread, a dog is read as a horse, and a single wrong call in the wrong place can start or end a lie down that never happened. A night is thousands of pictures in a row, and an alert has to be right about the whole sequence, not about most of the pictures.</p>
+<p>In December 2026 we tested a different approach beside our own model: a commercial video model, OpenAI GPT-6.3 Astra, given one small picture every 10 seconds and asked what the horse did in each 10 minutes. On parts of three nights that a person had checked (about 30 and 40 minutes of two nights frame by frame, and one whole night to the minute), it found every lie down and every get up in those parts, each within a minute and most within 10 seconds, along with the flat spells and the one roll.</p>
+<p>It is not perfect. It sometimes reads a blanketed horse standing still through a whole 10 minute recording as lying. On live nights that happened three times: once on an earlier night, and twice on Chico's night of December 19 (21:50 and 22:20), both confirmed by his owner against the pictures and both set aside by the alert rules. On December 19 the released software sent the 13 benchmark videos to the provider four times, and 3 of the 52 readings were wrong in this way: one video was read as lying in two runs of four, and another as lying flat in one. The same pictures can get different answers from one run to the next. The kit's prompt now carries one added sentence about blanketed horses; in a small test of 10 requests it fixed one of the two problem videos and not the other. Separately, a get up that fell at the very end of a recording went unreported until the next recording showed the horse standing. The alert rules handle both, and no wrong reading led to an alert. Parts of three checked nights are a small sample, and none of them held a sick horse.</p>
+<p>On December 17 the commercial model watched one horse, Chico, live for a whole night for the first time. It read 56 of 62 ten minute recordings, reported two lie downs of 37 and 32 minutes with four short flat spells, and cost 3.67 US dollars. That night is the first night of the public benchmark. The horse's owner has confirmed the lie downs, the get ups and the flat spells of the benchmark stretches against the pictures, and corrected one time by 10 seconds.</p>
+<p>The same night shows where the local model stands. The posture model reads a horse that has already been cut out of the picture, so something must find the horse first. Freely available general purpose finders found the horse in none of the 780 benchmark pictures; a horse seen from above in a blanket does not look like the horses they were taught. Our research site's own finder does find him, but it is not part of the release, because the terms of a public dataset it was trained on are not yet checked. The local software is released with no finder at all.</p>
+<p class="note">The checked answers began as the commercial video model's own reading, so the first row leans in its favor: the check would not find a short event that the model missed entirely. No person appears in any benchmark picture; the horse's owner looked through all 780 and confirmed it.</p>
+<table>
+<tr><th>Reading of the benchmark night</th><th class="n">Events found (of 4)</th><th class="n">Events that did not happen</th><th class="n">Flat minutes read (7.7 checked)</th><th class="n">Alerts (right number: 0)</th></tr>
+<tr><td>Commercial video model, live night</td><td class="n">4</td><td class="n">0</td><td class="n">7.5</td><td class="n">0</td></tr>
+<tr><td>Commercial video model, run by this kit (the same videos sent again on December 19; the first of four runs)</td><td class="n">4</td><td class="n">0</td><td class="n">7.5</td><td class="n">0</td></tr>
+<tr><td>Local posture model after the research site's horse finder (finder not released)</td><td class="n">4</td><td class="n">0</td><td class="n">16.2</td><td class="n">0</td></tr>
+<tr><td>Local posture model as released (no horse finder)</td><td class="n">2</td><td class="n">10</td><td class="n">10.2</td><td class="n">4</td></tr>
+</table>
+<p>So for now our own monitoring uses the commercial model. It costs roughly four US dollars for one horse for one night, and it means small pictures of the stall leave the barn, which the local model never required. We treat that as a stopgap. The local model is still being improved, and the goal remains a complete, end to end open source solution.</p>
+
+<h2>What we are releasing</h2>
+<p>The release is for horse owners, not engineers.</p>
+<ul>
+<li><strong>One plain how to:</strong> watch your own horse at night with one camera, a small computer and free software. It can send alerts to your phone, but the alerts of the local model cannot be relied on yet. A second guide covers four stalls.</li>
+<li><strong>The local software and the posture model</strong>, with no cloud and no account with anyone. It shows the horse and writes a morning summary; its alerts cannot be relied on yet.</li>
+<li><strong>The optional upgrade:</strong> the exact prompt, settings and alert rules we use with the commercial video model, for owners who accept the cost and that pictures leave the property.</li>
+<li><strong>A small page</strong> that shows each horse with one tap.</li>
+<li><strong>A public benchmark:</strong> real nights of one horse, Chico, with the pictures, the checked answers, a scoring program, and how the local model and the commercial model each score. It starts with one night; more will follow.</li>
+<li><strong>The results</strong>, including what did not work.</li>
+</ul>
+
+<h2>What an alert means</h2>
+<p>An alert means "go and look". The current rules send one when a horse has been down more than two hours, flat more than thirty minutes, has rolled in a way that is not an ordinary roll, or has gone down and up twice within thirty minutes. Everything else goes into a morning summary. The rules were set on a small number of nights at one barn. They will miss things and they will sometimes be wrong.</p>
+
+<h2>What comes next</h2>
+<ul>
+<li>An openly licensed horse finder for the view from above. It is the piece the local path is missing.</li>
+<li>Close the gap on real overnight video with an openly licensed model, scored on the public benchmark.</li>
+<li>Per-horse limits in place of fixed ones, once a horse has enough nights of its own.</li>
+<li>Teach the detector what is not a horse: dogs and people.</li>
+<li>Rolling and restlessness as events read from motion, not from single pictures.</li>
+<li>Test at barns the model has never seen.</li>
+</ul>
+
+<h2>Words used on this page</h2>
+<p class="note"><strong>Sternal:</strong> lying upright on the chest. <strong>Flat:</strong> lying fully on the side, head and neck down. <strong>Fixed test set:</strong> labelled pictures the model never trains on, used to compare versions fairly. <strong>Horse-night:</strong> one horse watched for one night.</p>
+
+<p class="note">The work was done at Whip n Spur, the research barn, with the barn's permission. Chico belongs to the author.</p>
+
+</main>
+</body>
+</html>

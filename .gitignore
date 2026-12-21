@@ -1,0 +1,17 @@
+# Never part of the release: review sheets for the checker, private build helpers, test environments, run output.
+REVIEW_NOT_FOR_RELEASE/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+settings.json
+!horse-page/settings.json
+run*/
+# settings files hold camera passwords
+zoka-local/*.json
+astra-mode/*.json
+!zoka-local/settings.example.json
+!astra-mode/settings.example.json
+test.jpg
+horse-page/pictures/*.jpg
+horse-page/status/*.json

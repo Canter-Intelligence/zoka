@@ -1,0 +1,253 @@
+{
+ "reader": "zoka-local, posture model after the research site's own horse finder (the finder is not in this kit)",
+ "answers": [
+  {
+   "start": "2026-12-17 21:30:00",
+   "answer": {
+    "start_posture": "standing",
+    "end_posture": "standing",
+    "events": [],
+    "flat_stretches": [],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "horse found in 59 of 60 pictures"
+  },
+  {
+   "start": "2026-12-17 21:40:00",
+   "answer": {
+    "start_posture": "standing",
+    "end_posture": "lying_sternal",
+    "events": [
+     {
+      "kind": "lie_down",
+      "time": "21:49:00",
+      "confidence": null,
+      "note": "read from single pictures"
+     }
+    ],
+    "flat_stretches": [],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "horse found in 58 of 60 pictures"
+  },
+  {
+   "start": "2026-12-17 21:50:00",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "lying_sternal",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "21:50:20",
+      "end": "21:50:40",
+      "confidence": null
+     },
+     {
+      "start": "21:57:20",
+      "end": "21:57:50",
+      "confidence": null
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "horse found in 60 of 60 pictures"
+  },
+  {
+   "start": "2026-12-17 22:00:00",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "lying_flat",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "22:07:50",
+      "end": "22:08:30",
+      "confidence": null
+     },
+     {
+      "start": "22:09:00",
+      "end": "22:09:50",
+      "confidence": null
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "horse found in 60 of 60 pictures"
+  },
+  {
+   "start": "2026-12-17 22:10:00",
+   "answer": {
+    "start_posture": "lying_flat",
+    "end_posture": "lying_flat",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "22:10:00",
+      "end": "22:12:30",
+      "confidence": null
+     },
+     {
+      "start": "22:13:10",
+      "end": "22:16:10",
+      "confidence": null
+     },
+     {
+      "start": "22:17:50",
+      "end": "22:18:10",
+      "confidence": null
+     },
+     {
+      "start": "22:18:50",
+      "end": "22:19:50",
+      "confidence": null
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "horse found in 58 of 60 pictures"
+  },
+  {
+   "start": "2026-12-17 22:20:00",
+   "answer": {
+    "start_posture": "lying_flat",
+    "end_posture": "standing",
+    "events": [
+     {
+      "kind": "get_up",
+      "time": "22:26:00",
+      "confidence": null,
+      "note": "read from single pictures"
+     }
+    ],
+    "flat_stretches": [
+     {
+      "start": "22:20:00",
+      "end": "22:20:30",
+      "confidence": null
+     },
+     {
+      "start": "22:21:40",
+      "end": "22:24:00",
+      "confidence": null
+     },
+     {
+      "start": "22:24:40",
+      "end": "22:25:10",
+      "confidence": null
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "horse found in 41 of 60 pictures"
+  },
+  {
+   "start": "2026-12-17 22:30:00",
+   "answer": {
+    "start_posture": "standing",
+    "end_posture": "standing",
+    "events": [],
+    "flat_stretches": [],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "horse found in 30 of 60 pictures"
+  },
+  {
+   "start": "2026-12-18 00:50:00",
+   "answer": {
+    "start_posture": "standing",
+    "end_posture": "standing",
+    "events": [],
+    "flat_stretches": [],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "horse found in 59 of 60 pictures"
+  },
+  {
+   "start": "2026-12-18 01:00:00",
+   "answer": {
+    "start_posture": "standing",
+    "end_posture": "lying_sternal",
+    "events": [
+     {
+      "kind": "lie_down",
+      "time": "01:03:20",
+      "confidence": null,
+      "note": "read from single pictures"
+     }
+    ],
+    "flat_stretches": [],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "horse found in 52 of 60 pictures"
+  },
+  {
+   "start": "2026-12-18 01:10:00",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "lying_flat",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "01:18:50",
+      "end": "01:19:30",
+      "confidence": null
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "horse found in 48 of 60 pictures"
+  },
+  {
+   "start": "2026-12-18 01:20:00",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "lying_sternal",
+    "events": [],
+    "flat_stretches": [],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "horse found in 51 of 60 pictures"
+  },
+  {
+   "start": "2026-12-18 01:30:00",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "standing",
+    "events": [
+     {
+      "kind": "get_up",
+      "time": "01:36:00",
+      "confidence": null,
+      "note": "read from single pictures"
+     }
+    ],
+    "flat_stretches": [
+     {
+      "start": "01:34:10",
+      "end": "01:35:00",
+      "confidence": null
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "horse found in 51 of 60 pictures"
+  },
+  {
+   "start": "2026-12-18 01:40:00",
+   "answer": null,
+   "note": "horse found in 18 of 60 pictures"
+  }
+ ]
+}

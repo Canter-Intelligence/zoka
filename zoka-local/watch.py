@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""watch.py: watch one horse through the night on your own computer. Nothing leaves your property except the short
+text of an alert, and only if you set up phone alerts.
+
+  python3 watch.py                      watch the camera named in settings.json (leave it running)
+  python3 watch.py --video FILE [FILE ...] --start "2026-01-10 21:30:00"
+                                        read recorded video as if it were the camera, at once; messages are
+                                        printed, not sent. Use this to try the software before you mount a camera.
+                                        Its pictures and answers go to run-trial/ beside the settings; delete it when you like.
+  python3 watch.py --check              read settings.json, load the model files, and say what is missing
+
+Each picture is read by reader.py (a horse finder, then the posture model). The pictures of each 10 minute window
+become one answer; ../shared/rules.py decides what is worth an alert. The local model reads single pictures: it
+never reports a roll, and it still makes mistakes on real nights (see README.md).
+"""
+import sys
+if not (3, 10) <= sys.version_info[:2] <= (3, 14):
+    sys.exit(f"This kit needs Python 3.10 to 3.14 (the guide installs 3.13). This is Python {sys.version_info[0]}.{sys.version_info[1]}, and ONNX Runtime, which runs the model, "
+             "is not offered for it.\nMake the environment again with the two lines of step 2 of guides/one-stall.md:  python3.13 -m venv --clear .venv  and then the pip line.")
+import argparse, datetime as dt, json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent / "shared"))
+import night, rules
+NOT_INSTALLED = "A package this kit needs is not installed in this Python ({}). Run the pip line of step 2 of guides/one-stall.md, and start the kit with .venv/bin/python as the guide shows."
+try: from reader import Reader
+except ImportError as e: sys.exit(NOT_INSTALLED.format(e.name))
+
+
+def make_reader(s):
+    base = Path(s["_folder"])
+    posture = base / s.get("posture_model", "weights/zoka_posture.onnx")
+    finder = s.get("horse_finder_model") or None
+    if not posture.exists(): sys.exit(f"{posture} is missing")
+    if finder and not (base / finder).exists(): sys.exit(f"{base / finder} is missing (horse_finder_model in settings.json)")
+    try: return Reader(posture, base / finder if finder else None)
+    except ImportError as e: sys.exit(NOT_INSTALLED.format(e.name))
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Watch one horse through the night, locally.")
+    ap.add_argument("--settings", default=str(HERE / "settings.json")); ap.add_argument("--video", nargs="+"); ap.add_argument("--start")
+    ap.add_argument("--out"); ap.add_argument("--check", action="store_true")
+    a = ap.parse_args()
+    s = night.load_settings(a.settings); rd = make_reader(s); state = {"before": None}
+    from PIL import Image
+
+    def read_window(t0, pics):
+        samples = []
+        for t, p in pics:
+            r = rd.read(Image.open(p)); samples.append((t, r["posture"]))
+            with open(n.dir / "readings.jsonl", "a") as f: f.write(json.dumps({"time": t.strftime(night.F), **r}) + "\n")
+        answer, state["before"] = rules.answer_from_samples(t0, samples, state["before"])
+        found = sum(1 for _, w in samples if w != "not_found")
+        return (None if answer["start_posture"] == "cannot_tell" else answer), f"horse found in {found} of {len(samples)} pictures"
+
+    n = night.Night(s, read_window, "local posture model" + ("" if rd.finder else " (no horse finder)"), a.out or (night.trial_folder(s) if a.video else None))
+    if a.check:
+        print("settings read; posture model loaded" + ("; horse finder loaded" if rd.finder else "; NO horse finder: the whole picture goes to the posture model, which is much weaker"))
+        night.check_camera(s)
+        print("phone alerts: " + ("topic set" if s.get("ntfy_topic") else "not set; messages are only printed"))
+        return 0
+    if a.video:
+        if not a.start: sys.exit('give --start "YYYY-MM-DD HH:MM:SS": the clock time at which the first video begins')
+        sm = n.replay([Path(v) for v in a.video], dt.datetime.strptime(a.start, night.F))
+        print(json.dumps({k: sm[k] for k in ("lie_downs", "flat", "not_read", "set_aside", "windows_read", "windows")}, indent=1))
+        return 0
+    n.run()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

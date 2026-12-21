@@ -1,0 +1,83 @@
+{
+ "horse": "Chico",
+ "night": "2026-12-17",
+ "clock": "US Pacific time, printed on every picture",
+ "seconds_between_pictures": 10,
+ "status": "CONFIRMED. The lie downs, the get ups and the flat stretches were confirmed by the horse's owner against the pictures on Dec 19 2026. The times began as the video model's reading; the owner looked at the pictures around every change, corrected one time by 10 seconds (the flat stretch that begins at 01:18:50) and left the others as they were. No person appears in any picture: see the people line.",
+ "how_to_read": "An event time is the clock time of the first picture that shows the new posture. A flat stretch runs from the first flat picture to the last. Times can be no finer than the 10 seconds between pictures.",
+ "people": "CONFIRMED. No person appears in any picture of these stretches. The horse's owner looked through all 780 pictures and confirmed it on Dec 19 2026.",
+ "stretches": [
+  {
+   "start": "2026-12-17 21:30:00",
+   "end": "2026-12-17 22:40:00",
+   "windows": [
+    "windows/chico_2026-12-17_21-30-00.mp4",
+    "windows/chico_2026-12-17_21-40-00.mp4",
+    "windows/chico_2026-12-17_21-50-00.mp4",
+    "windows/chico_2026-12-17_22-00-00.mp4",
+    "windows/chico_2026-12-17_22-10-00.mp4",
+    "windows/chico_2026-12-17_22-20-00.mp4",
+    "windows/chico_2026-12-17_22-30-00.mp4"
+   ]
+  },
+  {
+   "start": "2026-12-18 00:50:00",
+   "end": "2026-12-18 01:50:00",
+   "windows": [
+    "windows/chico_2026-12-18_00-50-00.mp4",
+    "windows/chico_2026-12-18_01-00-00.mp4",
+    "windows/chico_2026-12-18_01-10-00.mp4",
+    "windows/chico_2026-12-18_01-20-00.mp4",
+    "windows/chico_2026-12-18_01-30-00.mp4",
+    "windows/chico_2026-12-18_01-40-00.mp4"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "kind": "lie_down",
+   "time": "2026-12-17 21:49:00"
+  },
+  {
+   "kind": "get_up",
+   "time": "2026-12-17 22:26:10"
+  },
+  {
+   "kind": "lie_down",
+   "time": "2026-12-18 01:03:20"
+  },
+  {
+   "kind": "get_up",
+   "time": "2026-12-18 01:35:30"
+  }
+ ],
+ "flat": [
+  {
+   "start": "2026-12-17 22:10:30",
+   "end": "2026-12-17 22:12:00"
+  },
+  {
+   "start": "2026-12-17 22:22:00",
+   "end": "2026-12-17 22:24:00"
+  },
+  {
+   "start": "2026-12-18 01:18:50",
+   "end": "2026-12-18 01:21:30"
+  },
+  {
+   "start": "2026-12-18 01:34:10",
+   "end": "2026-12-18 01:35:00"
+  }
+ ],
+ "rolls": [],
+ "notes": [
+  {
+   "time": "2026-12-17 22:24:00",
+   "note": "End of the second flat stretch: the head is not clearly visible at the end. The owner called it flat through 22:24:00 and on the chest (sternal) at 22:24:10."
+  },
+  {
+   "time": "2026-12-17 22:25:10",
+   "note": "Not an event. Head turned back to the side about 20 seconds while sternal, likely curling up or looking at something."
+  }
+ ]
+}

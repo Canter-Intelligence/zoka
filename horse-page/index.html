@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Horses</title>
+<style>
+  body { font: 16px/1.45 -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; color: #2b2a26; background: #f8f5ec; margin: 0; }
+  header { padding: 14px 16px 6px; }
+  h1 { font-size: 1.25em; margin: 0; color: #23402b; }
+  #when { color: #5d5a50; font-size: 14px; margin: 2px 0 0; }
+  #cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; padding: 10px 16px 40px; }
+  .card { background: #fff; border: 1px solid #d9d2bf; border-radius: 6px; overflow: hidden; cursor: pointer; }
+  .card:hover { border-color: #23402b; }
+  .card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #e9e4d6; }
+  .card .text { padding: 9px 12px 11px; }
+  .name { font-weight: 600; font-size: 1.1em; }
+  .stall { color: #5d5a50; font-size: 14px; float: right; padding-top: 3px; }
+  .line { font-size: 15px; margin-top: 3px; }
+  .note { color: #5d5a50; font-size: 14px; margin-top: 3px; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 3px; font-size: 14px; background: #e3ebe0; color: #23402b; }
+  .tag.down { background: #f1e3c8; color: #6b4a12; }
+  .old { color: #8b2e24; font-weight: 600; }
+  #one { display: none; position: fixed; inset: 0; background: #1d1c19; color: #f8f5ec; overflow: auto; }
+  #one img { display: block; width: 100%; max-height: 82vh; object-fit: contain; background: #000; }
+  #one .text { padding: 10px 14px 20px; }
+  #one .note, #one .stall { color: #cfc8b6; }
+  #back { display: inline-block; margin-top: 12px; padding: 7px 14px; border: 1px solid #cfc8b6; border-radius: 4px; color: #f8f5ec; text-decoration: none; }
+  #back:hover { background: #33312b; }
+  #problem { margin: 16px; padding: 10px 14px; border-left: 5px solid #8b2e24; background: #fff; display: none; }
+</style>
+</head>
+<body>
+<header><h1 id="title">Horses</h1><p id="when"></p></header>
+<div id="problem"></div>
+<div id="cards"></div>
+<div id="one"><img id="oneimg" alt=""><div class="text"><span class="stall" id="onestall"></span><div class="name" id="onename"></div><div class="line" id="oneline"></div><div class="note" id="onenote"></div><a id="back" href="#">All horses</a></div></div>
+
+<script>
+// One small page: a card for each stall, and one tap to a current picture of any horse.
+// The horses come from the night watch's own settings, handed over by serve.py as settings.json. The night watch keeps pictures/<id>.jpg and status/<id>.json fresh.
+// Save the address ending in #<id> on your phone's home screen and one tap opens that horse's current picture.
+let S = null, STATUS = {};
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const WORDS = { standing: "Standing", lying: "Lying down", unknown: "Not read", "not read yet": "Not read yet" };
+
+function age(text) {                      // minutes since a "YYYY-MM-DD HH:MM:SS" time on the watching computer's clock
+  if (!text) return null;
+  const t = new Date(text.replace(" ", "T"));
+  return isNaN(t) ? null : Math.max(0, Math.round((Date.now() - t.getTime()) / 60000));
+}
+function lines(h) {
+  const st = STATUS[h.id], out = { tag: "No reading yet", down: false, note: h.note || "", old: "" };
+  if (!st) { out.old = "No picture from the watch yet"; return out; }
+  out.tag = WORDS[st.posture] || st.posture; out.down = st.posture === "lying";
+  const a = age(st.picture_time);
+  if (a != null && a > (S.picture_old_after_minutes || 3)) out.old = "No new picture for " + a + " minutes";
+  else if (st.picture_time) out.note = "Picture " + st.picture_time.slice(11, 16) + (st.read_up_to ? ", read up to " + st.read_up_to.slice(11, 16) : "") + (out.note ? ". " + out.note : "");
+  return out;
+}
+function src(h) { return "pictures/" + encodeURIComponent(h.id) + ".jpg?t=" + Date.now(); }
+function fallback(img) { img.onerror = null; img.src = "pictures/no-picture.svg"; }
+
+function draw() {
+  const id = decodeURIComponent(location.hash.slice(1)), h = S.horses.find(x => x.id === id);
+  $("one").style.display = h ? "block" : "none";
+  if (h) {
+    const L = lines(h), img = $("oneimg"); img.onerror = () => fallback(img); img.src = src(h); img.alt = "Current picture of " + h.name;
+    $("onename").textContent = h.name; $("onestall").textContent = h.stall || "";
+    $("oneline").textContent = L.tag; $("onenote").textContent = L.old || L.note; $("onenote").className = L.old ? "note old" : "note";
+    document.title = h.name; return;
+  }
+  document.title = S.title || "Horses";
+  const box = $("cards"); box.replaceChildren();
+  for (const h of S.horses) {
+    const L = lines(h), card = el("div", "card"), img = el("img"), text = el("div", "text");
+    img.alt = "Current picture of " + h.name; img.onerror = () => fallback(img); img.src = src(h);
+    text.append(el("span", "stall", h.stall || ""), el("div", "name", h.name));
+    const line = el("div", "line"); line.append(el("span", "tag" + (L.down ? " down" : ""), L.tag)); text.append(line);
+    text.append(el("div", L.old ? "note old" : "note", L.old || L.note));
+    card.append(img, text); card.addEventListener("click", () => { location.hash = h.id; });
+    box.append(card);
+  }
+  $("when").textContent = "Updated " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
+async function refresh() {
+  try {
+    { S = await (await fetch("settings.json", { cache: "no-store" })).json(); S.horses = S.horses || S.example_horses || []; $("title").textContent = S.title || "Horses"; }
+    await Promise.all(S.horses.map(async h => {
+      try { const r = await fetch("status/" + encodeURIComponent(h.id) + ".json", { cache: "no-store" }); STATUS[h.id] = r.ok ? await r.json() : null; }
+      catch (e) { STATUS[h.id] = null; }
+    }));
+    $("problem").style.display = "none"; draw();
+  } catch (e) {
+    $("problem").textContent = "This page could not read settings.json. Open it through the small server (python3 serve.py), not by double clicking the file.";
+    $("problem").style.display = "block";
+  }
+}
+window.addEventListener("hashchange", () => { if (S) draw(); });
+refresh();
+setInterval(refresh, 20000);
+</script>
+</body>
+</html>
