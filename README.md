@@ -4,7 +4,7 @@ DRAFT, not published.
 
 Zoka is an open research project. It is for any horse owner who wants to know what their horse did overnight: when it lay down, how long it stayed down, whether it lay flat, whether it rolled, and when it got up. It needs one camera, one small computer and free software. No picture leaves your property unless you choose the optional upgrade described below. If you turn on phone messages, the text of each message goes through the ntfy notification service.
 
-It started with a colic episode that two people at one barn caught in time because they happened to look. Most colic is still found that way. The aim of this project is to notice the same signs when nobody is looking.
+Zoka is named for Zoe and Beka, who caught and treated a colic episode in Roman, the author's horse. Most colic is still found that way. The aim of this project is to notice the same signs when nobody is looking.
 
 ## Where the project stands
 
