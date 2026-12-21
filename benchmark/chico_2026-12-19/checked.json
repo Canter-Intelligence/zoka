@@ -1,0 +1,85 @@
+{
+ "horse": "Chico",
+ "night": "2026-12-19",
+ "clock": "US Pacific time, printed on every picture",
+ "seconds_between_pictures": 10,
+ "status": "CONFIRMED. The lie down, the get ups and the flat stretches were confirmed by the horse's owner against the pictures on Dec 21 2026. The times began as the video model's reading; the owner looked at the pictures around every change, corrected the end of three flat stretches by 10 seconds each (the stretches that begin at 19:57:30, 22:49:00 and 23:05:20) and left the other times as they were. No person appears in any picture: see the people line.",
+ "how_to_read": "An event time is the clock time of the first picture that shows the new posture. A flat stretch runs from the first flat picture to the last. Times can be no finer than the 10 seconds between pictures.",
+ "notes": [
+  "The video model read the whole 21:50 window and the whole 22:20 window as lying. The owner confirmed against the pictures that the horse stands through both windows, so the video model was wrong there. The checked answers hold no event in either window.",
+  "At 23:16:20 the body is mostly flat but the head is up; that picture is not counted as flat. The flat stretch begins at 23:16:30, as written."
+ ],
+ "people": "No person appears in any picture. The horse's owner looked through all 1,020 pictures of these stretches and confirmed it on Dec 21 2026.",
+ "stretches": [
+  {
+   "start": "2026-12-19 19:50:00",
+   "end": "2026-12-19 20:20:00",
+   "windows": [
+    "windows/chico_2026-12-19_19-50-00.mp4",
+    "windows/chico_2026-12-19_20-00-00.mp4",
+    "windows/chico_2026-12-19_20-10-00.mp4"
+   ]
+  },
+  {
+   "start": "2026-12-19 21:40:00",
+   "end": "2026-12-20 00:00:00",
+   "windows": [
+    "windows/chico_2026-12-19_21-40-00.mp4",
+    "windows/chico_2026-12-19_21-50-00.mp4",
+    "windows/chico_2026-12-19_22-00-00.mp4",
+    "windows/chico_2026-12-19_22-10-00.mp4",
+    "windows/chico_2026-12-19_22-20-00.mp4",
+    "windows/chico_2026-12-19_22-30-00.mp4",
+    "windows/chico_2026-12-19_22-40-00.mp4",
+    "windows/chico_2026-12-19_22-50-00.mp4",
+    "windows/chico_2026-12-19_23-00-00.mp4",
+    "windows/chico_2026-12-19_23-10-00.mp4",
+    "windows/chico_2026-12-19_23-20-00.mp4",
+    "windows/chico_2026-12-19_23-30-00.mp4",
+    "windows/chico_2026-12-19_23-40-00.mp4",
+    "windows/chico_2026-12-19_23-50-00.mp4"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "kind": "get_up",
+   "time": "2026-12-19 20:14:30"
+  },
+  {
+   "kind": "lie_down",
+   "time": "2026-12-19 22:34:00"
+  },
+  {
+   "kind": "get_up",
+   "time": "2026-12-19 23:53:00"
+  }
+ ],
+ "flat": [
+  {
+   "start": "2026-12-19 19:57:30",
+   "end": "2026-12-19 19:58:20"
+  },
+  {
+   "start": "2026-12-19 20:10:30",
+   "end": "2026-12-19 20:12:40"
+  },
+  {
+   "start": "2026-12-19 22:49:00",
+   "end": "2026-12-19 22:50:40"
+  },
+  {
+   "start": "2026-12-19 23:05:20",
+   "end": "2026-12-19 23:07:30"
+  },
+  {
+   "start": "2026-12-19 23:16:30",
+   "end": "2026-12-19 23:26:30"
+  },
+  {
+   "start": "2026-12-19 23:39:00",
+   "end": "2026-12-19 23:47:20"
+  }
+ ],
+ "rolls": []
+}

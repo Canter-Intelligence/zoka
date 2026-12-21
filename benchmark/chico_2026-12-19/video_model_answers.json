@@ -1,0 +1,421 @@
+{
+ "reader": "OpenAI GPT-6.3 Astra, one request for each window video, prompt in video-model/prompt.txt as it was before the blanket sentence was added on Dec 20 2026. This is the live night.",
+ "answers": [
+  {
+   "start": "2026-12-19 19:50:00",
+   "video": "windows/chico_2026-12-19_19-50-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "lying_sternal",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "19:57:30",
+      "end": "19:58:10",
+      "confidence": 0.97
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": [
+     {
+      "start": "19:57:20",
+      "end": "19:57:30",
+      "reason": "The horse moves from sternal to flat lying between frames. The exact transition time cannot be determined."
+     },
+     {
+      "start": "19:58:10",
+      "end": "19:58:20",
+      "reason": "The horse returns from flat to sternal lying between frames. The exact transition time cannot be determined."
+     }
+    ]
+   },
+   "cost_usd": 0.0713,
+   "seconds_to_answer": 22.8
+  },
+  {
+   "start": "2026-12-19 20:00:00",
+   "video": "windows/chico_2026-12-19_20-00-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "lying_sternal",
+    "events": [],
+    "flat_stretches": [],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "cost_usd": 0.0624,
+   "seconds_to_answer": 16.1
+  },
+  {
+   "start": "2026-12-19 20:10:00",
+   "video": "windows/chico_2026-12-19_20-10-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "standing",
+    "events": [
+     {
+      "kind": "get_up",
+      "time": "20:14:30",
+      "confidence": 0.95,
+      "note": "First frame showing the horse upright on its feet. It was still lying sternally at 20:14:20."
+     }
+    ],
+    "flat_stretches": [
+     {
+      "start": "20:10:30",
+      "end": "20:12:40",
+      "confidence": 0.98
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": [
+     {
+      "start": "20:10:20",
+      "end": "20:10:30",
+      "reason": "The horse is lowering onto its side. The exact moment its head and neck come fully down cannot be determined between frames."
+     },
+     {
+      "start": "20:12:30",
+      "end": "20:12:40",
+      "reason": "The horse changes from lying flat to lying sternally with its head raised. The exact transition time cannot be determined between frames."
+     },
+     {
+      "start": "20:14:20",
+      "end": "20:14:30",
+      "reason": "The exact moment the horse reaches standing cannot be determined between frames."
+     }
+    ]
+   },
+   "cost_usd": 0.0914,
+   "seconds_to_answer": 24.7
+  },
+  {
+   "start": "2026-12-19 21:40:00",
+   "video": "windows/chico_2026-12-19_21-40-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "standing",
+    "end_posture": "standing",
+    "events": [],
+    "flat_stretches": [],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "cost_usd": 0.0947,
+   "seconds_to_answer": 22.1
+  },
+  {
+   "start": "2026-12-19 21:50:00",
+   "video": "windows/chico_2026-12-19_21-50-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "lying_sternal",
+    "events": [],
+    "flat_stretches": [],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "cost_usd": 0.0658,
+   "seconds_to_answer": 19.1
+  },
+  {
+   "start": "2026-12-19 22:00:00",
+   "video": "windows/chico_2026-12-19_22-00-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "standing",
+    "end_posture": "standing",
+    "events": [],
+    "flat_stretches": [],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "cost_usd": 0.0673,
+   "seconds_to_answer": 17.9
+  },
+  {
+   "start": "2026-12-19 22:10:00",
+   "video": "windows/chico_2026-12-19_22-10-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "standing",
+    "end_posture": "standing",
+    "events": [],
+    "flat_stretches": [],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "cost_usd": 0.104,
+   "seconds_to_answer": 24.6
+  },
+  {
+   "start": "2026-12-19 22:20:00",
+   "video": "windows/chico_2026-12-19_22-20-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "lying_sternal",
+    "events": [],
+    "flat_stretches": [],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "cost_usd": 0.0782,
+   "seconds_to_answer": 19.5
+  },
+  {
+   "start": "2026-12-19 22:30:00",
+   "video": "windows/chico_2026-12-19_22-30-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "standing",
+    "end_posture": "lying_sternal",
+    "events": [
+     {
+      "kind": "lie_down",
+      "time": "22:34:00",
+      "confidence": 0.98,
+      "note": "First frame clearly showing the horse down in sternal recumbency. The horse is lowering itself at 22:33:50."
+     }
+    ],
+    "flat_stretches": [],
+    "skipped": [],
+    "cannot_tell": [
+     {
+      "start": "22:33:50",
+      "end": "22:34:00",
+      "reason": "The exact moment the horse finishes lying down cannot be determined between the 10-second frames."
+     }
+    ]
+   },
+   "cost_usd": 0.0901,
+   "seconds_to_answer": 20.1
+  },
+  {
+   "start": "2026-12-19 22:40:00",
+   "video": "windows/chico_2026-12-19_22-40-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "lying_flat",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "22:49:00",
+      "end": "22:49:50",
+      "confidence": 0.97
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": [
+     {
+      "start": "22:48:50",
+      "end": "22:49:00",
+      "reason": "The horse transitions from sternal lying to flat lying between consecutive frames. The exact transition time cannot be determined."
+     }
+    ]
+   },
+   "cost_usd": 0.0828,
+   "seconds_to_answer": 19.9
+  },
+  {
+   "start": "2026-12-19 22:50:00",
+   "video": "windows/chico_2026-12-19_22-50-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_flat",
+    "end_posture": "lying_sternal",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "22:50:00",
+      "end": "22:50:50",
+      "confidence": 0.96
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": [
+     {
+      "start": "22:50:40",
+      "end": "22:50:50",
+      "reason": "The horse changes from lying flat to lying sternal between these frames. The exact transition time is not visible; 22:50:50 is the first frame showing sternal lying."
+     }
+    ]
+   },
+   "cost_usd": 0.0732,
+   "seconds_to_answer": 19.4
+  },
+  {
+   "start": "2026-12-19 23:00:00",
+   "video": "windows/chico_2026-12-19_23-00-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "lying_sternal",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "23:05:20",
+      "end": "23:07:20",
+      "confidence": 0.94
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": [
+     {
+      "start": "23:04:50",
+      "end": "23:05:20",
+      "reason": "The horse moves from sternal lying onto its side. Its head and neck position during the transition makes the exact onset of fully flat lying uncertain. No definite movement onto its back is visible."
+     },
+     {
+      "start": "23:07:20",
+      "end": "23:07:30",
+      "reason": "The horse changes from flat lying to sternal lying between these frames. The exact transition time is not visible."
+     }
+    ]
+   },
+   "cost_usd": 0.0866,
+   "seconds_to_answer": 21.4
+  },
+  {
+   "start": "2026-12-19 23:10:00",
+   "video": "windows/chico_2026-12-19_23-10-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "lying_flat",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "23:16:30",
+      "end": "23:19:50",
+      "confidence": 0.98
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": [
+     {
+      "start": "23:16:20",
+      "end": "23:16:30",
+      "reason": "The horse is transitioning from sternal to flat lying. The exact moment its head and neck settle fully down cannot be determined from the 10-second frame interval."
+     }
+    ]
+   },
+   "cost_usd": 0.0621,
+   "seconds_to_answer": 17.8
+  },
+  {
+   "start": "2026-12-19 23:20:00",
+   "video": "windows/chico_2026-12-19_23-20-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_flat",
+    "end_posture": "lying_sternal",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "23:20:00",
+      "end": "23:26:30",
+      "confidence": 0.99
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": [
+     {
+      "start": "23:26:20",
+      "end": "23:26:30",
+      "reason": "The horse changes from lying flat to lying sternal between consecutive frames. The exact transition time cannot be determined. No roll onto the back is visible."
+     }
+    ]
+   },
+   "cost_usd": 0.0621,
+   "seconds_to_answer": 17.5
+  },
+  {
+   "start": "2026-12-19 23:30:00",
+   "video": "windows/chico_2026-12-19_23-30-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "lying_flat",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "23:39:00",
+      "end": "23:39:50",
+      "confidence": 0.94
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": [
+     {
+      "start": "23:38:50",
+      "end": "23:39:00",
+      "reason": "The horse changes from lying_sternal to lying_flat between sampled frames. The exact transition time cannot be determined."
+     }
+    ]
+   },
+   "cost_usd": 0.0762,
+   "seconds_to_answer": 21.2
+  },
+  {
+   "start": "2026-12-19 23:40:00",
+   "video": "windows/chico_2026-12-19_23-40-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_flat",
+    "end_posture": "lying_sternal",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "23:40:00",
+      "end": "23:47:20",
+      "confidence": 0.97
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": [
+     {
+      "start": "23:47:20",
+      "end": "23:47:30",
+      "reason": "The horse transitions from lying flat to lying sternal between sampled frames. The exact transition time cannot be determined."
+     }
+    ]
+   },
+   "cost_usd": 0.0902,
+   "seconds_to_answer": 23.3
+  },
+  {
+   "start": "2026-12-19 23:50:00",
+   "video": "windows/chico_2026-12-19_23-50-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "standing",
+    "events": [
+     {
+      "kind": "get_up",
+      "time": "23:53:00",
+      "confidence": 0.99,
+      "note": "The horse is rising at 23:52:50 and is clearly standing at 23:53:00, the first frame confirming standing."
+     }
+    ],
+    "flat_stretches": [],
+    "skipped": [],
+    "cannot_tell": [
+     {
+      "start": "23:52:50",
+      "end": "23:53:00",
+      "reason": "The exact moment the horse completed getting up cannot be determined between the 10-second frames."
+     }
+    ]
+   },
+   "cost_usd": 0.0787,
+   "seconds_to_answer": 21.0
+  }
+ ]
+}

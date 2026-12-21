@@ -1,0 +1,172 @@
+{
+ "horse": "Chico",
+ "night": "2026-12-18",
+ "clock": "US Pacific time, printed on every picture",
+ "seconds_between_pictures": 10,
+ "status": "CONFIRMED. The lie downs, the get ups and the flat stretches were confirmed by the horse's owner against the pictures on Dec 21 2026. The times began as the video model's reading; the owner looked at the pictures around every change. One lie down in the video model's reading (20:09:20) did not happen and was taken out. One flat start and six flat ends were corrected, by 10 or 20 seconds each (the stretches that now begin at 23:37:00, 00:06:10, 00:30:10, 04:02:50, 04:11:20, 04:48:30 and 05:00:50). The other times were left as they were. No person appears in any picture: see the people line.",
+ "how_to_read": "An event time is the clock time of the first picture that shows the new posture. A flat stretch runs from the first flat picture to the last. Times can be no finer than the 10 seconds between pictures.",
+ "notes": [
+  "20:09:20: the video model reported a lie down. The owner confirmed against the pictures that the horse stands with his head down in the hay, so the video model was wrong. The checked answers hold no event in the 20:00 window; that window is kept in the benchmark so the wrong reading counts in the scores.",
+  "23:39:10, the end of the flat stretch that begins at 23:37:00: right, but marginal.",
+  "23:55:20, the end of the flat stretch that begins at 23:48:30: right. The next picture, 23:55:30, is marginal and is not counted as flat.",
+  "00:35:50, the end of the flat stretch that begins at 00:30:10: at 00:36:00 the horse is on his chest, not flat.",
+  "04:04:30, the end of the flat stretch that begins at 04:02:50: 04:04:30 is definitely flat. The next picture, 04:04:40, is marginal and is not counted as flat."
+ ],
+ "people": "No person appears in any picture. The horse's owner looked through all 1,740 pictures of these stretches and confirmed it on Dec 21 2026.",
+ "stretches": [
+  {
+   "start": "2026-12-18 20:00:00",
+   "end": "2026-12-18 20:10:00",
+   "windows": [
+    "windows/chico_2026-12-18_20-00-00.mp4"
+   ]
+  },
+  {
+   "start": "2026-12-18 21:30:00",
+   "end": "2026-12-18 22:40:00",
+   "windows": [
+    "windows/chico_2026-12-18_21-30-00.mp4",
+    "windows/chico_2026-12-18_21-40-00.mp4",
+    "windows/chico_2026-12-18_21-50-00.mp4",
+    "windows/chico_2026-12-18_22-00-00.mp4",
+    "windows/chico_2026-12-18_22-10-00.mp4",
+    "windows/chico_2026-12-18_22-20-00.mp4",
+    "windows/chico_2026-12-18_22-30-00.mp4"
+   ]
+  },
+  {
+   "start": "2026-12-18 23:10:00",
+   "end": "2026-12-19 00:40:00",
+   "windows": [
+    "windows/chico_2026-12-18_23-10-00.mp4",
+    "windows/chico_2026-12-18_23-20-00.mp4",
+    "windows/chico_2026-12-18_23-30-00.mp4",
+    "windows/chico_2026-12-18_23-40-00.mp4",
+    "windows/chico_2026-12-18_23-50-00.mp4",
+    "windows/chico_2026-12-19_00-00-00.mp4",
+    "windows/chico_2026-12-19_00-10-00.mp4",
+    "windows/chico_2026-12-19_00-20-00.mp4",
+    "windows/chico_2026-12-19_00-30-00.mp4"
+   ]
+  },
+  {
+   "start": "2026-12-19 03:40:00",
+   "end": "2026-12-19 05:40:00",
+   "windows": [
+    "windows/chico_2026-12-19_03-40-00.mp4",
+    "windows/chico_2026-12-19_03-50-00.mp4",
+    "windows/chico_2026-12-19_04-00-00.mp4",
+    "windows/chico_2026-12-19_04-10-00.mp4",
+    "windows/chico_2026-12-19_04-20-00.mp4",
+    "windows/chico_2026-12-19_04-30-00.mp4",
+    "windows/chico_2026-12-19_04-40-00.mp4",
+    "windows/chico_2026-12-19_04-50-00.mp4",
+    "windows/chico_2026-12-19_05-00-00.mp4",
+    "windows/chico_2026-12-19_05-10-00.mp4",
+    "windows/chico_2026-12-19_05-20-00.mp4",
+    "windows/chico_2026-12-19_05-30-00.mp4"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "kind": "lie_down",
+   "time": "2026-12-18 21:38:20"
+  },
+  {
+   "kind": "get_up",
+   "time": "2026-12-18 22:33:00"
+  },
+  {
+   "kind": "lie_down",
+   "time": "2026-12-18 23:20:20"
+  },
+  {
+   "kind": "get_up",
+   "time": "2026-12-19 00:36:10"
+  },
+  {
+   "kind": "lie_down",
+   "time": "2026-12-19 03:47:20"
+  },
+  {
+   "kind": "get_up",
+   "time": "2026-12-19 05:31:10"
+  }
+ ],
+ "flat": [
+  {
+   "start": "2026-12-18 21:54:20",
+   "end": "2026-12-18 21:55:50"
+  },
+  {
+   "start": "2026-12-18 22:02:20",
+   "end": "2026-12-18 22:07:30"
+  },
+  {
+   "start": "2026-12-18 22:14:50",
+   "end": "2026-12-18 22:22:20"
+  },
+  {
+   "start": "2026-12-18 22:29:20",
+   "end": "2026-12-18 22:32:40"
+  },
+  {
+   "start": "2026-12-18 23:37:00",
+   "end": "2026-12-18 23:39:10"
+  },
+  {
+   "start": "2026-12-18 23:48:30",
+   "end": "2026-12-18 23:55:20"
+  },
+  {
+   "start": "2026-12-19 00:06:10",
+   "end": "2026-12-19 00:12:30"
+  },
+  {
+   "start": "2026-12-19 00:19:00",
+   "end": "2026-12-19 00:25:10"
+  },
+  {
+   "start": "2026-12-19 00:30:10",
+   "end": "2026-12-19 00:35:50"
+  },
+  {
+   "start": "2026-12-19 04:02:50",
+   "end": "2026-12-19 04:04:30"
+  },
+  {
+   "start": "2026-12-19 04:11:20",
+   "end": "2026-12-19 04:14:10"
+  },
+  {
+   "start": "2026-12-19 04:21:20",
+   "end": "2026-12-19 04:24:40"
+  },
+  {
+   "start": "2026-12-19 04:30:40",
+   "end": "2026-12-19 04:37:20"
+  },
+  {
+   "start": "2026-12-19 04:39:10",
+   "end": "2026-12-19 04:41:20"
+  },
+  {
+   "start": "2026-12-19 04:42:10",
+   "end": "2026-12-19 04:46:20"
+  },
+  {
+   "start": "2026-12-19 04:48:30",
+   "end": "2026-12-19 04:51:40"
+  },
+  {
+   "start": "2026-12-19 05:00:50",
+   "end": "2026-12-19 05:12:20"
+  },
+  {
+   "start": "2026-12-19 05:20:30",
+   "end": "2026-12-19 05:28:50"
+  }
+ ],
+ "rolls": []
+}

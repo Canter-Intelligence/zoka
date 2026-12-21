@@ -119,7 +119,7 @@
 <div><img src="img/chico-chest.jpg" width="480" height="270" loading="lazy" alt="Night picture from above: Chico in a blanket, lying on his chest">On his chest</div>
 <div><img src="img/chico-flat.jpg" width="480" height="270" loading="lazy" alt="Night picture from above: Chico in a blanket, lying flat on his side with his legs stretched out">Flat</div>
 </div>
-<figcaption>Chico on the benchmark night, as the camera sees him: one picture every 10 seconds, in infrared light.</figcaption>
+<figcaption>Chico on the first benchmark night, as the camera sees him: one picture every 10 seconds, in infrared light.</figcaption>
 </figure>
 
 <h2>What we measured on single pictures</h2>
@@ -163,7 +163,7 @@
 <p>On December 17 the video model watched one horse, Chico, live for a whole night for the first time. It read 56 of 62 ten minute recordings, reported two lie downs of 37 and 32 minutes with four short flat spells, and cost 3.67 US dollars. Two stretches of that night, 130 minutes in all, are the first night of the public benchmark. The horse's owner has confirmed the lie downs, the get ups and the flat spells of those stretches against the pictures, and corrected one time by 10 seconds.</p>
 <p>The same night shows where the local model stands. The posture model reads a horse that has already been cut out of the picture, so something must find the horse first. Freely available general purpose finders found the horse in none of the 780 benchmark pictures; a horse seen from above in a blanket does not look like the horses they were taught. Our research site's own finder does find him, but it is not part of the release, because the terms of a public dataset it was trained on are not yet checked. The local software is released with no finder at all.</p>
 <figure>
-<svg viewBox="0 0 720 190" role="img" aria-label="Timeline of the benchmark night: the checked answers, the video model and the local model, each as a band colored by posture" style="width:100%;height:auto;font:12px -apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
+<svg viewBox="0 0 720 190" role="img" aria-label="Timeline of the first benchmark night: the checked answers, the video model and the local model, each as a band colored by posture" style="width:100%;height:auto;font:12px -apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
 <text x="0" y="17" fill="#2b2a26" font-weight="600">Checked by a person</text>
 <rect x="0.0" y="22" width="103.2" height="22" fill="#e4dcc6"/>
 <rect x="103.2" y="22" width="201.8" height="22" fill="#6f9a78"/>
@@ -249,13 +249,23 @@
 </svg>
 <figcaption>The two benchmark stretches, 21:30 to 22:40 and 00:50 to 01:50. The video model's band (the live night) matches the checked one almost exactly. The local model, as released, breaks each lie down into pieces and misses the start and the end of the first.</figcaption>
 </figure>
-<p class="note">The checked answers began as the video model's own reading, so the first row leans in its favor: the check would not find a short event that the model missed entirely. No person appears in any benchmark picture; the horse's owner looked through all 780 and confirmed it.</p>
+<p class="note">The checked answers began as the video model's own reading, so its rows lean in its favor: the check would not find a short event that the model missed entirely. No person appears in any benchmark picture; the horse's owner looked through all 3,540 and confirmed it. The table holds the video model's three wrong readings: the one event that did not happen on night two, and the two videos set aside on night three.</p>
 <table>
-<tr><th>Reading of the benchmark night</th><th class="n">Events found (of 4)</th><th class="n">Events that did not happen</th><th class="n">Flat minutes read (7.7 checked)</th><th class="n">Alerts (right number: 0)</th></tr>
-<tr><td>Video model, live night</td><td class="n">4</td><td class="n">0</td><td class="n">7.5</td><td class="n">0</td></tr>
-<tr><td>Video model, kit as released (the same videos sent on December 21; one run)</td><td class="n">4</td><td class="n">0</td><td class="n">7.8</td><td class="n">0</td></tr>
-<tr><td>Local posture model after the research site's horse finder (finder not released)</td><td class="n">4</td><td class="n">0</td><td class="n">16.2</td><td class="n">0</td></tr>
-<tr><td>Local posture model as released (no horse finder)</td><td class="n">2</td><td class="n">8</td><td class="n">8.7</td><td class="n">4</td></tr>
+<tr><th>Reading</th><th class="n">Events found</th><th class="n">Events that did not happen</th><th class="n">Flat minutes read</th><th class="n">Alerts (right number: 0)</th><th class="n">Videos misread and set aside</th></tr>
+<tr><th colspan="6">Night one, December 17: 4 events, 7.7 flat minutes checked, 13 videos</th></tr>
+<tr><td>Video model, live night</td><td class="n">4 of 4</td><td class="n">0</td><td class="n">7.5</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td>Video model, kit as released (the same videos sent on December 21; one run)</td><td class="n">4 of 4</td><td class="n">0</td><td class="n">7.8</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td>Local posture model after the research site's horse finder (finder not released)</td><td class="n">4 of 4</td><td class="n">0</td><td class="n">16.2</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td>Local posture model as released (no horse finder)</td><td class="n">2 of 4</td><td class="n">8</td><td class="n">8.7</td><td class="n">4</td><td class="n">0</td></tr>
+<tr><th colspan="6">Night two, December 18: 6 events, 91.5 flat minutes checked, 29 videos</th></tr>
+<tr><td>Video model, live night</td><td class="n">6 of 6</td><td class="n">1</td><td class="n">92.2</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td>Local posture model as released (no horse finder)</td><td class="n">4 of 6</td><td class="n">16</td><td class="n">146.2</td><td class="n">7</td><td class="n">0</td></tr>
+<tr><th colspan="6">Night three, December 19: 3 events, 26.2 flat minutes checked, 17 videos</th></tr>
+<tr><td>Video model, live night</td><td class="n">3 of 3</td><td class="n">0</td><td class="n">26.0</td><td class="n">0</td><td class="n">2</td></tr>
+<tr><td>Local posture model as released (no horse finder)</td><td class="n">2 of 3</td><td class="n">11</td><td class="n">73.7</td><td class="n">7</td><td class="n">0</td></tr>
+<tr><th colspan="6">All three nights: 13 events, 125.4 flat minutes checked, 59 videos</th></tr>
+<tr><td>Video model, live nights</td><td class="n">13 of 13</td><td class="n">1</td><td class="n">125.7</td><td class="n">0</td><td class="n">2</td></tr>
+<tr><td>Local posture model as released (no horse finder)</td><td class="n">8 of 13</td><td class="n">35</td><td class="n">228.6</td><td class="n">18</td><td class="n">0</td></tr>
 </table>
 <p>So for now our own monitoring uses the video model. It costs about 4 to 6 US dollars for one horse for one night, and small pictures of the stall leave the barn, which the local model never required. We treat that as a stopgap.</p>
 
@@ -266,7 +276,7 @@
 <li><strong>The local software and the posture model</strong>, with no cloud and no account with anyone. It shows the horse and writes a morning summary; its alerts are not yet reliable enough to depend on alone.</li>
 <li><strong>The optional upgrade:</strong> the exact prompt, settings and alert rules we use with a commercial video model, for owners willing to pay for it as they go (about 4 to 6 US dollars per horse per night) and comfortable with small pictures of the stall leaving their property. Pictures are deleted from the provider after each answer, and nothing else needs to be stored in the cloud.</li>
 <li><strong>A small page</strong> that shows each horse with one tap.</li>
-<li><strong>A public benchmark:</strong> real nights of one horse, Chico, with the pictures, the checked answers, a scoring program, and how the local model and the commercial model each score. It starts with one night; more will follow.</li>
+<li><strong>A public benchmark:</strong> real nights of one horse, Chico, with the pictures, the checked answers, a scoring program, and how the local model and the commercial model each score. It holds parts of three nights of one week: 59 videos, 13 lie downs and get ups.</li>
 <li><strong>The results:</strong> what nine months of building at the research barn produced, including what did not work.</li>
 </ul>
 
@@ -315,13 +325,13 @@
 
 <h2 id="known">Known issues and things to watch</h2>
 <ul>
-<li><strong>A standing horse in a blanket read as lying.</strong> Six times the video model read a horse standing still as lying for a whole 10 minute recording: once on an earlier night, twice on Chico's night of December 19 (21:50 and 22:20), and in 3 of 52 readings when the kit sent the 13 benchmark videos to the provider four times. The alert rules set such a recording aside when the recordings around it show the horse standing, and hold it back for one recording before it can send anything. None led to an alert. The kit now also asks a second time about any recording read as lying from start to end. In testing on December 21, this second look caught the blanket mistake on all four of Chico's recordings where it had happened: 24 of 24 answers right, 12 on those four recordings and 12 on four recordings where he really lies.</li>
-<li><strong>Head down in the hay read as a lie down.</strong> Once, on December 18, Chico stood with his head down and the video model reported a lie down. The two recordings after it were not read, so nothing corrected it that night. No alert followed, but the rules have no safeguard for this one.</li>
+<li><strong>A standing horse in a blanket read as lying.</strong> Six times the video model read a horse standing still as lying for a whole 10 minute recording: once on an earlier night, twice on Chico's night of December 19 (21:50 and 22:20; both are in the benchmark, night three), and in 3 of 52 readings when the kit sent the 13 benchmark videos to the provider four times. The alert rules set such a recording aside when the recordings around it show the horse standing, and hold it back for one recording before it can send anything. None led to an alert. The kit now also asks a second time about any recording read as lying from start to end. In testing on December 21, this second look caught the blanket mistake on all four of Chico's recordings where it had happened: 24 of 24 answers right, 12 on those four recordings and 12 on four recordings where he really lies.</li>
+<li><strong>Head down in the hay read as a lie down.</strong> Once, on December 18 at 20:09, Chico stood with his head down and the video model reported a lie down. That video is in the benchmark (night two), where it counts as an event that did not happen. The two recordings after it were not read, so nothing corrected it that night. No alert followed, but the rules have no safeguard for this one.</li>
 <li><strong>The same pictures can get different answers.</strong> Of the 13 benchmark videos, ten were read the same way in all four runs of December 19, two in three of four, and one in two of four.</li>
 <li><strong>One added sentence in the prompt.</strong> The kit's prompt carries a sentence about blanketed horses. In a small test of 10 requests it fixed one of the two problem videos and not the other.</li>
 <li><strong>A get up at the very end of a recording</strong> went unreported until the next recording showed the horse standing. The rules read it from the two postures.</li>
 <li><strong>Alerts are not instant.</strong> The night is read in 10 minute pieces, so an alert arrives up to about 12 minutes after the thing it is about, sometimes 10 minutes later.</li>
-<li><strong>The local model as released</strong> has no horse finder. It cannot tell an empty stall from a horse, it broke lie downs into pieces on the benchmark night, and it would have sent four alerts when nothing was wrong.</li>
+<li><strong>The local model as released</strong> has no horse finder. It cannot tell an empty stall from a horse, it broke lie downs into pieces on all three benchmark nights, and it would have sent 18 alerts over those nights when nothing was wrong.</li>
 <li><strong>The kit's video model programs</strong> were changed on December 21 after an outside review and then read the 13 benchmark videos once more, all 13 right; that run is the kit row in the table above, and the second look was off in it. They have never run for a whole live night from a real camera.</li>
 <li><strong>A second look, on by default.</strong> The kit asks a sharper question a second time about a recording read as lying from start to end, and counts the recording only when both answers agree. In testing it was right in 24 of 24 requests on eight recordings. That is a small test on one horse, the second look has not yet run through a whole night, and it adds about 50 US cents for each hour the horse lies down.</li>
 <li><strong>The picture page has no login.</strong> Anyone on the same network can open it; the guide says how to keep it private.</li>

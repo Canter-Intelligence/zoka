@@ -1,0 +1,685 @@
+{
+ "reader": "zoka-local as it is in this kit: posture model on the whole picture (no horse finder); a picture read with a confidence below 0.5 counts as not read",
+ "answers": [
+  {
+   "start": "2026-12-18 20:00:00",
+   "answer": {
+    "start_posture": "standing",
+    "end_posture": "standing",
+    "events": [],
+    "flat_stretches": [],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "a posture read in 60 of 60 pictures; no horse finder, so an empty stall cannot be told from a horse"
+  },
+  {
+   "start": "2026-12-18 21:30:00",
+   "answer": {
+    "start_posture": "standing",
+    "end_posture": "standing",
+    "events": [],
+    "flat_stretches": [],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "a posture read in 60 of 60 pictures; no horse finder, so an empty stall cannot be told from a horse"
+  },
+  {
+   "start": "2026-12-18 21:40:00",
+   "answer": {
+    "start_posture": "standing",
+    "end_posture": "standing",
+    "events": [],
+    "flat_stretches": [],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "a posture read in 60 of 60 pictures; no horse finder, so an empty stall cannot be told from a horse"
+  },
+  {
+   "start": "2026-12-18 21:50:00",
+   "answer": {
+    "start_posture": "standing",
+    "end_posture": "standing",
+    "events": [
+     {
+      "kind": "lie_down",
+      "time": "21:54:20",
+      "confidence": null,
+      "note": "read from single pictures"
+     },
+     {
+      "kind": "get_up",
+      "time": "21:56:00",
+      "confidence": null,
+      "note": "read from single pictures"
+     }
+    ],
+    "flat_stretches": [
+     {
+      "start": "21:54:20",
+      "end": "21:55:50",
+      "confidence": null
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "a posture read in 50 of 60 pictures; 10 too unsure to count; no horse finder, so an empty stall cannot be told from a horse"
+  },
+  {
+   "start": "2026-12-18 22:00:00",
+   "answer": {
+    "start_posture": "standing",
+    "end_posture": "standing",
+    "events": [
+     {
+      "kind": "lie_down",
+      "time": "22:02:20",
+      "confidence": null,
+      "note": "read from single pictures"
+     },
+     {
+      "kind": "get_up",
+      "time": "22:07:40",
+      "confidence": null,
+      "note": "read from single pictures"
+     }
+    ],
+    "flat_stretches": [
+     {
+      "start": "22:02:20",
+      "end": "22:07:30",
+      "confidence": null
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "a posture read in 57 of 60 pictures; 3 too unsure to count; no horse finder, so an empty stall cannot be told from a horse"
+  },
+  {
+   "start": "2026-12-18 22:10:00",
+   "answer": {
+    "start_posture": "standing",
+    "end_posture": "lying_flat",
+    "events": [
+     {
+      "kind": "lie_down",
+      "time": "22:14:40",
+      "confidence": null,
+      "note": "read from single pictures"
+     }
+    ],
+    "flat_stretches": [
+     {
+      "start": "22:14:40",
+      "end": "22:19:50",
+      "confidence": null
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "a posture read in 59 of 60 pictures; 1 too unsure to count; no horse finder, so an empty stall cannot be told from a horse"
+  },
+  {
+   "start": "2026-12-18 22:20:00",
+   "answer": {
+    "start_posture": "lying_flat",
+    "end_posture": "standing",
+    "events": [
+     {
+      "kind": "get_up",
+      "time": "22:22:30",
+      "confidence": null,
+      "note": "read from single pictures"
+     }
+    ],
+    "flat_stretches": [
+     {
+      "start": "22:20:00",
+      "end": "22:22:20",
+      "confidence": null
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "a posture read in 58 of 60 pictures; 2 too unsure to count; no horse finder, so an empty stall cannot be told from a horse"
+  },
+  {
+   "start": "2026-12-18 22:30:00",
+   "answer": {
+    "start_posture": "standing",
+    "end_posture": "standing",
+    "events": [
+     {
+      "kind": "lie_down",
+      "time": "22:30:00",
+      "confidence": null,
+      "note": "read from single pictures"
+     },
+     {
+      "kind": "get_up",
+      "time": "22:32:50",
+      "confidence": null,
+      "note": "read from single pictures"
+     }
+    ],
+    "flat_stretches": [
+     {
+      "start": "22:30:00",
+      "end": "22:32:40",
+      "confidence": null
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "a posture read in 59 of 60 pictures; 1 too unsure to count; no horse finder, so an empty stall cannot be told from a horse"
+  },
+  {
+   "start": "2026-12-18 23:10:00",
+   "answer": {
+    "start_posture": "standing",
+    "end_posture": "standing",
+    "events": [],
+    "flat_stretches": [],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "a posture read in 60 of 60 pictures; no horse finder, so an empty stall cannot be told from a horse"
+  },
+  {
+   "start": "2026-12-18 23:20:00",
+   "answer": {
+    "start_posture": "standing",
+    "end_posture": "lying_sternal",
+    "events": [
+     {
+      "kind": "lie_down",
+      "time": "23:21:00",
+      "confidence": null,
+      "note": "read from single pictures"
+     }
+    ],
+    "flat_stretches": [
+     {
+      "start": "23:22:40",
+      "end": "23:23:30",
+      "confidence": null
+     },
+     {
+      "start": "23:24:40",
+      "end": "23:25:30",
+      "confidence": null
+     },
+     {
+      "start": "23:26:10",
+      "end": "23:26:30",
+      "confidence": null
+     },
+     {
+      "start": "23:27:10",
+      "end": "23:27:40",
+      "confidence": null
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "a posture read in 40 of 60 pictures; 20 too unsure to count; no horse finder, so an empty stall cannot be told from a horse"
+  },
+  {
+   "start": "2026-12-18 23:30:00",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "lying_sternal",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "23:32:20",
+      "end": "23:39:20",
+      "confidence": null
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "a posture read in 49 of 60 pictures; 11 too unsure to count; no horse finder, so an empty stall cannot be told from a horse"
+  },
+  {
+   "start": "2026-12-18 23:40:00",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "lying_flat",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "23:40:40",
+      "end": "23:45:40",
+      "confidence": null
+     },
+     {
+      "start": "23:46:10",
+      "end": "23:49:50",
+      "confidence": null
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "a posture read in 56 of 60 pictures; 4 too unsure to count; no horse finder, so an empty stall cannot be told from a horse"
+  },
+  {
+   "start": "2026-12-18 23:50:00",
+   "answer": {
+    "start_posture": "lying_flat",
+    "end_posture": "lying_sternal",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "23:50:00",
+      "end": "23:55:30",
+      "confidence": null
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "a posture read in 60 of 60 pictures; no horse finder, so an empty stall cannot be told from a horse"
+  },
+  {
+   "start": "2026-12-19 00:00:00",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "lying_flat",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "00:06:10",
+      "end": "00:09:50",
+      "confidence": null
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "a posture read in 57 of 60 pictures; 3 too unsure to count; no horse finder, so an empty stall cannot be told from a horse"
+  },
+  {
+   "start": "2026-12-19 00:10:00",
+   "answer": {
+    "start_posture": "lying_flat",
+    "end_posture": "lying_flat",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "00:10:00",
+      "end": "00:12:10",
+      "confidence": null
+     },
+     {
+      "start": "00:19:00",
+      "end": "00:19:50",
+      "confidence": null
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "a posture read in 58 of 60 pictures; 2 too unsure to count; no horse finder, so an empty stall cannot be told from a horse"
+  },
+  {
+   "start": "2026-12-19 00:20:00",
+   "answer": {
+    "start_posture": "lying_flat",
+    "end_posture": "lying_sternal",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "00:20:00",
+      "end": "00:25:10",
+      "confidence": null
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "a posture read in 60 of 60 pictures; no horse finder, so an empty stall cannot be told from a horse"
+  },
+  {
+   "start": "2026-12-19 00:30:00",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "standing",
+    "events": [
+     {
+      "kind": "get_up",
+      "time": "00:36:10",
+      "confidence": null,
+      "note": "read from single pictures"
+     }
+    ],
+    "flat_stretches": [
+     {
+      "start": "00:30:10",
+      "end": "00:36:00",
+      "confidence": null
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "a posture read in 60 of 60 pictures; no horse finder, so an empty stall cannot be told from a horse"
+  },
+  {
+   "start": "2026-12-19 03:40:00",
+   "answer": {
+    "start_posture": "standing",
+    "end_posture": "lying_flat",
+    "events": [
+     {
+      "kind": "lie_down",
+      "time": "03:47:20",
+      "confidence": null,
+      "note": "read from single pictures"
+     }
+    ],
+    "flat_stretches": [
+     {
+      "start": "03:47:20",
+      "end": "03:49:50",
+      "confidence": null
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "a posture read in 60 of 60 pictures; no horse finder, so an empty stall cannot be told from a horse"
+  },
+  {
+   "start": "2026-12-19 03:50:00",
+   "answer": {
+    "start_posture": "lying_flat",
+    "end_posture": "lying_flat",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "03:50:00",
+      "end": "03:59:50",
+      "confidence": null
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "a posture read in 60 of 60 pictures; no horse finder, so an empty stall cannot be told from a horse"
+  },
+  {
+   "start": "2026-12-19 04:00:00",
+   "answer": {
+    "start_posture": "lying_flat",
+    "end_posture": "lying_flat",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "04:00:00",
+      "end": "04:09:50",
+      "confidence": null
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "a posture read in 60 of 60 pictures; no horse finder, so an empty stall cannot be told from a horse"
+  },
+  {
+   "start": "2026-12-19 04:10:00",
+   "answer": {
+    "start_posture": "lying_flat",
+    "end_posture": "lying_flat",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "04:10:00",
+      "end": "04:19:50",
+      "confidence": null
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "a posture read in 60 of 60 pictures; no horse finder, so an empty stall cannot be told from a horse"
+  },
+  {
+   "start": "2026-12-19 04:20:00",
+   "answer": {
+    "start_posture": "lying_flat",
+    "end_posture": "lying_flat",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "04:20:00",
+      "end": "04:24:40",
+      "confidence": null
+     },
+     {
+      "start": "04:25:10",
+      "end": "04:25:40",
+      "confidence": null
+     },
+     {
+      "start": "04:26:10",
+      "end": "04:29:50",
+      "confidence": null
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "a posture read in 55 of 60 pictures; 5 too unsure to count; no horse finder, so an empty stall cannot be told from a horse"
+  },
+  {
+   "start": "2026-12-19 04:30:00",
+   "answer": {
+    "start_posture": "lying_flat",
+    "end_posture": "lying_flat",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "04:30:00",
+      "end": "04:38:50",
+      "confidence": null
+     },
+     {
+      "start": "04:39:20",
+      "end": "04:39:50",
+      "confidence": null
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "a posture read in 60 of 60 pictures; no horse finder, so an empty stall cannot be told from a horse"
+  },
+  {
+   "start": "2026-12-19 04:40:00",
+   "answer": {
+    "start_posture": "lying_flat",
+    "end_posture": "lying_flat",
+    "events": [
+     {
+      "kind": "get_up",
+      "time": "04:41:20",
+      "confidence": null,
+      "note": "read from single pictures"
+     },
+     {
+      "kind": "lie_down",
+      "time": "04:42:10",
+      "confidence": null,
+      "note": "read from single pictures"
+     },
+     {
+      "kind": "get_up",
+      "time": "04:47:00",
+      "confidence": null,
+      "note": "read from single pictures"
+     },
+     {
+      "kind": "lie_down",
+      "time": "04:48:20",
+      "confidence": null,
+      "note": "read from single pictures"
+     }
+    ],
+    "flat_stretches": [
+     {
+      "start": "04:40:00",
+      "end": "04:41:10",
+      "confidence": null
+     },
+     {
+      "start": "04:42:10",
+      "end": "04:46:50",
+      "confidence": null
+     },
+     {
+      "start": "04:48:20",
+      "end": "04:49:50",
+      "confidence": null
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "a posture read in 57 of 60 pictures; 3 too unsure to count; no horse finder, so an empty stall cannot be told from a horse"
+  },
+  {
+   "start": "2026-12-19 04:50:00",
+   "answer": {
+    "start_posture": "lying_flat",
+    "end_posture": "standing",
+    "events": [
+     {
+      "kind": "get_up",
+      "time": "04:53:10",
+      "confidence": null,
+      "note": "read from single pictures"
+     }
+    ],
+    "flat_stretches": [
+     {
+      "start": "04:50:00",
+      "end": "04:53:00",
+      "confidence": null
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "a posture read in 51 of 60 pictures; 9 too unsure to count; no horse finder, so an empty stall cannot be told from a horse"
+  },
+  {
+   "start": "2026-12-19 05:00:00",
+   "answer": {
+    "start_posture": "standing",
+    "end_posture": "lying_flat",
+    "events": [
+     {
+      "kind": "lie_down",
+      "time": "05:00:50",
+      "confidence": null,
+      "note": "read from single pictures"
+     }
+    ],
+    "flat_stretches": [
+     {
+      "start": "05:00:50",
+      "end": "05:09:50",
+      "confidence": null
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "a posture read in 56 of 60 pictures; 4 too unsure to count; no horse finder, so an empty stall cannot be told from a horse"
+  },
+  {
+   "start": "2026-12-19 05:10:00",
+   "answer": {
+    "start_posture": "lying_flat",
+    "end_posture": "lying_flat",
+    "events": [
+     {
+      "kind": "get_up",
+      "time": "05:13:00",
+      "confidence": null,
+      "note": "read from single pictures"
+     },
+     {
+      "kind": "lie_down",
+      "time": "05:19:00",
+      "confidence": null,
+      "note": "read from single pictures"
+     }
+    ],
+    "flat_stretches": [
+     {
+      "start": "05:10:00",
+      "end": "05:12:50",
+      "confidence": null
+     },
+     {
+      "start": "05:19:00",
+      "end": "05:19:50",
+      "confidence": null
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "a posture read in 52 of 60 pictures; 8 too unsure to count; no horse finder, so an empty stall cannot be told from a horse"
+  },
+  {
+   "start": "2026-12-19 05:20:00",
+   "answer": {
+    "start_posture": "lying_flat",
+    "end_posture": "standing",
+    "events": [
+     {
+      "kind": "get_up",
+      "time": "05:29:10",
+      "confidence": null,
+      "note": "read from single pictures"
+     }
+    ],
+    "flat_stretches": [
+     {
+      "start": "05:20:00",
+      "end": "05:29:00",
+      "confidence": null
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "a posture read in 59 of 60 pictures; 1 too unsure to count; no horse finder, so an empty stall cannot be told from a horse"
+  },
+  {
+   "start": "2026-12-19 05:30:00",
+   "answer": {
+    "start_posture": "standing",
+    "end_posture": "standing",
+    "events": [],
+    "flat_stretches": [],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "note": "a posture read in 60 of 60 pictures; no horse finder, so an empty stall cannot be told from a horse"
+  }
+ ]
+}

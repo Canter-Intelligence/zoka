@@ -16,6 +16,9 @@ What is counted, stretch by stretch:
              counts for its 10 seconds: 21:40:00 to 21:41:50 is 12 pictures, 2.0 minutes.
   alerts     what ../shared/rules.py would have sent. The benchmark nights are ordinary nights, so the right number is 0.
   not read   windows with no answer.
+  set aside  windows the rules do not count because the reading cannot be true: one posture from start to end while
+             the windows around it hold the other (rules.islands). Such a window leaves no trace in the other
+             counts, so it is shown here. A reading with one or more of these made a mistake that the rules caught.
 """
 import datetime as dt, json, sys
 from pathlib import Path
@@ -35,7 +38,7 @@ def overlap(a, b):
 
 
 def score(checked, answers):
-    out = {"events": [], "extra_events": [], "flat": {"checked_min": 0.0, "read_min": 0.0, "agree_min": 0.0}, "alerts": [], "windows": 0, "not_read": []}
+    out = {"events": [], "extra_events": [], "flat": {"checked_min": 0.0, "read_min": 0.0, "agree_min": 0.0}, "alerts": [], "windows": 0, "not_read": [], "set_aside": []}
     by_start = {P(a["start"]): a.get("answer") for a in answers}
     for st in checked["stretches"]:
         t0, t1 = P(st["start"]), P(st["end"]); recs = []; t = t0
@@ -44,6 +47,7 @@ def score(checked, answers):
             if not isinstance(ans, dict): out["not_read"].append(t.strftime(F))
             t += dt.timedelta(minutes=10)
         _, ev, fl = rules.timeline(recs)
+        out["set_aside"] += [t.strftime(F) for t in rules.islands(recs)]
         read = [(t, k) for t, k, _ in ev if k in ("lie_down", "get_up")]; used = set()
         for e in [e for e in checked["events"] if t0 <= P(e["time"]) < t1]:
             et = P(e["time"]); best = None
@@ -73,6 +77,7 @@ def show(name, r):
     f = r["flat"]; print(f"  flat lying: checked {f['checked_min']} min, read {f['read_min']} min, agree on {f['agree_min']} min")
     print(f"  alerts the rules would send: {len(r['alerts'])}" + ("".join(f"\n    {a['rule']} at {a['time']}" for a in r["alerts"])))
     print(f"  windows not read: {len(r['not_read'])} of {r['windows']}" + ("".join(f"\n    {t}" for t in r["not_read"])))
+    print(f"  windows set aside by the rules as misread: {len(r['set_aside'])}" + ("".join(f"\n    {t}" for t in r["set_aside"])))
 
 
 def selftest():
@@ -95,6 +100,8 @@ def selftest():
     check("a window with no answer is counted as not read", r["not_read"] == ["2026-01-10 21:40:00"] and r["windows"] == 3)
     r = score(checked, [A("21:30:00", "standing", "standing", []), A("21:40:00", "standing", "standing", []), A("21:50:00", "standing", "standing", [])])
     check("a reading that sees nothing: both events missed, no flat", [e["found"] for e in r["events"]] == [False, False] and r["flat"]["read_min"] == 0)
+    r = score(checked, [A("21:30:00", "standing", "standing", []), A("21:40:00", "lying_sternal", "lying_sternal", []), A("21:50:00", "standing", "standing", [])])
+    check("a window read as lying between two windows read as standing is shown as set aside, and adds no event", r["set_aside"] == ["2026-01-10 21:40:00"] and not r["extra_events"] and not score(checked, right)["set_aside"])
     print("SELFTEST " + ("PASS" if ok else "FAIL")); return 0 if ok else 1
 
 

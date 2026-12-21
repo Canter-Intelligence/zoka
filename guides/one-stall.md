@@ -7,7 +7,7 @@ and writes a morning summary of what it read.
 **Be clear about what you are getting.** This is an evolving monitoring tool, not a substitute for barn checks or a
 veterinarian. The free local model still falls short on real overnight video and is being improved. On our test
 night it missed the start and the end of one of the horse's two lie downs, read lie downs and get ups that did not
-happen, and would have sent four alerts when nothing was wrong (the numbers are in `../zoka-local/README.md`). It
+happen, and would have sent four alerts when nothing was wrong; over all three test nights, 18 (the numbers are in `../zoka-local/README.md`). It
 never reports a roll, and it does not know what is usual for your horse. Until that is better, treat the local path
 as a way to see your horse, read its morning summary as a rough guide and not as a record of the night, and do not
 rely on its alerts. The optional upgrade in step 10 reads nights far better, costs money, and sends pictures off

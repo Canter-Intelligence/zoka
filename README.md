@@ -27,15 +27,15 @@ It is an evolving monitoring tool. Like any monitoring tool, it is no substitute
 | `video-model/` | The optional upgrade: the prompt, the settings and the programs for the commercial video model. | Run once against the provider on the 13 benchmark videos on Dec 21 2026, after the changes that followed an outside review: all 13 read right, the four events found, no alert (the second look was off in that run). The second look was tested apart the same day: 24 of 24 answers right. An earlier version was run four times on Dec 19 2026: all four runs found the four events, 3 of the 52 readings were wrong about the posture, 1 placed a get up 10 seconds late, no alert. Never run for a whole live night. |
 | `shared/` | What both ways of watching share: the pictures, the alert rules, the night loop, the phone messages. | Here, each with a self test. |
 | `horse-page/` | A small page that shows a current picture of each horse with one tap, and a card for each stall. It takes the horses from the night watch's settings, and shows made up example horses until there are any. | Here. |
-| `benchmark/` | Two stretches of a real night of one horse, Chico (130 minutes): the video, the checked answers, a scoring program, and how the local model and the commercial model each score. More nights to come. | One night. Events and flat times confirmed by the horse's owner, who also confirmed that no person is in any picture. |
+| `benchmark/` | Parts of three real nights of one horse, Chico (59 videos, 590 minutes): the video, the checked answers, a scoring program, and how the local model and the commercial model each score. | Three nights. Events and flat times confirmed by the horse's owner, who also confirmed that no person is in any picture. |
 | `results/` | What worked, what falls short, and the checked times from four nights. | Here. |
 | `research-page/` | The research write up. | Draft. |
 
 ## The main path and the optional upgrade
 
-**The main path is local and free.** The small computer in your barn keeps one picture from the camera every 10 seconds. The software reads the pictures there, shows you the newest one on your phone, and writes a morning summary. No picture leaves your property. Its alerts cannot be relied on yet, and its morning summary is a rough guide only: on our benchmark night the local model, as it is in this kit, found two of the four events and would have sent four alerts when nothing was wrong. The picture page has no login: anyone on the same network can open it (step 7 of the guide says how to keep it private).
+**The main path is local and free.** The small computer in your barn keeps one picture from the camera every 10 seconds. The software reads the pictures there, shows you the newest one on your phone, and writes a morning summary. No picture leaves your property. Its alerts cannot be relied on yet, and its morning summary is a rough guide only: on our three benchmark nights the local model, as it is in this kit, found 8 of the 13 lie downs and get ups, read 35 that did not happen, and would have sent 18 alerts when nothing was wrong. The picture page has no login: anyone on the same network can open it (step 7 of the guide says how to keep it private).
 
-**The optional upgrade costs money and sends pictures out.** One small picture every 10 seconds is sent to a commercial video model (currently OpenAI GPT-6.3 Astra; the kit is written so another video model can be swapped in), which reads each 10 minutes and answers with what the horse did. In our tests this cost between 5 and 11 US cents for each 10 minutes, which is about 4 to 6 US dollars for one horse for one night, plus about 50 US cents for each hour the horse lies down (the second look asks about those recordings twice). How it scored on the benchmark night, and the caution that goes with that score, are in `benchmark/README.md`. You need your own account with the provider. Read `video-model/README.md` before you decide.
+**The optional upgrade costs money and sends pictures out.** One small picture every 10 seconds is sent to a commercial video model (currently OpenAI GPT-6.3 Astra; the kit is written so another video model can be swapped in), which reads each 10 minutes and answers with what the horse did. In our tests this cost between 5 and 11 US cents for each 10 minutes, which is about 4 to 6 US dollars for one horse for one night, plus about 50 US cents for each hour the horse lies down (the second look asks about those recordings twice). How it scored on the first benchmark night, and the caution that goes with that score, are in `benchmark/README.md`. You need your own account with the provider. Read `video-model/README.md` before you decide.
 
 ## What an alert means
 
@@ -54,7 +54,7 @@ python3 horse-page/serve.py --selftest
 python3 zoka-local/reader.py --selftest
 python3 benchmark/score.py --selftest
 python3 video-model/ask.py --selftest
-python3 benchmark/score.py chico_2026-12-17
+python3 benchmark/score.py chico_2026-12-17        # and chico_2026-12-18, chico_2026-12-19
 ```
 
 The first five and the last two need only Python. `zoka-local/reader.py` needs the packages of step 3 of the guide, so run it as `.venv/bin/python zoka-local/reader.py --selftest`.

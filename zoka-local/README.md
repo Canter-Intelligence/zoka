@@ -36,7 +36,7 @@ line of `settings.json`; the guide's step 4 has the details.
 
 ## How well it works today
 
-One night of one horse is in `../benchmark/`. The horse's owner confirmed every change against the pictures. On that night:
+Three nights of one horse are in `../benchmark/`. The horse's owner confirmed every change against the pictures. On the first night:
 
 | | Lie downs and get ups found (of 4) | Events that did not happen | Flat lying (7.7 minutes checked) | Alerts sent (right number: 0) |
 |---|---|---|---|---|
@@ -45,6 +45,7 @@ One night of one horse is in `../benchmark/`. The horse's owner confirmed every 
 | The posture model after our research site's own horse finder | 4 | 0 | 16.2 minutes | 0 |
 
 Read the middle row carefully: **as you get it, this folder would have sent four alerts, at three moments, on an ordinary night.**
+The other two nights went no better. Night two: 4 of 6 events found, 16 that did not happen, 7 alerts. Night three: 2 of 3 found, 11 that did not happen, 7 alerts, and 2 of 17 windows not read. Across the three nights: 8 of 13 events found, and 18 alerts when none was called for (`../benchmark/README.md` has the tables).
 The posture model was trained on pictures of a horse already cut out of the stall. Given the whole stall it reads a
 lying horse as lying only part of the time, so one lie down turns into several. On this night it also missed the
 start and the end of the first lie down altogether, so its morning summary was wrong about when the horse lay down
@@ -55,7 +56,7 @@ picture: the posture model answers standing, on the chest or flat for whatever i
 picture the model is unsure of (confidence below 0.5) counts as not read, and so does a blank picture from a covered
 or dark lens; when most pictures of a 10 minute window are like that, the window counts as not read. A camera that
 has frozen on one picture is caught too. A clear view of an empty stall is not caught. The limit of 0.5 is a setting
-(`"posture_min_confidence"`): on the benchmark night a higher limit sent fewer false alerts and read fewer windows
+(`"posture_min_confidence"`): on the first benchmark night a higher limit sent fewer false alerts and read fewer windows
 (0.6: fewer false alerts, and one window of 13 not read; 0.7: no alert, four not read, and only one of the four events found).
 
 The last row shows what the same posture model does when a horse finder cuts the horse out first. That finder is the

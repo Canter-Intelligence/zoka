@@ -1,6 +1,6 @@
 # Results so far
 
-DRAFT. Three nights are given as times only; their horses are called Horse A, Horse B and Horse C, and no video or picture from those nights is part of this kit. The fourth night, of a horse named Chico, is the benchmark night, and its pictures are in `../benchmark/`.
+DRAFT. Three nights are given as times only; their horses are called Horse A, Horse B and Horse C, and no video or picture from those nights is part of this kit. Three more nights, of a horse named Chico, are the benchmark nights, and their pictures are in `../benchmark/`.
 
 ## What worked
 
@@ -11,15 +11,15 @@ DRAFT. Three nights are given as times only; their horses are called Horse A, Ho
 
 ## What falls short
 
-- **The local model on real overnight video.** It works well on single pictures but still falls short on real overnight video (for example a horse at the back wall, or a dog read as a horse). We are still working to improve it. The first scores on a real night are in the section on the benchmark night below.
-- **Finding the horse from above.** The posture model needs the horse cut out of the picture first. The freely available general purpose finders found the horse in none of the 780 pictures of the benchmark night. Our research site's own finder does much better but is not in this kit (see `../LICENSES.md`), and it still lost a standing horse at the wall in 42 of 60 pictures of one stretch. Without any finder, one lie down is read as several, and that sets off alerts.
+- **The local model on real overnight video.** It works well on single pictures but still falls short on real overnight video (for example a horse at the back wall, or a dog read as a horse). We are still working to improve it. The first scores on a real night are in the section on the first benchmark night below.
+- **Finding the horse from above.** The posture model needs the horse cut out of the picture first. The freely available general purpose finders found the horse in none of the 780 pictures of the first benchmark night. Our research site's own finder does much better but is not in this kit (see `../LICENSES.md`), and it still lost a standing horse at the wall in 42 of 60 pictures of one stretch. Without any finder, one lie down is read as several, and that sets off alerts.
 - **The commercial model makes one kind of mistake we know of: a standing horse in a blanket is read as lying.** We have seen it seven times, and none led to an alert.
-  - Six times a horse standing still was read as lying for a whole 10 minute recording. Once on the night of Horse B, with the horse asleep on his feet and seen from behind. Three times on Dec 19 2026, when this kit sent the 13 benchmark videos to the provider four times: of the 52 readings, the 21:30 video was read as lying in two runs and correctly in two (and correctly on the live night), and the 00:50 video was read as lying flat in one run. And twice on Chico's live night of December 19 (21:50 and 22:20). The alert rules set such a recording aside when the recordings before and after it show the horse standing, or, for the first recording of a night, when the next one starts with the horse standing; and they hold it back for one recording before it may send anything. Since Dec 21 2026 the kit also asks a second time about every recording read as lying from start to end (the second look, on unless you turn it off). In testing that day it caught the mistake on all four of Chico's recordings named here (21:30, 00:50, 21:50 and 22:20): 12 of 12 answers said he was not lying, and 12 of 12 answers on four recordings of true lying said lying. The recording of Horse B was not part of that test.
-  - Once, on Chico's live night of December 18 (20:09), he stood with his head down in the hay and the model reported a lie down, with a confidence of 0.98. The two recordings after it were not read, so nothing corrected it that night. The rules have no safeguard for this one: had he then been read getting up and lying down again within 30 minutes, an alert would have gone out.
+  - Six times a horse standing still was read as lying for a whole 10 minute recording. Once on the night of Horse B, with the horse asleep on his feet and seen from behind. Three times on Dec 19 2026, when this kit sent the 13 benchmark videos to the provider four times: of the 52 readings, the 21:30 video was read as lying in two runs and correctly in two (and correctly on the live night), and the 00:50 video was read as lying flat in one run. And twice on Chico's live night of December 19 (21:50 and 22:20); that night is benchmark night three, and the scorer shows both videos as set aside. The alert rules set such a recording aside when the recordings before and after it show the horse standing, or, for the first recording of a night, when the next one starts with the horse standing; and they hold it back for one recording before it may send anything. Since Dec 21 2026 the kit also asks a second time about every recording read as lying from start to end (the second look, on unless you turn it off). In testing that day it caught the mistake on all four of Chico's recordings named here (21:30, 00:50, 21:50 and 22:20): 12 of 12 answers said he was not lying, and 12 of 12 answers on four recordings of true lying said lying. The recording of Horse B was not part of that test.
+  - Once, on Chico's live night of December 18 (20:09; benchmark night two, where it counts as an event that did not happen), he stood with his head down in the hay and the model reported a lie down, with a confidence of 0.98. The two recordings after it were not read, so nothing corrected it that night. The rules have no safeguard for this one: had he then been read getting up and lying down again within 30 minutes, an alert would have gone out.
   - Separately from that kind of mistake, one of the 52 readings placed a get up 10 seconds late.
 - **Events at the end of a recording.** On the night of Horse C the get up fell 3 seconds before the end of a recording and was not reported as an event. The posture at the start of the next recording showed it. The rules now count it.
 - **Gaps.** On the first live night, 6 of the 62 recordings that start between 19:50 and 06:00 were not read: a short network loss, and safeguards of our own that stopped the pictures when they did not need to. Those safeguards are changed.
-- **A fixed crop is not a substitute for a horse finder.** We also tried giving the posture model a fixed rectangle around the stall floor in place of a finder: on the benchmark night it found all four lie downs and get ups but still invented events and alerts. The result changed with a 40 pixel shift of the rectangle.
+- **A fixed crop is not a substitute for a horse finder.** We also tried giving the posture model a fixed rectangle around the stall floor in place of a finder: on the first benchmark night it found all four lie downs and get ups but still invented events and alerts. The result changed with a 40 pixel shift of the rectangle.
 - **Small numbers.** Parts of three checked nights and one live night are not enough to say how often it is wrong. No sick horse was in any of them, so nothing here shows that colic would be caught.
 
 ## The three checked nights
@@ -60,7 +60,7 @@ The video model also read the recording from 02:01 to 02:11 as lying. The horse 
 
 A healthy night: four flat spells, one roll from lying, then up. No alert is wanted here, and the rules send none.
 
-## The benchmark night (Chico, December 17 to 18)
+## The first benchmark night (Chico, December 17 to 18)
 
 The answers for this night began as the commercial video model's own reading. The horse's owner has confirmed every change against the pictures and corrected one time by 10 seconds (the flat stretch that begins at 01:18:50).
 
@@ -77,7 +77,7 @@ The answers for this night began as the commercial video model's own reading. Th
 
 The lie downs, get ups and flat stretches of this night were confirmed by the horse's owner against the pictures; one flat stretch was corrected by 10 seconds. The answers began as the commercial video model's own reading, so the first row leans in its favor: the check would not find a short event that the model missed entirely.
 
-No person appears in any benchmark picture: the horse's owner looked through all 780 and confirmed it on Dec 19 2026.
+No person appears in any picture of this night: the horse's owner looked through all 780 and confirmed it on Dec 19 2026.
 
 | Reading | Events found (of 4) | Events that did not happen | Flat minutes read (7.7 checked) | Alerts the rules would send (right number: 0) |
 |---|---|---|---|---|
@@ -96,11 +96,34 @@ The last row changed on Dec 21 2026. The local reader now counts a picture as no
 
 `python3 benchmark/score.py chico_2026-12-17` prints the four rows of the table from the files in the kit.
 
+## Benchmark nights two and three (Chico, December 18 and 19)
+
+Added on Dec 21 2026. The horse's owner confirmed every lie down, get up and flat stretch against the pictures that day, and looked through all 1,740 and 1,020 pictures: no person appears in any. The answers began as the commercial video model's reading of the live night, so its rows lean in its favor in the same way as on night one. The checked times are in each night's `checked.json`.
+
+| Night | Reading | Events found | Events that did not happen | Flat minutes read | Alerts the rules would send (right number: 0) | Videos not read | Videos set aside as misread |
+|---|---|---|---|---|---|---|---|
+| Two, Dec 18 (6 events, 91.5 flat minutes, 29 videos) | Commercial video model, live night | 6 of 6 | 1 | 92.2 | 0 | 0 | 0 |
+| | Local posture model as it is in this kit | 4 of 6 | 16 | 146.2 | 7 | 0 | 0 |
+| Three, Dec 19 (3 events, 26.2 flat minutes, 17 videos) | Commercial video model, live night | 3 of 3 | 0 | 26.0 | 0 | 0 | 2 |
+| | Local posture model as it is in this kit | 2 of 3 | 11 | 73.7 | 7 | 2 | 0 |
+| All three nights (13 events, 125.4 flat minutes, 59 videos) | Commercial video model, live nights | 13 of 13 | 1 | 125.7 | 0 | 0 | 2 |
+| | Local posture model as it is in this kit | 8 of 13 | 35 | 228.6 | 18 | 2 | 0 |
+
+What the owner's check changed. Night two: the lie down the video model reported at 20:09:20 did not happen (the horse stands with his head down in the hay) and was taken out; one flat start and six flat ends moved by 10 or 20 seconds. Night three: three flat ends moved by 10 seconds; in the 21:50 and 22:20 videos the horse stands, and the video model read both as lying from start to end.
+
+Those three wrong readings are in the table: the one event that did not happen on night two, and the two videos set aside on night three. The rules set a video aside when it is read as one posture from start to end while the videos around it hold the other, so the two of night three added no event and no alert. Nothing in the rules catches the mistake of night two. No alert followed on that night.
+
+The local model's alerts. Night two: six "down, up and down again" and one "flat more than 30 minutes". Night three: five "down, up and down again" and two "down three times within 15 minutes". None was called for.
+
+These two nights have one run of each reading. The kit's own video model programs have not been run on them, and neither has the local model with the research site's horse finder.
+
+`python3 benchmark/score.py chico_2026-12-18` and `python3 benchmark/score.py chico_2026-12-19` print these rows.
+
 ## What you can check from this kit, and what you cannot
 
 You can check: the four rows of the benchmark table, the cost of the kit run of Dec 21 2026 (add up `cost_usd` in `video_model_kit_run_answers.json`) and that its 13 uploads were recorded as deleted, the same for the earlier run in `history/`, and every rule and safeguard through the self tests.
 
-You cannot check from this kit, because the records are not in it: the three checked nights of Horses A, B and C (times only, above); the scores on single pictures and the test sets behind them; runs two to four of the four kit runs and their cost; the test of the second look (24 of 24, 1.81 US dollars); the trial of the added prompt sentence; the two live nights of December 18 and 19; the replay over earlier nights; and the comparison of horse finders. Those rest on our own records. Nights two and three of the benchmark are being prepared so that more of this can be checked.
+You cannot check from this kit, because the records are not in it: the three checked nights of Horses A, B and C (times only, above); the scores on single pictures and the test sets behind them; runs two to four of the four kit runs and their cost; the test of the second look (24 of 24, 1.81 US dollars); the trial of the added prompt sentence; the parts of the live nights of December 18 and 19 that are outside the benchmark stretches; the replay over earlier nights; and the comparison of horse finders. Those rest on our own records. Nights two and three of the benchmark were added on Dec 21 2026 so that more of this can be checked.
 
 ## Cost of the commercial model
 
