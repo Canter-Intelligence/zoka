@@ -40,7 +40,7 @@ One night of one horse is in `../benchmark/`. The horse's owner confirmed every 
 
 | | Lie downs and get ups found (of 4) | Events that did not happen | Flat lying (7.7 minutes checked) | Alerts sent (right number: 0) |
 |---|---|---|---|---|
-| The commercial video model (`../astra-mode/`) | 4 | 0 | 7.5 minutes | 0 |
+| The commercial video model (`../video-model/`) | 4 | 0 | 7.5 minutes | 0 |
 | This folder as you get it: the posture model reads the whole picture | 2 | 10 | 10.2 minutes | 4 |
 | The posture model after our research site's own horse finder | 4 | 0 | 16.2 minutes | 0 |
 

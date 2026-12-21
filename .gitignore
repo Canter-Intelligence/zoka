@@ -9,9 +9,9 @@ settings.json
 run*/
 # settings files hold camera passwords
 zoka-local/*.json
-astra-mode/*.json
+video-model/*.json
 !zoka-local/settings.example.json
-!astra-mode/settings.example.json
+!video-model/settings.example.json
 test.jpg
 horse-page/pictures/*.jpg
 horse-page/status/*.json

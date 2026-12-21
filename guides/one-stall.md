@@ -255,11 +255,12 @@ and up twice". Only the text of a message goes through the ntfy service; no pict
 
 ## 10. The optional upgrade
 
-`../astra-mode/` reads the same pictures with a commercial video model, OpenAI GPT-6.3 Astra. It read our checked
+`../video-model/` reads the same pictures with a commercial video model. It read our checked
 nights closely, with one known kind of mistake: a blanketed horse standing still for 10 minutes is sometimes read as lying
-(4 times that we know of; none led to an alert). It costs roughly 4 US dollars for one horse for one night, you need your own
-account with the provider, and one small picture every 10 seconds leaves your property. Read
-`../astra-mode/README.md` before you decide. You run one or the other on a camera, not both.
+(4 times that we know of; none led to an alert). It costs roughly 4 US dollars for one horse for one night, and one small
+picture every 10 seconds leaves your property. You need your own account and your own key with the provider, which is
+currently OpenAI. Read
+`../video-model/README.md` before you decide. You run one or the other on a camera, not both.
 
 ## When something is wrong
 

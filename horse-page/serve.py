@@ -5,7 +5,7 @@
   python3 serve.py 8020       another port
   python3 serve.py --selftest
 
-The horses on the page come from the night watch's own settings (../zoka-local/settings.json, or ../astra-mode/),
+The horses on the page come from the night watch's own settings (../zoka-local/settings.json, or ../video-model/),
 so there is nothing to fill in here: the page takes the horse's name and horse_id from there and nothing else. The
 camera address, user name and password in those files are never sent to anyone. Until a watch has settings, the page
 shows the made up example horses of settings.json in this folder.
@@ -20,7 +20,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 
-WATCH_FOLDERS = [HERE.parent / "zoka-local", HERE.parent / "astra-mode"]
+WATCH_FOLDERS = [HERE.parent / "zoka-local", HERE.parent / "video-model"]
 
 
 def watch_horses(folders=None, say=print):

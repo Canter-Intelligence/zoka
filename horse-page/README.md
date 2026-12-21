@@ -19,10 +19,10 @@ tap on that icon opens the current picture of that horse.
 
 ## Set it up
 
-1. Fill in the night watch's own `settings.json` (`../zoka-local/settings.json`, or the one in `../astra-mode/`). The
+1. Fill in the night watch's own `settings.json` (`../zoka-local/settings.json`, or the one in `../video-model/`). The
    page takes the horse's name and `horse_id` from there by itself; nothing has to be matched by hand, and the camera
    address, user name and password in that file are never handed to the page.
-2. Start the night watch (`zoka-local/watch.py` or `astra-mode/watch.py`). It writes `pictures/<id>.jpg` and
+2. Start the night watch (`zoka-local/watch.py` or `video-model/watch.py`). It writes `pictures/<id>.jpg` and
    `status/<id>.json` into this folder about every 20 seconds.
 3. Run `serve.py` as the guide shows. It prints the address to open.
 

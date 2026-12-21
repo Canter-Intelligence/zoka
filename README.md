@@ -4,13 +4,13 @@ DRAFT, not published.
 
 Zoka is an open research project. It is for any horse owner who wants to know what their horse did overnight: when it lay down, how long it stayed down, whether it lay flat, whether it rolled, and when it got up. It needs one camera, one small computer and free software. No picture leaves your property unless you choose the optional upgrade described below. If you turn on phone messages, the text of each message goes through the ntfy notification service.
 
-Zoka is named for Zoe and Beka, who caught and treated a colic episode in Roman, the author's horse. Most colic is still found that way. The aim of this project is to notice the same signs when nobody is looking.
+Zoka is named for Zoe and Beka, who caught a colic episode in Roman, the author's horse, in time for the vet to come out and for him to reach the veterinary school. Without them he would most likely have died. Most colic is still found that way. The aim of this project is to notice the same signs when nobody is looking.
 
 ## Where the project stands
 
 The local Zoka model works well on single pictures but still falls short on real overnight video (for example a horse at the back wall, or a dog read as a horse). We are still working to improve it.
 
-In the meantime, our own monitoring uses a commercial video model, OpenAI GPT-6.3 Astra, which read our checked nights closely, with one known kind of mistake: a blanketed horse standing still through a whole 10 minute recording is sometimes read as lying. That happened once on an earlier night, and in 3 of 52 readings when this kit sent the 13 benchmark videos four times. None led to an alert.
+In the meantime, our own monitoring uses a commercial video model, which read our checked nights closely, with one known kind of mistake: a blanketed horse standing still through a whole 10 minute recording is sometimes read as lying. That happened once on an earlier night, and in 3 of 52 readings when this kit sent the 13 benchmark videos four times. None led to an alert.
 
 Our goal remains a complete, end to end open source solution, and this project will return to it.
 
@@ -24,7 +24,7 @@ It is a research tool, not a substitute for barn checks or a veterinarian.
 | `guides/four-stalls.md` | What changes for four stalls on one computer. | Written, not yet tested. |
 | `zoka-local/` | The local software: the night watch and the posture reader. No cloud and no account with anyone. | Runs. Falls short on real nights; the numbers are in its README. |
 | `zoka-local/weights/` | The posture model weights. They have their own license, see `LICENSES.md`. | Here. This kit holds no horse finder. |
-| `astra-mode/` | The optional upgrade: the prompt, the settings and the programs for the commercial video model. | Tested against a stand in, and run four times against the provider on the 13 benchmark videos: 49 of 52 readings right, 3 wrong, no alert. Not yet run for a whole live night. |
+| `video-model/` | The optional upgrade: the prompt, the settings and the programs for the commercial video model. | Tested against a stand in, and run four times against the provider on the 13 benchmark videos: 49 of 52 readings right, 3 wrong, no alert. Not yet run for a whole live night. |
 | `shared/` | What both ways of watching share: the pictures, the alert rules, the night loop, the phone messages. | Here, each with a self test. |
 | `horse-page/` | A small page that shows a current picture of each horse with one tap, and a card for each stall. It takes the horses from the night watch's settings, and shows made up example horses until there are any. | Here. |
 | `benchmark/` | A real night of one horse, Chico: the video, the checked answers, a scoring program, and how the local model and the commercial model each score. More nights to come. | One night. Events and flat times confirmed by the horse's owner, who also confirmed that no person is in any picture. |
@@ -35,7 +35,7 @@ It is a research tool, not a substitute for barn checks or a veterinarian.
 
 **The main path is local and free.** The small computer in your barn keeps one picture from the camera every 10 seconds. The software reads the pictures there, shows you the newest one on your phone, and writes a morning summary. No picture leaves your property. Its alerts cannot be relied on yet: on our benchmark night the local model, as it is in this kit, would have sent four alerts when nothing was wrong.
 
-**The optional upgrade costs money and sends pictures out.** One small picture every 10 seconds is sent to a commercial video model, which reads each 10 minutes and answers with what the horse did. In our tests this cost about 6 US cents for each 10 minutes, which is roughly 4 dollars for one horse for one night. How it scored on the benchmark night, and the caution that goes with that score, are in `benchmark/README.md`. You need your own account with the provider. Read `astra-mode/README.md` before you decide.
+**The optional upgrade costs money and sends pictures out.** One small picture every 10 seconds is sent to a commercial video model (currently OpenAI GPT-6.3 Astra; the kit is written so another video model can be swapped in), which reads each 10 minutes and answers with what the horse did. In our tests this cost about 6 US cents for each 10 minutes, which is roughly 4 dollars for one horse for one night. How it scored on the benchmark night, and the caution that goes with that score, are in `benchmark/README.md`. You need your own account with the provider. Read `video-model/README.md` before you decide.
 
 ## What an alert means
 
@@ -52,7 +52,7 @@ python3 shared/night.py --selftest
 python3 shared/autostart.py --selftest
 python3 horse-page/serve.py --selftest
 python3 benchmark/score.py --selftest
-python3 astra-mode/ask.py --selftest
+python3 video-model/ask.py --selftest
 python3 benchmark/score.py chico_2026-12-17
 ```
 

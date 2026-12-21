@@ -6,7 +6,7 @@
   python3 score.py --selftest
 
 An answers file is a list, one entry for each 10 minute window video:
-  {"start": "YYYY-MM-DD HH:MM:SS", "answer": {...}}       the answer in the form asked for in ../astra-mode/prompt.txt,
+  {"start": "YYYY-MM-DD HH:MM:SS", "answer": {...}}       the answer in the form asked for in ../video-model/prompt.txt,
                                                           or null when the window could not be read.
 What is counted, stretch by stretch:
   events     each checked lie down and get up is found when the reading has the same kind of event within 60 seconds;

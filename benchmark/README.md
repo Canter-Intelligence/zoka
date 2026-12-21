@@ -14,8 +14,8 @@ without inventing things?
 |---|---|
 | `chico_2026-12-17/windows/` | 13 short videos. Each holds 10 minutes of the night as 60 pictures, one every 10 seconds, 768 by 432 pixels, with the clock printed top left. They hold the same pictures the commercial video model was given; the files' metadata has been removed. |
 | `chico_2026-12-17/checked.json` | The answers: each lie down and get up, and each stretch of flat lying. Read its `status` line: it says who confirmed them and how. |
-| `chico_2026-12-17/video_model_answers.json` | What the commercial video model answered for each video on the live night, and what each request cost. |
-| `chico_2026-12-17/video_model_kit_run_answers.json` | What the same model answered when the programs in `../astra-mode/` sent the same 13 videos again on Dec 19 2026, with each cost and whether the upload was deleted. |
+| `chico_2026-12-17/video_model_answers.json` | What the commercial video model (currently OpenAI GPT-6.3 Astra; the kit is written so another video model can be swapped in) answered for each video on the live night, and what each request cost. |
+| `chico_2026-12-17/video_model_kit_run_answers.json` | What the same model answered when the programs in `../video-model/` sent the same 13 videos again on Dec 19 2026, with each cost and whether the upload was deleted. |
 | `chico_2026-12-17/local_model_answers.json` | What the local posture model read when our research site's own horse finder cut the horse out first. That finder is not in this kit. |
 | `chico_2026-12-17/local_model_no_finder_answers.json` | What `zoka-local` reads as you get it, with no horse finder. |
 | `score.py` | Scores any answers file against the checked answers. |
@@ -60,7 +60,7 @@ for each video).
 ## Score your own
 
 Write a file like `video_model_answers.json`: for each video its start time and an answer in the form the prompt in
-`../astra-mode/prompt.txt` asks for (or `null` if you could not read it). Then:
+`../video-model/prompt.txt` asks for (or `null` if you could not read it). Then:
 
 ```
 python3 benchmark/score.py chico_2026-12-17 my_answers.json

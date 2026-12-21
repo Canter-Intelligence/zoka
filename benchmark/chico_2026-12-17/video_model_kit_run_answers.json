@@ -1,5 +1,5 @@
 {
- "reader": "OpenAI GPT-6.3 Astra, the same 13 videos sent again on Dec 19 2026 by this kit's astra-mode/watch.py (the first of four runs; prompt as it was before the blanket sentence was added on Dec 20 2026)",
+ "reader": "OpenAI GPT-6.3 Astra, the same 13 videos sent again on Dec 19 2026 by this kit's video-model/watch.py (the first of four runs; prompt as it was before the blanket sentence was added on Dec 20 2026)",
  "answers": [
   {
    "start": "2026-12-17 21:30:00",

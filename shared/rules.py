@@ -15,7 +15,7 @@ Every other event is kept for the morning summary and wakes nobody.
 These limits are a starting point from a small number of checked nights. They are not veterinary advice. Change them
 at the top of this file for your own horse.
 
-Both ways of reading the night use this one file. The video model (astra-mode) returns such an answer itself. The local
+Both ways of reading the night use this one file. The video model (video-model) returns such an answer itself. The local
 software (zoka-local) reads one picture every 10 seconds; answer_from_samples() turns the pictures of one 10 minute
 window into the same kind of answer. The local model reads single pictures, so it never reports a roll.
 

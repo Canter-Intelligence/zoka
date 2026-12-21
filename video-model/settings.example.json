@@ -10,6 +10,8 @@
   "night_end": "07:00",
   "timezone_words": "local time",
 
+  "provider": "openai",
+  "model": "gpt-6.3-astra",
   "spend_limit_usd_per_night": 10,
 
   "ntfy_topic": "",

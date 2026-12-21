@@ -5,7 +5,7 @@ DRAFT. Three nights are given as times only; their horses are called Horse A, Ho
 ## What worked
 
 - **Single pictures.** On a fixed test set of 110 labelled pictures that the model never trained on, the local posture model went from 90.9 percent correct to 99.1 percent over four versions.
-- **The commercial video model on whole nights.** Given one picture every 10 seconds, it found every lie down and every get up in the parts of three nights that a person had checked, each within a minute and most within 10 seconds (tables below).
+- **The commercial video model on whole nights.** The model is currently OpenAI GPT-6.3 Astra; the kit is written so another video model can be swapped in. Given one picture every 10 seconds, it found every lie down and every get up in the parts of three nights that a person had checked, each within a minute and most within 10 seconds (tables below).
 - **Few alerts.** Replayed over those three nights and one more, the alert rules in this kit would have sent nothing. All four nights were ordinary, healthy nights.
 - **A picture feed instead of video.** Taking one small picture every 10 seconds from the camera is light enough to run beside the rest of the barn software.
 
@@ -83,7 +83,7 @@ No person appears in any benchmark picture: the horse's owner looked through all
 | Local posture model after the research site's horse finder (finder not in this kit) | 4, within 30 seconds | 0 | 16.2 | 0 |
 | Local posture model as it is in this kit (no horse finder) | 2 | 10 | 10.2 | 4 |
 
-The second row is the programs in `../astra-mode/` sending the same 13 videos to the provider: all 13 read, 1.02 US dollars, every upload deleted and confirmed gone. In that run the 21:30 video was read as lying while the horse stands. The score shows no event that did not happen only because the rules set that video aside; without that rule the reading would add a 10 minute lie down and a get up at 21:40.
+The second row is the programs in `../video-model/` sending the same 13 videos to the provider: all 13 read, 1.02 US dollars, every upload deleted and confirmed gone. In that run the 21:30 video was read as lying while the horse stands. The score shows no event that did not happen only because the rules set that video aside; without that rule the reading would add a 10 minute lie down and a get up at 21:40.
 
 The row is one run of four. All four found the four events (one get up 10 seconds off in one run) and none would have sent an alert. Flat minutes read were 7.5, 7.5, 7.7 and 7.3. For each of the 13 videos, the number of runs that gave the same postures and events: 4 of 4 for ten videos, 3 of 4 for two (00:50, read once as lying flat; 22:20, the get up placed 10 seconds later once), and 2 of 4 for one (21:30). The four runs cost 4.39 US dollars together.
 

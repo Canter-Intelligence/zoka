@@ -2,12 +2,12 @@
 """night.py: the night watch both ways of reading share.
 
 Through the night it keeps one small picture every 10 seconds, hands each finished 10 minute window to a reader
-(the local posture model in zoka-local, or the video model in astra-mode), keeps the answer, and lets rules.py decide
+(the local posture model in zoka-local, or the video model in video-model), keeps the answer, and lets rules.py decide
 whether anything is worth a message to your phone. In the morning it writes a summary of the night.
 
 It also keeps the newest picture and a short status file for the horse page.
 
-The two programs that use it are zoka-local/watch.py and astra-mode/watch.py. Settings are in settings.json beside
+The two programs that use it are zoka-local/watch.py and video-model/watch.py. Settings are in settings.json beside
 each of them (copy settings.example.json).
 
   python3 night.py --selftest        checks that a broken settings file is reported with the right line, and how a

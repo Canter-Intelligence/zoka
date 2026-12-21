@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """watch.py: the optional upgrade. Watch one horse through the night with the commercial video model.
 
-  export OPENAI_API_KEY=...            your own key, in this terminal only
+  export OPENAI_API_KEY=...            your own key, in this terminal only (the name of the variable goes with the
+                                       provider in settings.json; this is the one for the provider we use)
   python3 watch.py                     watch the camera named in settings.json (leave it running)
   python3 watch.py --video FILE [FILE ...] --start "2026-01-10 21:30:00"
                                        recorded video as a stand in camera, read at once; messages are printed, not sent.
@@ -34,13 +35,13 @@ def main():
     ap.add_argument("--settings", default=str(HERE / "settings.json")); ap.add_argument("--video", nargs="+"); ap.add_argument("--start")
     ap.add_argument("--out"); ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
-    s = night.load_settings(a.settings); key = os.environ.get("OPENAI_API_KEY", "").strip(); cap = float(s.get("spend_limit_usd_per_night", 10))
+    s = night.load_settings(a.settings); cfg = ask.config(s); key = os.environ.get(cfg["key_env"], "").strip(); cap = float(s.get("spend_limit_usd_per_night", 10))
     if a.check:
-        print("settings read"); print("key: " + ("set in this terminal" if key else "NOT set (export OPENAI_API_KEY=...)"))
+        print("settings read"); print(f"provider: {cfg['provider']}, model: {cfg['model']}"); print("key: " + ("set in this terminal" if key else f"NOT set (export {cfg['key_env']}=...)"))
         night.check_camera(s)
         print(f"spending limit: {cap:.2f} US dollars a night"); print("phone alerts: " + ("topic set" if s.get("ntfy_topic") else "not set; messages are only printed"))
         return 0
-    if not key: sys.exit("set the environment variable OPENAI_API_KEY to your own key first (see README.md)")
+    if not key: sys.exit(f"set the environment variable {cfg['key_env']} to your own key first (see README.md)")
 
     def read_window(t0, pics):
         (n.dir / "requests").mkdir(exist_ok=True); (n.dir / "videos").mkdir(exist_ok=True)
@@ -50,14 +51,14 @@ def main():
         stem = f"{t0:%Y-%m-%d_%H-%M-%S}"; vid = n.dir / "videos" / f"{stem}.mp4"
         info = pictures.make_video(pics, vid)
         if info["frames"] != 60: return None, f"{info['frames']} frames in the video, not 60; not sent"
-        r = ask.ask(vid, t0.strftime(night.F), key, s.get("timezone_words", "local time"))
+        r = ask.ask(vid, t0.strftime(night.F), key, cfg, s.get("timezone_words", "local time"))
         if r["answer"] is None and r.get("http") in (0, 500, 502, 503, 504):          # one more try at once after a provider or network failure
-            (n.dir / "requests" / f"{stem}_first_try.json").write_text(json.dumps(r, indent=1) + "\n"); r = ask.ask(vid, t0.strftime(night.F), key, s.get("timezone_words", "local time"))
+            (n.dir / "requests" / f"{stem}_first_try.json").write_text(json.dumps(r, indent=1) + "\n"); r = ask.ask(vid, t0.strftime(night.F), key, cfg, s.get("timezone_words", "local time"))
         (n.dir / "requests" / f"{stem}.json").write_text(json.dumps(r, indent=1) + "\n")
         note = f"cost {r['cost_usd']}, {r['seconds']} s, deleted at the provider: {r['deleted'] and r['gone_after_delete']}" + (f"; {r['problem']}" if r["problem"] else "")
         return r["answer"], note
 
-    n = night.Night(s, read_window, "video model " + ask.MODEL, a.out or (night.trial_folder(s) if a.video else None))
+    n = night.Night(s, read_window, "video model " + cfg["model"], a.out or (night.trial_folder(s) if a.video else None))
     if a.video:
         if not a.start: sys.exit('give --start "YYYY-MM-DD HH:MM:SS": the clock time at which the first video begins')
         sm = n.replay([Path(v) for v in a.video], dt.datetime.strptime(a.start, night.F))
