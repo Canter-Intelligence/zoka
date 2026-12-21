@@ -255,7 +255,7 @@
 <tr><td>Video model, live night</td><td class="n">4</td><td class="n">0</td><td class="n">7.5</td><td class="n">0</td></tr>
 <tr><td>Video model, run by this kit (the same videos sent again; the first of four runs)</td><td class="n">4</td><td class="n">0</td><td class="n">7.5</td><td class="n">0</td></tr>
 <tr><td>Local posture model after the research site's horse finder (finder not released)</td><td class="n">4</td><td class="n">0</td><td class="n">16.2</td><td class="n">0</td></tr>
-<tr><td>Local posture model as released (no horse finder)</td><td class="n">2</td><td class="n">8</td><td class="n">8.7</td><td class="n">3</td></tr>
+<tr><td>Local posture model as released (no horse finder)</td><td class="n">2</td><td class="n">8</td><td class="n">8.7</td><td class="n">4</td></tr>
 </table>
 <p>So for now our own monitoring uses the video model. It costs about 4 to 6 US dollars for one horse for one night, and small pictures of the stall leave the barn, which the local model never required. We treat that as a stopgap.</p>
 
@@ -271,14 +271,15 @@
 </ul>
 
 <h2>What an alert means</h2>
-<p>An alert means "go and look". Lying flat and rolling are normal, so neither is an alert by itself. The rules we are working to (Draft 1.2 of our event definitions) measure each horse against its own normal and send an alert for three things:</p>
+<p>An alert means "go and look". Lying flat and rolling are normal, so neither is an alert by itself. The rules we are working to (Draft 1.2 of our event definitions) measure each horse against its own normal and send an alert for these things:</p>
 <ul>
 <li><strong>Flat for much longer than is usual for that horse.</strong> Once a horse has 14 nights on record, the limit is one and a half times the flat time that horse stays under on 95 occasions in 100. Before that, a fixed 30 minutes is used, and it is only recorded, not sent.</li>
 <li><strong>A roll that is not an ordinary roll:</strong> a roll straight from standing, three or more rolls in one lie down, or a roll after which the horse stays down for 10 minutes or more.</li>
 <li><strong>Down and up, again and again:</strong> two or more down and up cycles within 30 minutes.</li>
+<li><strong>Severe:</strong> three or more down and up cycles within 15 minutes.</li>
 </ul>
 <p>Everything else goes into a morning summary. The rules were set on a small number of nights at one barn. They will miss things and they will sometimes be wrong.</p>
-<p class="note">The released kit does not hold these rules yet. It has no record of each horse's own normal, so it uses simpler fixed limits that are the same for every horse; the kit's README lists them.</p>
+<p class="note">The released kit holds the roll rules and the two down and up rules. It does not yet keep a record of each horse's own normal, so for lying flat it uses a fixed 30 minutes for every horse, and sends that alert from the first night.</p>
 
 <h2>Beyond colic: everyday monitoring for horse welfare</h2>
 <p>Colic started this project, but knowing what a horse is doing whenever you cannot be there, at home in the barn, in a stall at a show, at night or while you travel, is the base for much more. Once a camera can say standing, on his chest or flat out every 10 seconds, the same watch can grow toward the other things owners worry about:</p>
@@ -320,8 +321,9 @@
 <li><strong>One added sentence in the prompt.</strong> The kit's prompt carries a sentence about blanketed horses. In a small test of 10 requests it fixed one of the two problem videos and not the other.</li>
 <li><strong>A get up at the very end of a recording</strong> went unreported until the next recording showed the horse standing. The rules read it from the two postures.</li>
 <li><strong>Alerts are not instant.</strong> The night is read in 10 minute pieces, so an alert arrives up to about 12 minutes after the thing it is about, sometimes 10 minutes later.</li>
-<li><strong>The local model as released</strong> has no horse finder. It cannot tell an empty stall from a horse, it broke lie downs into pieces on the benchmark night, and it would have sent three alerts when nothing was wrong.</li>
-<li><strong>The kit's video model programs</strong> were changed on December 21 after an outside review. Since then they are tested against a stand in only, not against the provider, and never for a whole live night.</li>
+<li><strong>The local model as released</strong> has no horse finder. It cannot tell an empty stall from a horse, it broke lie downs into pieces on the benchmark night, and it would have sent four alerts when nothing was wrong.</li>
+<li><strong>The kit's video model programs</strong> were changed on December 21 after an outside review and then read the 13 benchmark videos once more, all 13 right. They have never run for a whole live night from a real camera.</li>
+<li><strong>A second look, off by default.</strong> The kit can ask a sharper question a second time about a recording read as lying from start to end. In a first test of 24 requests on eight recordings it was right every time; that is too few to rely on.</li>
 <li><strong>The picture page has no login.</strong> Anyone on the same network can open it; the guide says how to keep it private.</li>
 <li><strong>A small sample.</strong> One barn, a few horses, parts of a few checked nights, and no sick horse among them.</li>
 </ul>

@@ -41,10 +41,10 @@ One night of one horse is in `../benchmark/`. The horse's owner confirmed every 
 | | Lie downs and get ups found (of 4) | Events that did not happen | Flat lying (7.7 minutes checked) | Alerts sent (right number: 0) |
 |---|---|---|---|---|
 | The commercial video model (`../video-model/`) | 4 | 0 | 7.5 minutes | 0 |
-| This folder as you get it: the posture model reads the whole picture | 2 | 8 | 8.7 minutes | 3 |
+| This folder as you get it: the posture model reads the whole picture | 2 | 8 | 8.7 minutes | 4 |
 | The posture model after our research site's own horse finder | 4 | 0 | 16.2 minutes | 0 |
 
-Read the middle row carefully: **as you get it, this folder would have woken you three times on an ordinary night.**
+Read the middle row carefully: **as you get it, this folder would have sent four alerts, at three moments, on an ordinary night.**
 The posture model was trained on pictures of a horse already cut out of the stall. Given the whole stall it reads a
 lying horse as lying only part of the time, so one lie down turns into several. On this night it also missed the
 start and the end of the first lie down altogether, so its morning summary was wrong about when the horse lay down
@@ -56,7 +56,7 @@ picture the model is unsure of (confidence below 0.5) counts as not read, and so
 or dark lens; when most pictures of a 10 minute window are like that, the window counts as not read. A camera that
 has frozen on one picture is caught too. A clear view of an empty stall is not caught. The limit of 0.5 is a setting
 (`"posture_min_confidence"`): on the benchmark night a higher limit sent fewer false alerts and read fewer windows
-(0.6: one alert, one window of 13 not read; 0.7: no alert, four not read, and only one of the four events found).
+(0.6: fewer false alerts, and one window of 13 not read; 0.7: no alert, four not read, and only one of the four events found).
 
 The last row shows what the same posture model does when a horse finder cuts the horse out first. That finder is the
 one our research site runs. It is not in this kit, because it was trained on a public dataset whose terms we have not

@@ -7,7 +7,7 @@ and writes a morning summary of what it read.
 **Be clear about what you are getting.** This is an evolving monitoring tool, not a substitute for barn checks or a
 veterinarian. The free local model still falls short on real overnight video and is being improved. On our test
 night it missed the start and the end of one of the horse's two lie downs, read lie downs and get ups that did not
-happen, and would have sent three alerts when nothing was wrong (the numbers are in `../zoka-local/README.md`). It
+happen, and would have sent four alerts when nothing was wrong (the numbers are in `../zoka-local/README.md`). It
 never reports a roll, and it does not know what is usual for your horse. Until that is better, treat the local path
 as a way to see your horse, read its morning summary as a rough guide and not as a record of the night, and do not
 rely on its alerts. The optional upgrade in step 10 reads nights far better, costs money, and sends pictures off
@@ -296,9 +296,9 @@ Three things to know about messages:
 
 | Alert | When |
 |---|---|
-| Down | Down more than 2 hours in a row |
 | Flat | Lying flat more than 30 minutes in a row |
 | Down, up and down again | Down, up and down again within 30 minutes |
+| Down three times | Down three times within 15 minutes, with a get up between each |
 | The watch is down | Nothing could be read for about 40 minutes: no pictures, a camera frozen on one picture, or pictures the model could not read |
 
 An alert means "go and look", nothing more. With the local model as it is today, expect false alerts, mostly "down,

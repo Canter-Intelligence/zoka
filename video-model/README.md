@@ -47,10 +47,10 @@ This limit is the kit's own count on your own computer. It is not a guarantee ab
 
 | Alert | When |
 |---|---|
-| Down | Down more than 2 hours in a row |
 | Flat | Lying flat more than 30 minutes in a row |
 | Roll | A roll straight from standing; or the third roll in one lie down; or a roll followed by staying down 10 minutes or more |
 | Down, up and down again | Down, up and down again within 30 minutes |
+| Down three times | Down three times within 15 minutes, with a get up between each |
 
 Everything else (an ordinary lie down, an ordinary roll and up again) goes into a morning summary and wakes nobody.
 
@@ -63,7 +63,7 @@ Four safeguards are built in, the first two from mistakes we saw:
 - **The wait of one recording.** A recording read as lying from start to end, with standing (or nothing) before it, sends nothing until the next recording has been read. Without that wait, the wrong reading above could send an alert 10 minutes before the rules found out it was wrong. The price: an alert that rests on such a recording comes 10 minutes later.
 - **An answer that says nothing is not a reading.** An empty or broken answer, an answer with a time that is not a clock time, and an answer that says the horse could not be seen from start to end all count as a recording that was not read. After about 40 minutes without a reading you get the "watch is down" message.
 
-**The second look (optional, off unless you turn it on).** With `"second_look": true` in the settings, a recording read as lying from start to end with no lie down in it is sent once more with a sharper question about legs, height and head. It counts only if both answers say lying; if they differ, the recording counts as not read. It costs one more request for every such recording, so a horse that lies for two hours adds about a dollar. It has passed its self test against a stand in. **It has not yet been tried against the provider**, so we do not know how often the sharper question gets it right; leave it off until that is known.
+**The second look (optional, off unless you turn it on).** With `"second_look": true` in the settings, a recording read as lying from start to end with no lie down in it is sent once more with a sharper question about legs, height and head. It counts only if both answers say lying; if they differ, the recording counts as not read. It costs one more request for every such recording, so a horse that lies for two hours adds about a dollar. It has passed its self test against a stand in. On Dec 21 2026 the sharper question was put to the provider 24 times: three times for each of the four recordings that had been read wrongly as lying before (the horse stands), and three times for each of four recordings in which the horse really lies from start to end. All 24 answers were right: standing 12 of 12, lying 12 of 12, for 1.81 US dollars. That is one horse, one stall and eight recordings, so it is a first result and not a proof. The second look is still off unless you turn it on.
 
 ## What it does not do
 
@@ -120,7 +120,9 @@ These programs are a clean rewrite of the ones we run, which are tied to our own
 
 **Against the provider itself, four times, on Dec 19 2026.** That day's version of `watch.py` sent the 13 benchmark videos to the provider four times. All 52 requests were answered, each run cost between 1.02 and 1.14 US dollars, and every upload was deleted and confirmed gone. Every run found the four lie downs and get ups. Three of the 52 answers were wrong in the same way: the horse stands at the wall in his blanket and the answer is lying (the 21:30 video in two runs, the 00:50 video, as lying flat, in one). One more answer placed a get up 10 seconds late. No alert followed. The first run is in `../benchmark/` and is scored there as its own row. The answers of the other three runs are not in this kit, so the counts for them cannot be checked from the kit.
 
-**Not yet tested: the programs as they are now, against the provider.** On Dec 21 2026 the sending, the spending limit and the handling of answers were changed after an outside review. Since then the programs have passed their self tests and one run of seven benchmark videos against a stand in. They have not been run against the provider again, and a whole night from a real camera has never gone through this clean copy. Expect that something may need fixing.
+**Once more after the changes of Dec 21 2026.** That day the sending, the spending limit and the handling of answers were changed after an outside review. The changed `watch.py` then sent the 13 benchmark videos to the provider once, with the prompt as it is now: all 13 were answered and all 13 were read right, both problem videos included; the four events were found at the checked times, 7.8 flat minutes were read against 7.7 checked, no alert followed, every upload was deleted and confirmed gone, and it cost 1.09 US dollars. The answers of this run are not in this kit.
+
+**Not yet tested.** A whole night from a real camera has never gone through this clean copy. Expect that something may need fixing.
 
 **The sentence about a blanket in the prompt.** After those runs one sentence was added to `prompt.txt`: a standing
 horse in a blanket, seen from above and behind, can look like a lying horse, so judge by the height of the back and

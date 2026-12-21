@@ -84,13 +84,13 @@ No person appears in any benchmark picture: the horse's owner looked through all
 | Commercial video model, live night | 4 | 0 | 7.5 | 0 |
 | Commercial video model, run by this kit (the same videos sent again on Dec 19 2026; the first of four runs) | 4 | 0 | 7.5 | 0 |
 | Local posture model after the research site's horse finder (finder not in this kit) | 4, within 30 seconds | 0 | 16.2 | 0 |
-| Local posture model as it is in this kit (no horse finder) | 2 | 8 | 8.7 | 3 |
+| Local posture model as it is in this kit (no horse finder) | 2 | 8 | 8.7 | 4 |
 
 The second row is the programs in `../video-model/` sending the same 13 videos to the provider: all 13 read, 1.02 US dollars, every upload deleted and confirmed gone. In that run the 21:30 video was read as lying while the horse stands. The score shows no event that did not happen only because the rules set that video aside; without that rule the reading would add a 10 minute lie down and a get up at 21:40.
 
 The row is one run of four. All four found the four events (one get up 10 seconds off in one run) and none would have sent an alert. Flat minutes read were 7.5, 7.5, 7.7 and 7.3. For each of the 13 videos, the number of runs that gave the same postures and events: 4 of 4 for ten videos, 3 of 4 for two (00:50, read once as lying flat; 22:20, the get up placed 10 seconds later once), and 2 of 4 for one (21:30). The four runs cost 4.39 US dollars together.
 
-The last row changed on Dec 21 2026. The local reader now counts a picture as not read when the posture model gives its answer a confidence below 0.5; before that change the same row read 2, 10, 10.2 and 4.
+The last row changed on Dec 21 2026. The local reader now counts a picture as not read when the posture model gives its answer a confidence below 0.5; before that change the same row read 2, 10, 10.2 and 4. Its four alerts are three "down, up and down again" and one "down three times within 15 minutes", a rule added the same day; the rule for a horse down more than 2 hours was taken out the same day and had sent nothing on this night.
 
 `python3 benchmark/score.py chico_2026-12-17` prints the four rows of the table from the files in the kit.
 
@@ -98,7 +98,7 @@ The last row changed on Dec 21 2026. The local reader now counts a picture as no
 
 You can check: the four rows of the benchmark table, the cost of the first kit run (add up `cost_usd` in `video_model_kit_run_answers.json`), that its 13 uploads were recorded as deleted, and every rule and safeguard through the self tests.
 
-You cannot check from this kit, because the records are not in it: the three checked nights of Horses A, B and C (times only, above); the scores on single pictures and the test sets behind them; runs two to four of the four kit runs and their cost; the trial of the added prompt sentence; the two live nights of December 18 and 19; the replay over earlier nights; and the comparison of horse finders. Those rest on our own records. Nights two and three of the benchmark are being prepared so that more of this can be checked.
+You cannot check from this kit, because the records are not in it: the three checked nights of Horses A, B and C (times only, above); the scores on single pictures and the test sets behind them; runs two to four of the four kit runs and their cost; the run of Dec 21 2026 with the changed programs (13 of 13 recordings read right, 1.09 US dollars) and the test of the second look (24 of 24, 1.81 US dollars); the trial of the added prompt sentence; the two live nights of December 18 and 19; the replay over earlier nights; and the comparison of horse finders. Those rest on our own records. Nights two and three of the benchmark are being prepared so that more of this can be checked.
 
 ## Cost of the commercial model
 

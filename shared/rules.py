@@ -5,11 +5,13 @@ Input: a list of (start time, answer) in time order, where each answer is the JS
 10 minute recording (see prompt.txt), or None for a recording that could not be read.
 
 Alert only when:
-  down      the horse is down more than 2 hours in a row
   flat      the horse lies flat more than 30 minutes in a row
   roll      a roll straight from standing (within 60 seconds of lying down, or with no lie down read before it);
             the third roll in one lie down; a roll followed by staying down 10 minutes or more
   cycles    down, up and down again within 30 minutes (sent at the second lie down)
+  severe    down three times within 15 minutes, with a get up between each (sent at the third lie down)
+How long the horse is down is not an alert by itself (decided Dec 21 2026): horses differ too much for one limit. Every
+lie down and its length is in the morning summary.
 Every other event is kept for the morning summary and wakes nobody.
 
 Three things keep a wrong or unclear answer from turning into a false alert or a false "all is well":
@@ -34,7 +36,8 @@ window into the same kind of answer. The local model reads single pictures, so i
 import datetime as dt
 
 HORSE = "Your horse"
-DOWN_S, FLAT_S, CYCLE_S = 2 * 3600, 30 * 60, 30 * 60
+FLAT_S, CYCLE_S = 30 * 60, 30 * 60
+SEVERE_N, SEVERE_S = 3, 15 * 60          # this many lie downs within this time, a get up between each
 ROLL_FROM_STANDING_S, ROLL_MANY, ROLL_STAY_S = 60, 3, 10 * 60
 BRIDGE_S = 660          # one unread recording inside a lie down is bridged
 FLAT_JOIN_S, ROLL_JOIN_S = 20, 30
@@ -269,15 +272,6 @@ def alerts(recs, since):
     hms = lambda t: t.strftime("%-I:%M:%S %p")
     out = []
     bouts = lying_bouts(segs)
-    for a, b, bridged in bouts:
-        mins = int((b - a).total_seconds() // 60)
-        if (b - a).total_seconds() > DOWN_S and a >= since:
-            still = b >= seen_to
-            out.append({"key": f"down@{a:%Y%m%d_%H%M%S}", "rule": "down", "time": a, "at": min(a + S(DOWN_S), seen_to - S(20)),
-                        "title": f"{HORSE} down more than 2 hours",
-                        "message": f"{HORSE} went down at {hm(a)} and " + (f"is still down after {mins} minutes" if still else f"stayed down {mins} minutes, up at {hm(b)}" if rose(b)
-                                                                                 else f"was down for {mins} minutes, last seen down at {hm(b)}; what came after could not be read")
-                                   + (" (one recording in between could not be read)" if bridged else "") + "."})
     for a, b, c in join(flats, FLAT_JOIN_S):
         mins = int((b - a).total_seconds() // 60)
         if (b - a).total_seconds() > FLAT_S and a >= since:
@@ -319,6 +313,12 @@ def alerts(recs, since):
             out.append({"key": f"cycles@{t2:%Y%m%d_%H%M%S}", "rule": "cycles", "time": t2, "at": t2 - S(8),
                         "title": f"{HORSE} down, up and down again within 30 minutes",
                         "message": f"{HORSE} lay down at {hm(t1)}, got up at {hm(u)} and lay down again at {hm(t2)}" + conf_txt(c2) + "."})
+    for i in range(len(downs) - SEVERE_N + 1):                      # down, up, down, up, down within 15 minutes
+        run = downs[i:i + SEVERE_N]; t1, (tn, cn) = run[0][0], run[-1]
+        if tn >= since and (tn - t1).total_seconds() <= SEVERE_S and all(any(a < u < b for u in ups) for (a, _), (b, _) in zip(run, run[1:])):
+            out.append({"key": f"severe@{tn:%Y%m%d_%H%M%S}", "rule": "severe", "time": tn, "at": tn - S(8),
+                        "title": f"{HORSE} down {SEVERE_N} times within 15 minutes",
+                        "message": f"{HORSE} has lain down {SEVERE_N} times since {hm(t1)}, getting up in between (" + ", ".join(hms(t) for t, _ in run) + ")" + conf_txt(cn) + ". Go and look now."})
     return sorted(out, key=lambda x: x["time"])
 
 
@@ -335,8 +335,7 @@ def selftest():
              (D("01:10:00"), st_("lying_sternal")), (D("01:20:00"), R("lying_sternal", "standing", [("roll", "01:20:16"), ("get_up", "01:20:23")]))]
     check("a healthy lie down: 34 minutes, one roll, up at once: no alert", rules(night) == [])
     long = [(D("01:00:00"), R("standing", "lying_sternal", [("lie_down", "01:04:00")]))] + [(D("01:00:00") + dt.timedelta(minutes=10 * i), st_("lying_sternal")) for i in range(1, 13)]
-    check("down 1 hour 56 minutes: no alert yet", rules(long[:-1]) == [])
-    check("down 2 hours 6 minutes: one alert", rules(long) == ["down"])
+    check("down 2 hours 6 minutes: no alert; how long a horse is down is not an alert by itself", rules(long) == [] and summary(long)["lie_downs"][0]["minutes"] > 120)
     FL = lambda h, a, b: (D(h), {"start_posture": "lying_flat", "end_posture": "lying_flat", "events": [], "flat_stretches": [{"start": a, "end": b, "confidence": 0.9}]})
     fl = [FL("02:00:00", "02:05:00", "02:10:00"), FL("02:10:00", "02:10:00", "02:20:00"), FL("02:20:00", "02:20:00", "02:30:00"), FL("02:30:00", "02:30:00", "02:36:30")]
     check("flat 31 minutes in a row across four recordings: one alert", rules(fl) == ["flat"])
@@ -346,6 +345,12 @@ def selftest():
     check("a roll, then still down 17 minutes later: one alert", rules([(D("03:00:00"), R("lying_sternal", "lying_sternal", [("roll", "03:02:10")])), (D("03:10:00"), st_("lying_sternal"))]) == ["roll_then_stays_down"])
     cy = [(D("04:00:00"), R("standing", "standing", [("lie_down", "04:01:00"), ("get_up", "04:05:00")])), (D("04:10:00"), R("standing", "lying_sternal", [("lie_down", "04:18:00")]))]
     check("down, up and down again within 30 minutes: one alert", rules(cy) == ["cycles"])
+    sv = [(D("04:00:00"), R("standing", "standing", [("lie_down", "04:01:00"), ("get_up", "04:03:00"), ("lie_down", "04:06:00"), ("get_up", "04:08:00")])), (D("04:10:00"), R("standing", "lying_sternal", [("lie_down", "04:13:00")]))]
+    a_sv = alerts(sv, since)
+    check("down three times within 15 minutes, up in between: the severe alert, at the third lie down", [x["rule"] for x in a_sv].count("severe") == 1 and [x for x in a_sv if x["rule"] == "severe"][0]["time"] == D("04:13:00") and "Go and look now" in [x for x in a_sv if x["rule"] == "severe"][0]["message"])
+    sv2 = [sv[0], (D("04:10:00"), R("standing", "lying_sternal", [("lie_down", "04:17:00")]))]
+    check("the third lie down 16 minutes after the first: not severe (the 30 minute rule still alerts)", "severe" not in rules(sv2) and "cycles" in rules(sv2))
+    check("down twice within 15 minutes: not severe", "severe" not in rules(cy) and "severe" not in rules(sv[:1]))
     bd = [(D("05:00:00"), R("standing", "lying_sternal", [("lie_down", "05:03:00")])), (D("05:10:00"), st_("standing"))]
     check("lying at the end of one recording, standing at the start of the next: a get up at the join", [k for _, k, _ in timeline(bd)[1]] == ["lie_down", "get_up"])
     isl = [(D("02:00:00"), st_("standing")), (D("02:10:00"), st_("lying_sternal")), (D("02:20:00"), st_("standing"))]
@@ -390,17 +395,17 @@ def selftest():
     check("the next recording is lying too: the alert is sent then, one recording later", not held(wr2) and rules(wr2) == ["cycles"])
     check("the next recording could not be read: the alert is sent then, not held for ever", rules(wr[:2] + [(D("20:20:00"), None)]) == ["cycles"])
     check("a recording that holds a real lie down is never held", not held(cy) and rules(cy) == ["cycles"])
-    check("a lying recording after a lying one is not held (a long lie down still alerts on time)", not held(long) and rules(long) == ["down"])
+    check("a lying recording after a lying one is not held", not held(long))
     # item 31: the words of an alert say only what was seen
-    gap = [(D("01:00:00"), R("standing", "lying_sternal", [("lie_down", "01:04:00")]))] + [(D("01:00:00") + dt.timedelta(minutes=10 * i), st_("lying_sternal")) for i in range(1, 13)] + [(D("03:10:00"), None), (D("03:20:00"), None)]
-    msg = alerts(gap, since)[0]["message"]
+    rs = [(D("03:00:00"), R("lying_sternal", "lying_sternal", [("roll", "03:02:10")])), (D("03:10:00"), st_("lying_sternal"))]
+    msg = alerts(rs + [(D("03:20:00"), None), (D("03:30:00"), None)], since)[0]["message"]
     check("a lie down that ends in recordings that could not be read is not called up", "last seen down" in msg and "up at" not in msg)
-    check("a lie down that ends with a get up is called up", "up at" in alerts(long + [(D("03:10:00"), R("lying_sternal", "standing", [("get_up", "03:12:00")]))], since)[0]["message"])
+    check("a lie down that ends with a get up is called up", "up at" in alerts(rs + [(D("03:20:00"), R("lying_sternal", "standing", [("get_up", "03:22:00")]))], since)[0]["message"])
     over = fl + [(D("02:40:00"), R("lying_sternal", "standing", [("get_up", "02:41:00")]))]
     going = fl[:3] + [FL("02:30:00", "02:30:00", "02:39:50")]
     check("a flat stretch that has ended is not described as going on", "so far" in alerts(going, since)[0]["message"] and "so far" not in alerts(over, since)[0]["message"] and "lay flat from" in alerts(over, since)[0]["message"])
     sm = summary(night)
-    check("the summary says whether the get up was seen", sm["lie_downs"][0]["get_up_seen"] is True and summary(gap)["lie_downs"][0]["get_up_seen"] is False)
+    check("the summary says whether the get up was seen", sm["lie_downs"][0]["get_up_seen"] is True and summary(rs + [(D("03:20:00"), None), (D("03:30:00"), None)])["lie_downs"][0]["get_up_seen"] is False)
     check("summary: one lie down of 34 minutes and one roll", len(sm["lie_downs"]) == 1 and 33 < sm["lie_downs"][0]["minutes"] < 35 and len(sm["rolls"]) == 1)
     print("SELFTEST " + ("PASS" if ok else "FAIL")); return 0 if ok else 1
 
