@@ -29,14 +29,14 @@ def main():
     ap.add_argument("--out"); ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
     s = night.load_settings(a.settings); cfg = ask.config(s); key = os.environ.get(cfg["key_env"], "").strip(); cap = ask.spend_limit(s)
-    second = s.get("second_look", False)
+    second = s.get("second_look", True)          # on unless the settings say false
     if not isinstance(second, bool): sys.exit('second_look in settings.json must be true or false, without quote marks. Nothing was started.')
     if a.check:
         print("settings read"); print(f"provider: {cfg['provider']}, model: {cfg['model']}"); print(f"videos and the key go to: {cfg['api']} and nowhere else")
         print("key: " + ("set in this terminal" if key else f"NOT set (see README.md, Set it up, step 3; the variable is {cfg['key_env']})"))
         night.check_camera(s)
         print(f"spending limit: {cap:.2f} US dollars a night; the night stops asking when one more request could pass it")
-        print("second look at a window read as lying from start to end: " + ("ON (one more request for each such window)" if second else "off"))
+        print("second look at a window read as lying from start to end: " + ("ON (one more request for each such window)" if second else "OFF (second_look is false in the settings)"))
         print("phone alerts: " + ("topic set" if s.get("ntfy_topic") else "not set; messages are only printed"))
         return 0
     if not key: sys.exit(f"set the environment variable {cfg['key_env']} to your own key first (see README.md)")

@@ -1,22 +1,21 @@
 {
- "reader": "OpenAI GPT-6.3 Astra, the same 13 videos sent again on Dec 19 2026 by this kit's video-model/watch.py (the first of four runs; prompt as it was before the blanket sentence was added on Dec 20 2026)",
+ "reader": "OpenAI GPT-6.3 Astra, the 13 videos sent on Dec 21 2026 by this kit's video-model/watch.py as changed that day, with the prompt as it is in the kit (with the blanket sentence). One run. The second look was off in this run; it was turned on as the usual setting later the same day.",
  "answers": [
   {
    "start": "2026-12-17 21:30:00",
    "video": "windows/chico_2026-12-17_21-30-00.mp4",
    "model": "gpt-6.3-astra",
    "answer": {
-    "start_posture": "lying_sternal",
-    "end_posture": "lying_sternal",
+    "start_posture": "standing",
+    "end_posture": "standing",
     "events": [],
     "flat_stretches": [],
     "skipped": [],
     "cannot_tell": []
    },
-   "cost_usd": 0.0645,
-   "seconds_to_answer": 22.2,
-   "upload_deleted": true,
-   "note": "A wrong reading. The horse stands at the wall in his blanket through this whole video; the model answered lying. The same video was read as standing on the live night (video_model_answers.json)."
+   "cost_usd": 0.0913,
+   "seconds_to_answer": 26.7,
+   "upload_deleted": true
   },
   {
    "start": "2026-12-17 21:40:00",
@@ -30,7 +29,7 @@
       "kind": "lie_down",
       "time": "21:49:00",
       "confidence": 0.95,
-      "note": "First frame showing the horse down on its chest with legs folded. The horse was standing at 21:48:50; the exact moment of descent is between frames."
+      "note": "First frame showing the horse down on the bedding with its legs folded and head raised. The horse was standing at 21:48:50."
      }
     ],
     "flat_stretches": [],
@@ -39,12 +38,12 @@
      {
       "start": "21:48:50",
       "end": "21:49:00",
-      "reason": "The exact moment the horse became fully down cannot be determined because frames are 10 seconds apart."
+      "reason": "The exact moment of lying down occurred between consecutive 10-second frames."
      }
     ]
    },
-   "cost_usd": 0.1016,
-   "seconds_to_answer": 23.7,
+   "cost_usd": 0.1069,
+   "seconds_to_answer": 31.5,
    "upload_deleted": true
   },
   {
@@ -59,8 +58,8 @@
     "skipped": [],
     "cannot_tell": []
    },
-   "cost_usd": 0.0866,
-   "seconds_to_answer": 21.9,
+   "cost_usd": 0.0867,
+   "seconds_to_answer": 25.9,
    "upload_deleted": true
   },
   {
@@ -75,8 +74,8 @@
     "skipped": [],
     "cannot_tell": []
    },
-   "cost_usd": 0.0609,
-   "seconds_to_answer": 15.2,
+   "cost_usd": 0.0911,
+   "seconds_to_answer": 21.6,
    "upload_deleted": true
   },
   {
@@ -90,8 +89,8 @@
     "flat_stretches": [
      {
       "start": "22:10:30",
-      "end": "22:11:50",
-      "confidence": 0.98
+      "end": "22:12:00",
+      "confidence": 0.97
      }
     ],
     "skipped": [],
@@ -99,17 +98,17 @@
      {
       "start": "22:10:20",
       "end": "22:10:30",
-      "reason": "The horse transitions from sternal lying to fully flat lying. The exact onset cannot be determined between the 10-second frames."
+      "reason": "The horse is transitioning from sternal to flat lying. The exact moment its head and neck settle onto the bedding is not visible between frames."
      },
      {
       "start": "22:11:50",
       "end": "22:12:00",
-      "reason": "The horse raises its head and neck from flat lying. The exact end of flat lying cannot be determined between the 10-second frames."
+      "reason": "The horse lifts its head from flat lying between these frames. The exact moment is not visible."
      }
     ]
    },
-   "cost_usd": 0.0908,
-   "seconds_to_answer": 26.6,
+   "cost_usd": 0.0745,
+   "seconds_to_answer": 23.3,
    "upload_deleted": true
   },
   {
@@ -139,22 +138,22 @@
      {
       "start": "22:21:50",
       "end": "22:22:00",
-      "reason": "The horse transitions onto its side. The exact moment it becomes fully flat cannot be determined between frames."
+      "reason": "The horse transitions from sternal to flat lying. The exact onset falls between sampled frames."
      },
      {
       "start": "22:24:00",
       "end": "22:24:10",
-      "reason": "The horse returns to sternal lying. The exact end of flat lying cannot be determined between frames."
+      "reason": "The horse returns from flat to sternal lying. The exact transition falls between sampled frames."
      },
      {
       "start": "22:26:00",
       "end": "22:26:10",
-      "reason": "The horse gets up between frames. The exact moment it becomes fully standing cannot be determined."
+      "reason": "The horse gets up between sampled frames. The exact moment it reaches standing cannot be determined."
      }
     ]
    },
-   "cost_usd": 0.0948,
-   "seconds_to_answer": 23.4,
+   "cost_usd": 0.0965,
+   "seconds_to_answer": 25.8,
    "upload_deleted": true
   },
   {
@@ -169,8 +168,8 @@
     "skipped": [],
     "cannot_tell": []
    },
-   "cost_usd": 0.054,
-   "seconds_to_answer": 13.4,
+   "cost_usd": 0.0716,
+   "seconds_to_answer": 17.9,
    "upload_deleted": true
   },
   {
@@ -185,8 +184,8 @@
     "skipped": [],
     "cannot_tell": []
    },
-   "cost_usd": 0.0611,
-   "seconds_to_answer": 15.8,
+   "cost_usd": 0.0821,
+   "seconds_to_answer": 22.5,
    "upload_deleted": true
   },
   {
@@ -201,7 +200,7 @@
       "kind": "lie_down",
       "time": "01:03:20",
       "confidence": 0.99,
-      "note": "First frame showing the horse fully down in a sternal position, with its head and neck raised. The horse was still standing at 01:03:10."
+      "note": "First frame showing the horse down on the bedding with folded legs and head raised. The horse was standing at 01:03:10."
      }
     ],
     "flat_stretches": [],
@@ -210,12 +209,12 @@
      {
       "start": "01:03:10",
       "end": "01:03:20",
-      "reason": "The exact moment the horse became fully down cannot be determined between the two frames, which are 10 seconds apart."
+      "reason": "The exact moment of lying down cannot be determined between the 10-second sampled frames."
      }
     ]
    },
-   "cost_usd": 0.0731,
-   "seconds_to_answer": 17.9,
+   "cost_usd": 0.0758,
+   "seconds_to_answer": 22.7,
    "upload_deleted": true
   },
   {
@@ -229,26 +228,15 @@
     "flat_stretches": [
      {
       "start": "01:18:50",
-      "end": "01:19:50",
-      "confidence": 0.97
+      "end": "01:20:00",
+      "confidence": 0.98
      }
     ],
     "skipped": [],
-    "cannot_tell": [
-     {
-      "start": "01:18:40",
-      "end": "01:18:50",
-      "reason": "The horse changes from lying sternal to lying flat between frames. The exact transition time is not visible."
-     },
-     {
-      "start": "01:19:50",
-      "end": "01:20:00",
-      "reason": "The final captured frame at 01:19:50 shows the horse lying flat. No later captured frame is available to establish when the flat lying ends."
-     }
-    ]
+    "cannot_tell": []
    },
-   "cost_usd": 0.0879,
-   "seconds_to_answer": 20.2,
+   "cost_usd": 0.0967,
+   "seconds_to_answer": 21.4,
    "upload_deleted": true
   },
   {
@@ -263,7 +251,7 @@
      {
       "start": "01:20:00",
       "end": "01:21:30",
-      "confidence": 0.96
+      "confidence": 0.97
      }
     ],
     "skipped": [],
@@ -271,12 +259,12 @@
      {
       "start": "01:21:20",
       "end": "01:21:30",
-      "reason": "The horse is flat at 01:21:20 and has raised its head and neck by 01:21:30. The exact end of flat lying cannot be determined between the 10-second frames."
+      "reason": "The horse is lying flat at 01:21:20 and has raised its head and neck by 01:21:30. The exact transition time cannot be determined between the 10-second frames."
      }
     ]
    },
-   "cost_usd": 0.0672,
-   "seconds_to_answer": 18.1,
+   "cost_usd": 0.067,
+   "seconds_to_answer": 18.0,
    "upload_deleted": true
   },
   {
@@ -296,7 +284,7 @@
     ],
     "flat_stretches": [
      {
-      "start": "01:34:20",
+      "start": "01:34:10",
       "end": "01:35:00",
       "confidence": 0.94
      }
@@ -304,24 +292,24 @@
     "skipped": [],
     "cannot_tell": [
      {
-      "start": "01:34:10",
-      "end": "01:34:20",
-      "reason": "The horse is lowering its head and neck onto the bedding. The exact onset of fully flat lying cannot be determined between frames."
+      "start": "01:34:00",
+      "end": "01:34:10",
+      "reason": "The exact onset of flat lying falls between sampled frames."
      },
      {
       "start": "01:35:00",
       "end": "01:35:10",
-      "reason": "The horse transitions from flat lying to lying sternally with its head raised. The exact transition time is not visible."
+      "reason": "The exact end of flat lying falls between sampled frames. The horse has raised its head and neck by 01:35:10."
      },
      {
       "start": "01:35:20",
       "end": "01:35:30",
-      "reason": "The exact moment the horse reaches standing cannot be determined between the 10-second frames."
+      "reason": "The exact moment the horse reaches standing falls between sampled frames."
      }
     ]
    },
-   "cost_usd": 0.1117,
-   "seconds_to_answer": 26.4,
+   "cost_usd": 0.0944,
+   "seconds_to_answer": 23.6,
    "upload_deleted": true
   },
   {
@@ -336,8 +324,8 @@
     "skipped": [],
     "cannot_tell": []
    },
-   "cost_usd": 0.0609,
-   "seconds_to_answer": 17.0,
+   "cost_usd": 0.0545,
+   "seconds_to_answer": 14.1,
    "upload_deleted": true
   }
  ]

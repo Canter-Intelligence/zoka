@@ -13,7 +13,7 @@
   "provider": "openai",
   "model": "gpt-6.3-astra",
   "spend_limit_usd_per_night": 10,
-  "second_look": false,
+  "second_look": true,
 
   "ntfy_topic": "",
 

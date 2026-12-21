@@ -11,7 +11,9 @@ An answers file is a list, one entry for each 10 minute window video:
 What is counted, stretch by stretch:
   events     each checked lie down and get up is found when the reading has the same kind of event within 60 seconds;
              the difference in seconds is kept. Events in the reading that match no checked event are "extra".
-  flat       minutes of flat lying: checked, read, and the minutes on which both agree.
+  flat       minutes of flat lying: checked, read, and the minutes on which both agree. The end of a flat stretch is
+             the time of the LAST flat picture, in the checked answers and in a reading alike, and that picture
+             counts for its 10 seconds: 21:40:00 to 21:41:50 is 12 pictures, 2.0 minutes.
   alerts     what ../shared/rules.py would have sent. The benchmark nights are ordinary nights, so the right number is 0.
   not read   windows with no answer.
 """

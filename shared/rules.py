@@ -41,6 +41,8 @@ SEVERE_N, SEVERE_S = 3, 15 * 60          # this many lie downs within this time,
 ROLL_FROM_STANDING_S, ROLL_MANY, ROLL_STAY_S = 60, 3, 10 * 60
 BRIDGE_S = 660          # one unread recording inside a lie down is bridged
 FLAT_JOIN_S, ROLL_JOIN_S = 20, 30
+PICTURE_S = 10          # seconds between pictures. The end of a flat stretch is the time of the LAST flat picture, so the stretch lasts until PICTURE_S after it.
+def flat_s(a, b): return (b - a).total_seconds() + PICTURE_S          # how long a flat stretch lasted, its last picture counted
 UNSURE_S = 60           # a stretch the reader lists as skipped or cannot_tell is named in the summary from this length on
 BOUNDARY_S = 30         # two recordings this close are neighbours: a posture change between them is an event
 LYING = ("lying_sternal", "lying_flat", "lying")
@@ -249,7 +251,7 @@ def summary(recs):
     return {"lie_downs": [{"down": a.strftime("%Y-%m-%d %H:%M:%S"), "up_or_last_seen": b.strftime("%Y-%m-%d %H:%M:%S"), "get_up_seen": rose(b),
                            "minutes": round((b - a).total_seconds() / 60, 1), "one_recording_unread_inside": bridged} for a, b, bridged in lying_bouts(segs)],
             "partly_unseen": [t.strftime("%Y-%m-%d %H:%M:%S") for t in unsure],
-            "flat": [{"start": a.strftime("%Y-%m-%d %H:%M:%S"), "end": b.strftime("%Y-%m-%d %H:%M:%S"), "minutes": round((b - a).total_seconds() / 60, 1)} for a, b, _ in join(flats, FLAT_JOIN_S)],
+            "flat": [{"start": a.strftime("%Y-%m-%d %H:%M:%S"), "end": b.strftime("%Y-%m-%d %H:%M:%S"), "minutes": round(flat_s(a, b) / 60, 1)} for a, b, _ in join(flats, FLAT_JOIN_S)],
             "rolls": [t.strftime("%Y-%m-%d %H:%M:%S") for t, k, _ in events if k == "roll"],
             "not_read": [t.strftime("%Y-%m-%d %H:%M:%S") for t, ans in recs if not isinstance(ans, dict)],
             "set_aside": [t.strftime("%Y-%m-%d %H:%M:%S") for t in odd]}
@@ -273,8 +275,8 @@ def alerts(recs, since):
     out = []
     bouts = lying_bouts(segs)
     for a, b, c in join(flats, FLAT_JOIN_S):
-        mins = int((b - a).total_seconds() // 60)
-        if (b - a).total_seconds() > FLAT_S and a >= since:
+        mins = int(flat_s(a, b) // 60)
+        if flat_s(a, b) > FLAT_S and a >= since:
             out.append({"key": f"flat@{a:%Y%m%d_%H%M%S}", "rule": "flat", "time": a, "at": min(a + S(FLAT_S), seen_to - S(20)),
                         "title": f"{HORSE} flat more than 30 minutes",
                         "message": (f"{HORSE} has been lying flat since {hm(a)}, {mins} minutes so far" if now_(b) else f"{HORSE} lay flat from {hm(a)} to {hm(b)}, {mins} minutes") + conf_txt(c) + "."})
@@ -340,6 +342,8 @@ def selftest():
     fl = [FL("02:00:00", "02:05:00", "02:10:00"), FL("02:10:00", "02:10:00", "02:20:00"), FL("02:20:00", "02:20:00", "02:30:00"), FL("02:30:00", "02:30:00", "02:36:30")]
     check("flat 31 minutes in a row across four recordings: one alert", rules(fl) == ["flat"])
     check("flat 25 minutes: no alert", rules(fl[:3]) == [])
+    check("the end of a flat stretch is its last flat picture: 02:05:00 to 02:06:50 is 12 pictures, 2.0 minutes", summary([FL("02:00:00", "02:05:00", "02:06:50")])["flat"][0]["minutes"] == 2.0)
+    check("flat from 02:00:00 with the last flat picture at 02:29:50 is 30 minutes, not more: no alert; one picture more: alert", rules([FL("02:00:00", "02:00:00", "02:10:00"), FL("02:10:00", "02:10:00", "02:20:00"), FL("02:20:00", "02:20:00", "02:29:50")]) == [] and rules([FL("02:00:00", "02:00:00", "02:10:00"), FL("02:10:00", "02:10:00", "02:20:00"), FL("02:20:00", "02:20:00", "02:30:00")]) == ["flat"])
     check("lies down and rolls 20 seconds later: roll straight from standing", rules([(D("03:00:00"), R("standing", "standing", [("lie_down", "03:02:00"), ("roll", "03:02:20"), ("get_up", "03:03:00")]))]) == ["roll_from_standing"])
     check("three rolls in one lie down: one alert", rules([(D("03:00:00"), R("lying_sternal", "standing", [("roll", "03:02:10"), ("roll", "03:04:00"), ("roll", "03:06:00"), ("get_up", "03:07:00")]))]) == ["rolls_in_one_lie_down"])
     check("a roll, then still down 17 minutes later: one alert", rules([(D("03:00:00"), R("lying_sternal", "lying_sternal", [("roll", "03:02:10")])), (D("03:10:00"), st_("lying_sternal"))]) == ["roll_then_stays_down"])

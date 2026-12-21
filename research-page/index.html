@@ -102,7 +102,7 @@
 <img src="img/chico-rolling.jpg" width="640" height="501" style="width:440px" loading="lazy" alt="Chico, a bay horse, rolling on his back in the bedding of his stall, seen from the camera above">
 <figcaption>Chico rolling in his stall in October, seen from the stall camera. An ordinary roll is normal and is not an alert.</figcaption>
 </figure>
-<p>Many owners do not. In one survey of 714 horse owners, 370 answered the question of whether they monitor their horse's rest, and about a third of those (129) said they do; the other 344 did not answer it (Griffin 2023, section 2.3.3, page 71 of the thesis file). Horses do most of their lying down in the middle of the night, when no one is at the barn.</p>
+<p>Many owners do not. In one survey of horse owners, most owners said lying down matters, but only a minority said they monitor their horse's rest (Griffin 2023). Horses do most of their lying down in the middle of the night, when no one is at the barn.</p>
 <ul class="note sources">
 <li>Sources:</li>
 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8614510/">Kelemen and others, Recumbency as an Equine Welfare Indicator in Geriatric Horses and Horses with Chronic Orthopaedic Disease, Animals, 2021</a></li>
@@ -253,7 +253,7 @@
 <table>
 <tr><th>Reading of the benchmark night</th><th class="n">Events found (of 4)</th><th class="n">Events that did not happen</th><th class="n">Flat minutes read (7.7 checked)</th><th class="n">Alerts (right number: 0)</th></tr>
 <tr><td>Video model, live night</td><td class="n">4</td><td class="n">0</td><td class="n">7.5</td><td class="n">0</td></tr>
-<tr><td>Video model, run by this kit (the same videos sent again; the first of four runs)</td><td class="n">4</td><td class="n">0</td><td class="n">7.5</td><td class="n">0</td></tr>
+<tr><td>Video model, kit as released (the same videos sent on December 21; one run)</td><td class="n">4</td><td class="n">0</td><td class="n">7.8</td><td class="n">0</td></tr>
 <tr><td>Local posture model after the research site's horse finder (finder not released)</td><td class="n">4</td><td class="n">0</td><td class="n">16.2</td><td class="n">0</td></tr>
 <tr><td>Local posture model as released (no horse finder)</td><td class="n">2</td><td class="n">8</td><td class="n">8.7</td><td class="n">4</td></tr>
 </table>
@@ -315,15 +315,15 @@
 
 <h2 id="known">Known issues and things to watch</h2>
 <ul>
-<li><strong>A standing horse in a blanket read as lying.</strong> Six times the video model read a horse standing still as lying for a whole 10 minute recording: once on an earlier night, twice on Chico's night of December 19 (21:50 and 22:20), and in 3 of 52 readings when the kit sent the 13 benchmark videos to the provider four times. The alert rules set such a recording aside when the recordings around it show the horse standing, and hold it back for one recording before it can send anything. None led to an alert.</li>
+<li><strong>A standing horse in a blanket read as lying.</strong> Six times the video model read a horse standing still as lying for a whole 10 minute recording: once on an earlier night, twice on Chico's night of December 19 (21:50 and 22:20), and in 3 of 52 readings when the kit sent the 13 benchmark videos to the provider four times. The alert rules set such a recording aside when the recordings around it show the horse standing, and hold it back for one recording before it can send anything. None led to an alert. The kit now also asks a second time about any recording read as lying from start to end. In testing on December 21, this second look caught the blanket mistake on all four of Chico's recordings where it had happened: 24 of 24 answers right, 12 on those four recordings and 12 on four recordings where he really lies.</li>
 <li><strong>Head down in the hay read as a lie down.</strong> Once, on December 18, Chico stood with his head down and the video model reported a lie down. The two recordings after it were not read, so nothing corrected it that night. No alert followed, but the rules have no safeguard for this one.</li>
-<li><strong>The same pictures can get different answers.</strong> Of the 13 benchmark videos, ten were read the same way in all four runs, two in three of four, and one in two of four.</li>
+<li><strong>The same pictures can get different answers.</strong> Of the 13 benchmark videos, ten were read the same way in all four runs of December 19, two in three of four, and one in two of four.</li>
 <li><strong>One added sentence in the prompt.</strong> The kit's prompt carries a sentence about blanketed horses. In a small test of 10 requests it fixed one of the two problem videos and not the other.</li>
 <li><strong>A get up at the very end of a recording</strong> went unreported until the next recording showed the horse standing. The rules read it from the two postures.</li>
 <li><strong>Alerts are not instant.</strong> The night is read in 10 minute pieces, so an alert arrives up to about 12 minutes after the thing it is about, sometimes 10 minutes later.</li>
 <li><strong>The local model as released</strong> has no horse finder. It cannot tell an empty stall from a horse, it broke lie downs into pieces on the benchmark night, and it would have sent four alerts when nothing was wrong.</li>
-<li><strong>The kit's video model programs</strong> were changed on December 21 after an outside review and then read the 13 benchmark videos once more, all 13 right. They have never run for a whole live night from a real camera.</li>
-<li><strong>A second look, off by default.</strong> The kit can ask a sharper question a second time about a recording read as lying from start to end. In a first test of 24 requests on eight recordings it was right every time; that is too few to rely on.</li>
+<li><strong>The kit's video model programs</strong> were changed on December 21 after an outside review and then read the 13 benchmark videos once more, all 13 right; that run is the kit row in the table above, and the second look was off in it. They have never run for a whole live night from a real camera.</li>
+<li><strong>A second look, on by default.</strong> The kit asks a sharper question a second time about a recording read as lying from start to end, and counts the recording only when both answers agree. In testing it was right in 24 of 24 requests on eight recordings. That is a small test on one horse, the second look has not yet run through a whole night, and it adds about 50 US cents for each hour the horse lies down.</li>
 <li><strong>The picture page has no login.</strong> Anyone on the same network can open it; the guide says how to keep it private.</li>
 <li><strong>A small sample.</strong> One barn, a few horses, parts of a few checked nights, and no sick horse among them.</li>
 </ul>

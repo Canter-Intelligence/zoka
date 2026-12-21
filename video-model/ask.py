@@ -400,7 +400,7 @@ def selftest():
         check("second look: both answers say lying throughout: the first answer is used", r["answer"] == lying and r["second"] == "agreed")
         seen["script"] = [lying]; a0 = seen["asked"]
         r = send_window(v, "2026-01-10 21:30:00", "test-key-not-real", cfg, td / "night9", 10, "w1", second_look=False, say=said.append)
-        check("with the second look off (the usual setting) there is one request and the answer is used as before", r["answer"] == lying and seen["asked"] == a0 + 1)
+        check("with the second look turned off there is one request and the answer is used as before", r["answer"] == lying and seen["asked"] == a0 + 1)
         seen["script"] = [want]; a0 = seen["asked"]
         r = send_window(v, "2026-01-10 21:30:00", "test-key-not-real", cfg, td / "night10", 10, "w1", second_look=True, say=said.append)
         check("with the second look on, a reading that holds a lie down is not asked about twice", r["answer"] == want and seen["asked"] == a0 + 1)
@@ -457,7 +457,7 @@ def main():
         video, info = prepare(a.video, a.start, td)
         print(f"sending to {cfg['api']} ({cfg['provider']}, {cfg['model']}): 60 pictures, {info['size'][0]} by {info['size'][1]}, 10 minutes from {a.start}, no sound, {info['bytes']} bytes"
               + (f". The rest of the file ({info['left_out_pictures'] * 10} seconds) is NOT sent." if info["left_out_pictures"] else "."), flush=True)
-        r = send_window(video, a.start, key, cfg, folder, cap, f"{dt.datetime.strptime(a.start, F):%Y-%m-%d_%H-%M-%S}_{uuid.uuid4().hex[:6]}", a.timezone, bool(s.get("second_look")))
+        r = send_window(video, a.start, key, cfg, folder, cap, f"{dt.datetime.strptime(a.start, F):%Y-%m-%d_%H-%M-%S}_{uuid.uuid4().hex[:6]}", a.timezone, bool(s.get("second_look", True)))
     print(json.dumps(r, indent=1)); print(f"counted as spent by hand today: {spent(folder):.2f} of {cap:.2f} US dollars")
     return 0 if r["answer"] else 1
 

@@ -308,7 +308,7 @@ up and down again". Only the text of a message goes through the ntfy service; no
 
 `../video-model/` reads the same pictures with a commercial video model. It read our checked
 nights closely, with one known kind of mistake: a standing horse in a blanket is sometimes read as lying
-(7 times that we know of; none led to an alert). It costs about 4 to 6 US dollars for one horse for one night, and one small
+(7 times that we know of; none led to an alert; the kit now asks a second time about such a recording). It costs about 4 to 6 US dollars for one horse for one night, a little more on a night with much lying down, and one small
 picture every 10 seconds leaves your property. You need your own account and your own key with the provider, which is
 currently OpenAI. It does not start by itself after a restart. Read
 `../video-model/README.md` before you decide. You run one or the other on a camera, not both.
