@@ -22,6 +22,8 @@
   .note { color: #5d5a50; font-size: 15px; }
   a { color: #23402b; }
   li { margin: 6px 0; }
+  .sources { list-style: none; padding-left: 0; font-size: 14px; }
+  .sources li { margin: 3px 0; }
   .up { font-size: 15px; margin: 0 0 14px; }
   .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 6px; }
   .buttons a { display: inline-block; padding: 10px 18px; border: 1px solid #23402b; border-radius: 4px; background: #23402b; color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; }
@@ -41,7 +43,7 @@
 
 <p>Zoka is named for Zoe and Beka, who caught a colic episode in Roman, the author's horse, in time for the vet to come out and for him to reach the veterinary school. Without them he would most likely have died. That day taught the author how much it matters to catch colic early, and that early catch is the whole design goal: a tireless extra set of eyes on the stall, all night long, that comes to know each horse well enough to notice when something is off, before it becomes an emergency.</p>
 
-<p>An overnight watch asks nothing of barn staff and changes nothing about how a barn already runs. A camera alone shows a live picture. What matters is turning a night of pictures into something an owner can act on: when the horse lay down, whether it lay flat in the deep sleep a horse reaches only when it feels safe, when it got up, and whether that night was normal for that horse.</p>
+<p>An overnight watch asks nothing of barn staff and changes nothing about how a barn already runs. A camera alone shows a live picture. What matters is turning a night of pictures into something an owner can act on: when the horse lay down, whether it lay down long enough for the deep sleep a horse gets only lying down, and only when it feels safe, when it got up, and whether that night was normal for that horse.</p>
 
 <p>We are sharing what we built and what we learned, including what did not work, so that other owners, barns, veterinarians and builders can start where we are now instead of where we began.</p>
 
@@ -59,9 +61,21 @@
 </div>
 
 <h2>What Zoka does</h2>
-<p>A camera looks down into the stall. At our research site the software finds the horse several times a second and asks one question: what posture is this horse in right now? The released kit is simpler: it keeps one picture every 10 seconds, holds no horse finder, and asks the same question of each picture. Standing, resting on its chest, or lying flat on its side. Flat lying matters twice over. It is the only posture in which a horse reaches deep sleep, and it is the posture of a horse that is cast or down with colic.</p>
+<p>A camera looks down into the stall. At our research site the software finds the horse several times a second and asks one question: what posture is this horse in right now? The released kit is simpler: it keeps one picture every 10 seconds, holds no horse finder, and asks the same question of each picture. Standing, resting on its chest, or lying flat on its side. Lying down matters twice over. A horse gets its deepest sleep only lying down, most clearly flat on its side, and lying flat is also the posture of a horse that is cast or down with colic.</p>
 <p>From that stream of answers come the things an owner wants to know in the morning: when the horse lay down, how long it stayed down, whether it lay flat, whether it rolled, when it got up, and how that compares with its own usual night.</p>
 <p>Three choices shaped the design at our research site. It runs on a small computer in the barn. It learns each horse's own normal, because one limit for every horse does not work. And a simple hand-written rule runs underneath the learned model, so a failure of the model leaves the simple rule working. Only the first of these is in the released kit: the kit applies the same limits to every horse, and the hand-written rule is not in it.</p>
+
+<h2>Why lying down matters</h2>
+<p>Horses can doze standing up, but they reach REM sleep, the stage that completes a sleep cycle, only lying down: flat on the side, or on the chest with the muzzle resting on the ground. Adult horses sleep only a few hours a day, mostly standing, and need roughly half an hour of lying down a day to avoid REM sleep deprivation, which shows up as heavy drowsiness and even collapse.</p>
+<p>A horse lies down when it feels safe and comfortable. One that stops lying down may be in pain, stressed, or short of space, and studies have found less flat lying where horses have less room to lie down. So how long a horse lies down, and how often it lies flat, is one of the few welfare signals an owner can measure every night.</p>
+<p>Almost nobody does. In one survey of horse owners, nearly all said lying down matters, but fewer than one in five said they monitor their horse's rest. Most horses get their deepest sleep at night, when no one is at the barn.</p>
+<ul class="note sources">
+<li>Sources:</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8614510/">Kelemen and others, Recumbency as an Equine Welfare Indicator in Geriatric Horses and Horses with Chronic Orthopaedic Disease, Animals, 2021</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5339441/">Burla and others, Space Allowance of the Littered Area Affects Lying Behavior in Group-Housed Horses, Frontiers in Veterinary Science, 2017</a></li>
+<li><a href="https://pub.epsilon.slu.se/id/document/20398953">Kjellberg, Sassner and Yngvesson, Horses' resting behaviour in shelters of varying size compared with single boxes, Applied Animal Behaviour Science, 2022 (Swedish University of Agricultural Sciences)</a></li>
+<li><a href="https://irep.ntu.ac.uk/id/eprint/52781/">Griffin, An investigation into rest patterns in the horse (Equus caballus) and their potential use in welfare assessment, PhD thesis, Nottingham Trent University, 2023</a></li>
+</ul>
 
 <h2>A view no existing model understood</h2>
 <p>Computer vision for horses had been built for a side view: gait, lameness, biomechanics. A stall camera does not see that horse. It looks down from the ceiling through a wide lens, because that is the only mount that covers a whole stall. From above, a horse can look like a featureless oval, and the difference that matters most, standing against resting on the chest, barely changes the outline. The pictures to teach a model this view did not exist, so the data set and the model were both built from nothing, from real horses in real stalls, across blankets, bedding and night lighting.</p>
@@ -83,7 +97,7 @@
 <h2>What the barn taught us</h2>
 <ul>
 <li><strong>Horses differ by a factor of three.</strong> Seven horses averaged about two hours of lying rest a night, but the range ran from under one hour to four and a half. The longest single lie down that was normal for one horse was about an hour; for Chico it was more than three. One limit for the whole barn would be useless.</li>
-<li><strong>The simple rule misses the dangerous posture.</strong> On one night the old rule read horses as standing through tens of thousands of pictures in which they were lying flat, including one unbroken 92 minute stretch of deep sleep for Chico.</li>
+<li><strong>The simple rule misses the dangerous posture.</strong> On one night the old rule read horses as standing through tens of thousands of pictures in which they were lying flat, including one unbroken 92 minute stretch of flat lying for Chico.</li>
 <li><strong>Alerts can be rare.</strong> Replayed silently over 38 nights and 266 horse-nights, the first alert rules would have fired three times.</li>
 <li><strong>A blind camera is not a quiet horse.</strong> When the barn computer lost power for nine hours, the system reported "camera dark", not seven horses refusing to lie down. A heartbeat from each camera makes that difference.</li>
 <li><strong>Stalls are not horses.</strong> When a different horse moved into a watched stall, its nights began to count toward the absent horse's history. The record now follows the horse, not the stall.</li>
@@ -121,6 +135,17 @@
 <h2>What an alert means</h2>
 <p>An alert means "go and look". The current rules send one when a horse has been down more than two hours, flat more than thirty minutes, has rolled in a way that is not an ordinary roll, or has gone down and up twice within thirty minutes. Everything else goes into a morning summary. The rules were set on a small number of nights at one barn. They will miss things and they will sometimes be wrong.</p>
 
+<h2>Beyond colic: a night watch as the base for horse welfare</h2>
+<p>Colic started this project, but knowing what a horse is doing all night is the base for much more. Once a camera and a reader can say "standing", "on his chest" or "flat out" for every 10 seconds of a night, the same watch can grow toward the other things owners lie awake about:</p>
+<ul>
+<li>Is my horse getting enough rest, and is tonight normal for him?</li>
+<li>Is he cast against the wall?</li>
+<li>Has his blanket slipped, twisted or caught on him, or come off on a cold night?</li>
+<li>Is he eating and drinking as usual?</li>
+<li>Has a person entered the stall at night?</li>
+</ul>
+<p>None of these is in the kit yet. Each is a direction the project is working toward, and each starts from the same thing this release provides: a reliable record of the night.</p>
+
 <h2>What comes next</h2>
 <ul>
 <li>An openly licensed horse finder for the view from above. It is the piece the local path is missing.</li>
@@ -128,6 +153,10 @@
 <li>Per-horse limits in place of fixed ones, once a horse has enough nights of its own.</li>
 <li>Teach the detector what is not a horse: dogs and people.</li>
 <li>Rolling and restlessness as events read from motion, not from single pictures.</li>
+<li>Blanket checks: a blanket that has slipped, is caught on the horse, or has come off.</li>
+<li>Cast detection: a horse lying stuck against the wall.</li>
+<li>Eating and drinking, compared with the horse's usual night.</li>
+<li>A person in the stall at night.</li>
 <li>Test at barns the model has never seen.</li>
 </ul>
 
