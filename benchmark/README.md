@@ -15,10 +15,10 @@ without inventing things?
 | `chico_2026-12-17/windows/` | 13 short videos. Each holds 10 minutes of the night as 60 pictures, one every 10 seconds, 768 by 432 pixels, with the clock printed top left. They hold the same pictures the commercial video model was given; the files' metadata has been removed. |
 | `chico_2026-12-17/checked.json` | The answers: each lie down and get up, and each stretch of flat lying. Read its `status` line: it says who confirmed them and how. |
 | `chico_2026-12-17/video_model_answers.json` | What the commercial video model (currently OpenAI GPT-6.3 Astra; the kit is written so another video model can be swapped in) answered for each video on the live night, and what each request cost. |
-| `chico_2026-12-17/video_model_kit_run_answers.json` | What the same model answered when the programs in `../video-model/`, as they are in this kit, sent the same 13 videos on Dec 21 2026, with each cost and whether the upload was deleted. The second look was off in this run. The run of Dec 19 2026 that held this place before is in `../results/history/`. |
+| `chico_2026-12-17/video_model_kit_run_answers.json` | What the same model answered when the programs in `../video-model/`, as they are in this kit, sent the same 13 videos on Dec 21 2026: each answer, each cost, whether the upload was deleted, and whether a second look agreed. Two earlier runs that held this place are in `../results/history/`. |
 | `chico_2026-12-17/local_model_answers.json` | What the local posture model read when our research site's own horse finder cut the horse out first. That finder is not in this kit. |
 | `chico_2026-12-17/local_model_no_finder_answers.json` | What `zoka-local` reads as you get it, with no horse finder. Made again on Dec 21 2026, when the reader began to count a picture read with a confidence below 0.5 as not read. |
-| `chico_2026-12-18/`, `chico_2026-12-19/` | Nights two and three, added on Dec 21 2026: `windows/` (29 and 17 videos, made the same way), `checked.json`, `video_model_answers.json` (the live night) and `local_model_no_finder_answers.json`. These two nights have no kit run of the video model and no reading with the site's horse finder. |
+| `chico_2026-12-18/`, `chico_2026-12-19/` | Nights two and three, added on Dec 21 2026: `windows/` (29 and 17 videos, made the same way), `checked.json`, `video_model_answers.json` (the live night), `video_model_kit_run_answers.json` (the kit as released, sent on Dec 21 2026) and `local_model_no_finder_answers.json`. These two nights have no reading with the site's horse finder. |
 | `score.py` | Scores any answers file against the checked answers. |
 
 **Night one, December 17.** Two stretches, each holding one lie down from start to finish:
@@ -64,7 +64,7 @@ Results on night one (December 17):
 | Reading | Events found (of 4) | Seconds off | Events that did not happen | Flat minutes read (7.7 checked) | Alerts (right number: 0) | Videos not read (of 13) | Videos set aside as misread |
 |---|---|---|---|---|---|---|---|
 | Commercial video model, live night | 4 | 0, 0, 0, 0 | 0 | 7.5 | 0 | 0 | 0 |
-| Commercial video model, kit as released | 4 | 0, 0, 0, 0 | 0 | 7.8 | 0 | 0 | 0 |
+| Commercial video model, kit as released | 4 | 0, 0, 0, 0 | 0 | 7.3 | 0 | 0 | 0 |
 | Local posture model after the site's horse finder | 4 | 0, 10, 0, 30 | 0 | 16.2 | 0 | 1 | 0 |
 | Local posture model, no horse finder | 2 | 0, 0 | 8 | 8.7 | 4 | 0 | 0 |
 
@@ -73,6 +73,7 @@ Results on night two (December 18; 6 events, 91.5 flat minutes checked, 29 video
 | Reading | Events found (of 6) | Seconds off | Events that did not happen | Flat minutes read (91.5 checked) | Alerts (right number: 0) | Videos not read (of 29) | Videos set aside as misread |
 |---|---|---|---|---|---|---|---|
 | Commercial video model, live night | 6 | 0, 0, 0, 0, 0, 0 | 1 | 92.2 | 0 | 0 | 0 |
+| Commercial video model, kit as released | 6 | 0, 0, 0, 0, 0, 0 | 0 | 90.7 | 0 | 0 | 0 |
 | Local posture model, no horse finder | 4 | 10, 40, 0, 0 | 16 | 146.2 | 7 | 0 | 0 |
 
 Results on night three (December 19; 3 events, 26.2 flat minutes checked, 17 videos):
@@ -80,6 +81,7 @@ Results on night three (December 19; 3 events, 26.2 flat minutes checked, 17 vid
 | Reading | Events found (of 3) | Seconds off | Events that did not happen | Flat minutes read (26.2 checked) | Alerts (right number: 0) | Videos not read (of 17) | Videos set aside as misread |
 |---|---|---|---|---|---|---|---|
 | Commercial video model, live night | 3 | 0, 0, 0 | 0 | 26.0 | 0 | 0 | 2 |
+| Commercial video model, kit as released | 3 | 10, 0, 0 | 1 | 25.5 | 0 | 1 | 0 |
 | Local posture model, no horse finder | 2 | 20, 10 | 11 | 73.7 | 7 | 2 | 0 |
 
 The three nights together (13 events, 125.4 flat minutes checked, 59 videos):
@@ -87,9 +89,10 @@ The three nights together (13 events, 125.4 flat minutes checked, 59 videos):
 | Reading | Events found (of 13) | Events that did not happen | Flat minutes read (125.4 checked) | Alerts (right number: 0) | Videos not read (of 59) | Videos set aside as misread |
 |---|---|---|---|---|---|---|
 | Commercial video model, live nights | 13 | 1 | 125.7 | 0 | 0 | 2 |
+| Commercial video model, kit as released | 13 | 1 | 123.5 | 0 | 1 | 0 |
 | Local posture model, no horse finder | 8 | 35 | 228.6 | 18 | 2 | 0 |
 
-**The wrong readings of the commercial video model, all three of them in these tables.**
+**The wrong readings of the commercial video model on the live nights, all three of them in these tables.**
 On night two it reported a lie down at 20:09:20 while the horse stands with his head down in the hay: the one "event
 that did not happen". No alert followed, and the rules have no safeguard for this kind of mistake.
 On night three it read the 21:50 and the 22:20 video as lying from start to end while the horse stands in his
@@ -107,16 +110,21 @@ corrected by 10 or 20 seconds. Night three: three events confirmed, three flat e
 A check that starts from one reader's answers leans toward that reader: it would not find a short event that the
 video model missed entirely. Read the video model's rows with that in mind.
 
-**The second row of night one.** The same model, the same 13 videos, sent on Dec 21 2026 by the programs in `../video-model/` as
-they are in this kit: 1.09 US dollars, every upload deleted. All 13 videos were read right, the 21:30 video included,
-in which the horse stands at the wall in his blanket. One thing differs from the kit as you get it: the second look
-was off in this run and is on in the kit. It was tested apart (`../video-model/README.md`).
+**The rows "kit as released".** The same model, sent the same 59 videos on Dec 21 2026 by the programs in
+`../video-model/` as they are in this kit: the second look on, and the prompt as it is in the kit. 95 requests
+(59 videos and 36 second looks), 7.92 US dollars (1.48, 4.25 and 2.19 for the three nights), every upload deleted.
+On nights one and two every video was read right, and the lie down that did not happen on the live night two
+(20:09:20) was not reported. Of the 36 second looks, 35 agreed with a true reading of lying and one disagreed with a
+wrong one.
 
-Until Dec 21 2026 this row held a run of Dec 19 2026, made with the programs as they were then. It read the 21:30
-video as lying, and the rules set that video aside. Its answers are kept in `../results/history/`; scored the same
-way they give 4 events found, 0 that did not happen, 7.5 flat minutes and 0 alerts.
+On night three the kit run shows the blanket mistake twice more, in the half hour before he lies down at 22:34:00. The 22:20 video was first read as lying from start to end; the second look answered standing, so the kit did not count the video (the one video not read). The 22:30 video was read as lying from its start, with a get up at 22:33:30 that did not happen (the one event that did not happen), and then the true lie down at 22:34:00. The second look does not ask again about a video that holds an event, so nothing caught that one. No alert followed; the morning summary would show a lie down of 4 minutes that did not happen.
 
-**How many runs the scores rest on.** Each row of each night rests on one run. The earlier version of the programs was run four
+The row of night one was held before by two earlier runs, kept in `../results/history/` and scored the same way:
+a run of Dec 19 2026 with the programs as they were then (4 events found, 0 that did not happen, 7.5 flat minutes,
+0 alerts; it read the 21:30 video as lying and the rules set it aside), and a run of Dec 21 2026 with the second
+look off and without the prompt's sentence about the end of a flat stretch (4, 0, 7.8, 0).
+
+**How many runs the scores rest on.** Each row of each night rests on one run, and the same videos can get different answers from one run to the next. The earlier version of the programs was run four
 times on the same videos, and those runs did not all agree (`../results/README.md` gives the count for each video).
 
 ## Score your own

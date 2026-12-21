@@ -1,5 +1,8 @@
 {
- "reader": "OpenAI GPT-6.3 Astra, the 13 videos sent on Dec 21 2026 by this kit's video-model/watch.py as changed that day, with the prompt as it is in the kit (with the blanket sentence). One run. The second look was off in this run; it was turned on as the usual setting later the same day.",
+ "reader": "OpenAI GPT-6.3 Astra, the videos of this night sent on Dec 21 2026 by this kit's video-model/watch.py as it is in the kit: the second look on, and the prompt as it is in the kit (with the blanket sentence and the sentence about the end of a flat stretch). One run. second_look on an entry says whether the second answer agreed.",
+ "requests_sent": 18,
+ "cost_usd_all_requests": 1.4789,
+ "cost_note": "cost_usd on an entry is the first request for that video; a second look is one more request, counted in cost_usd_all_requests.",
  "answers": [
   {
    "start": "2026-12-17 21:30:00",
@@ -13,8 +16,8 @@
     "skipped": [],
     "cannot_tell": []
    },
-   "cost_usd": 0.0913,
-   "seconds_to_answer": 26.7,
+   "cost_usd": 0.0915,
+   "seconds_to_answer": 26.5,
    "upload_deleted": true
   },
   {
@@ -28,22 +31,16 @@
      {
       "kind": "lie_down",
       "time": "21:49:00",
-      "confidence": 0.95,
-      "note": "First frame showing the horse down on the bedding with its legs folded and head raised. The horse was standing at 21:48:50."
+      "confidence": 0.96,
+      "note": "First frame showing the horse down on its chest with legs folded beneath it and head raised, after standing at 21:48:50."
      }
     ],
     "flat_stretches": [],
     "skipped": [],
-    "cannot_tell": [
-     {
-      "start": "21:48:50",
-      "end": "21:49:00",
-      "reason": "The exact moment of lying down occurred between consecutive 10-second frames."
-     }
-    ]
+    "cannot_tell": []
    },
-   "cost_usd": 0.1069,
-   "seconds_to_answer": 31.5,
+   "cost_usd": 0.0978,
+   "seconds_to_answer": 25.7,
    "upload_deleted": true
   },
   {
@@ -58,9 +55,10 @@
     "skipped": [],
     "cannot_tell": []
    },
-   "cost_usd": 0.0867,
-   "seconds_to_answer": 25.9,
-   "upload_deleted": true
+   "cost_usd": 0.0929,
+   "seconds_to_answer": 24.9,
+   "upload_deleted": true,
+   "second_look": "agreed"
   },
   {
    "start": "2026-12-17 22:00:00",
@@ -74,9 +72,10 @@
     "skipped": [],
     "cannot_tell": []
    },
-   "cost_usd": 0.0911,
-   "seconds_to_answer": 21.6,
-   "upload_deleted": true
+   "cost_usd": 0.0656,
+   "seconds_to_answer": 19.5,
+   "upload_deleted": true,
+   "second_look": "agreed"
   },
   {
    "start": "2026-12-17 22:10:00",
@@ -89,27 +88,17 @@
     "flat_stretches": [
      {
       "start": "22:10:30",
-      "end": "22:12:00",
-      "confidence": 0.97
+      "end": "22:11:50",
+      "confidence": 0.98
      }
     ],
     "skipped": [],
-    "cannot_tell": [
-     {
-      "start": "22:10:20",
-      "end": "22:10:30",
-      "reason": "The horse is transitioning from sternal to flat lying. The exact moment its head and neck settle onto the bedding is not visible between frames."
-     },
-     {
-      "start": "22:11:50",
-      "end": "22:12:00",
-      "reason": "The horse lifts its head from flat lying between these frames. The exact moment is not visible."
-     }
-    ]
+    "cannot_tell": []
    },
-   "cost_usd": 0.0745,
-   "seconds_to_answer": 23.3,
-   "upload_deleted": true
+   "cost_usd": 0.0884,
+   "seconds_to_answer": 23.6,
+   "upload_deleted": true,
+   "second_look": "agreed"
   },
   {
    "start": "2026-12-17 22:20:00",
@@ -129,31 +118,21 @@
     "flat_stretches": [
      {
       "start": "22:22:00",
-      "end": "22:24:10",
-      "confidence": 0.97
+      "end": "22:24:00",
+      "confidence": 0.95
      }
     ],
     "skipped": [],
     "cannot_tell": [
      {
       "start": "22:21:50",
-      "end": "22:22:00",
-      "reason": "The horse transitions from sternal to flat lying. The exact onset falls between sampled frames."
-     },
-     {
-      "start": "22:24:00",
-      "end": "22:24:10",
-      "reason": "The horse returns from flat to sternal lying. The exact transition falls between sampled frames."
-     },
-     {
-      "start": "22:26:00",
-      "end": "22:26:10",
-      "reason": "The horse gets up between sampled frames. The exact moment it reaches standing cannot be determined."
+      "end": "22:21:50",
+      "reason": "The horse is transitioning onto its side, but it is unclear whether the head and neck are fully down yet."
      }
     ]
    },
-   "cost_usd": 0.0965,
-   "seconds_to_answer": 25.8,
+   "cost_usd": 0.0747,
+   "seconds_to_answer": 22.4,
    "upload_deleted": true
   },
   {
@@ -168,8 +147,8 @@
     "skipped": [],
     "cannot_tell": []
    },
-   "cost_usd": 0.0716,
-   "seconds_to_answer": 17.9,
+   "cost_usd": 0.0536,
+   "seconds_to_answer": 14.1,
    "upload_deleted": true
   },
   {
@@ -184,8 +163,8 @@
     "skipped": [],
     "cannot_tell": []
    },
-   "cost_usd": 0.0821,
-   "seconds_to_answer": 22.5,
+   "cost_usd": 0.0854,
+   "seconds_to_answer": 24.0,
    "upload_deleted": true
   },
   {
@@ -200,21 +179,15 @@
       "kind": "lie_down",
       "time": "01:03:20",
       "confidence": 0.99,
-      "note": "First frame showing the horse down on the bedding with folded legs and head raised. The horse was standing at 01:03:10."
+      "note": "First frame showing the horse down on the bedding with folded legs and its head and neck raised. The preceding frame at 01:03:10 shows it standing."
      }
     ],
     "flat_stretches": [],
     "skipped": [],
-    "cannot_tell": [
-     {
-      "start": "01:03:10",
-      "end": "01:03:20",
-      "reason": "The exact moment of lying down cannot be determined between the 10-second sampled frames."
-     }
-    ]
+    "cannot_tell": []
    },
-   "cost_usd": 0.0758,
-   "seconds_to_answer": 22.7,
+   "cost_usd": 0.0771,
+   "seconds_to_answer": 22.0,
    "upload_deleted": true
   },
   {
@@ -228,16 +201,17 @@
     "flat_stretches": [
      {
       "start": "01:18:50",
-      "end": "01:20:00",
-      "confidence": 0.98
+      "end": "01:19:50",
+      "confidence": 0.97
      }
     ],
     "skipped": [],
     "cannot_tell": []
    },
-   "cost_usd": 0.0967,
-   "seconds_to_answer": 21.4,
-   "upload_deleted": true
+   "cost_usd": 0.0778,
+   "seconds_to_answer": 21.8,
+   "upload_deleted": true,
+   "second_look": "agreed"
   },
   {
    "start": "2026-12-18 01:20:00",
@@ -250,22 +224,17 @@
     "flat_stretches": [
      {
       "start": "01:20:00",
-      "end": "01:21:30",
-      "confidence": 0.97
+      "end": "01:21:20",
+      "confidence": 0.98
      }
     ],
     "skipped": [],
-    "cannot_tell": [
-     {
-      "start": "01:21:20",
-      "end": "01:21:30",
-      "reason": "The horse is lying flat at 01:21:20 and has raised its head and neck by 01:21:30. The exact transition time cannot be determined between the 10-second frames."
-     }
-    ]
+    "cannot_tell": []
    },
-   "cost_usd": 0.067,
-   "seconds_to_answer": 18.0,
-   "upload_deleted": true
+   "cost_usd": 0.0603,
+   "seconds_to_answer": 17.2,
+   "upload_deleted": true,
+   "second_look": "agreed"
   },
   {
    "start": "2026-12-18 01:30:00",
@@ -286,30 +255,14 @@
      {
       "start": "01:34:10",
       "end": "01:35:00",
-      "confidence": 0.94
+      "confidence": 0.97
      }
     ],
     "skipped": [],
-    "cannot_tell": [
-     {
-      "start": "01:34:00",
-      "end": "01:34:10",
-      "reason": "The exact onset of flat lying falls between sampled frames."
-     },
-     {
-      "start": "01:35:00",
-      "end": "01:35:10",
-      "reason": "The exact end of flat lying falls between sampled frames. The horse has raised its head and neck by 01:35:10."
-     },
-     {
-      "start": "01:35:20",
-      "end": "01:35:30",
-      "reason": "The exact moment the horse reaches standing falls between sampled frames."
-     }
-    ]
+    "cannot_tell": []
    },
-   "cost_usd": 0.0944,
-   "seconds_to_answer": 23.6,
+   "cost_usd": 0.1053,
+   "seconds_to_answer": 27.7,
    "upload_deleted": true
   },
   {
@@ -324,8 +277,8 @@
     "skipped": [],
     "cannot_tell": []
    },
-   "cost_usd": 0.0545,
-   "seconds_to_answer": 14.1,
+   "cost_usd": 0.0548,
+   "seconds_to_answer": 15.2,
    "upload_deleted": true
   }
  ]

@@ -1,0 +1,733 @@
+{
+ "reader": "OpenAI GPT-6.3 Astra, the videos of this night sent on Dec 21 2026 by this kit's video-model/watch.py as it is in the kit: the second look on, and the prompt as it is in the kit (with the blanket sentence and the sentence about the end of a flat stretch). One run. second_look on an entry says whether the second answer agreed.",
+ "requests_sent": 50,
+ "cost_usd_all_requests": 4.2541,
+ "cost_note": "cost_usd on an entry is the first request for that video; a second look is one more request, counted in cost_usd_all_requests.",
+ "answers": [
+  {
+   "start": "2026-12-18 20:00:00",
+   "video": "windows/chico_2026-12-18_20-00-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "standing",
+    "end_posture": "standing",
+    "events": [],
+    "flat_stretches": [],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "cost_usd": 0.095,
+   "seconds_to_answer": 23.7,
+   "upload_deleted": true
+  },
+  {
+   "start": "2026-12-18 21:30:00",
+   "video": "windows/chico_2026-12-18_21-30-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "standing",
+    "end_posture": "lying_sternal",
+    "events": [
+     {
+      "kind": "lie_down",
+      "time": "21:38:20",
+      "confidence": 0.99,
+      "note": "First frame showing the horse down on its chest with folded legs and head raised. It was standing at 21:38:10."
+     }
+    ],
+    "flat_stretches": [],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "cost_usd": 0.0756,
+   "seconds_to_answer": 18.9,
+   "upload_deleted": true
+  },
+  {
+   "start": "2026-12-18 21:40:00",
+   "video": "windows/chico_2026-12-18_21-40-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "lying_sternal",
+    "events": [],
+    "flat_stretches": [],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "cost_usd": 0.0849,
+   "seconds_to_answer": 20.2,
+   "upload_deleted": true,
+   "second_look": "agreed"
+  },
+  {
+   "start": "2026-12-18 21:50:00",
+   "video": "windows/chico_2026-12-18_21-50-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "lying_sternal",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "21:54:20",
+      "end": "21:55:40",
+      "confidence": 0.99
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "cost_usd": 0.0722,
+   "seconds_to_answer": 20.6,
+   "upload_deleted": true,
+   "second_look": "agreed"
+  },
+  {
+   "start": "2026-12-18 22:00:00",
+   "video": "windows/chico_2026-12-18_22-00-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "lying_sternal",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "22:02:20",
+      "end": "22:07:20",
+      "confidence": 0.99
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": [
+     {
+      "start": "22:02:10",
+      "end": "22:02:10",
+      "reason": "The horse is lowering its head and shifting onto its side, but it is unclear whether the head and neck are fully down in this frame."
+     }
+    ]
+   },
+   "cost_usd": 0.0785,
+   "seconds_to_answer": 19.0,
+   "upload_deleted": true,
+   "second_look": "agreed"
+  },
+  {
+   "start": "2026-12-18 22:10:00",
+   "video": "windows/chico_2026-12-18_22-10-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "lying_flat",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "22:14:50",
+      "end": "22:19:50",
+      "confidence": 0.99
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": [
+     {
+      "start": "22:14:40",
+      "end": "22:14:40",
+      "reason": "The horse is transitioning from sternal to lateral lying, but it is unclear whether its head and neck are fully down yet."
+     }
+    ]
+   },
+   "cost_usd": 0.0838,
+   "seconds_to_answer": 19.8,
+   "upload_deleted": true,
+   "second_look": "agreed"
+  },
+  {
+   "start": "2026-12-18 22:20:00",
+   "video": "windows/chico_2026-12-18_22-20-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_flat",
+    "end_posture": "lying_flat",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "22:20:00",
+      "end": "22:22:20",
+      "confidence": 0.99
+     },
+     {
+      "start": "22:29:20",
+      "end": "22:29:50",
+      "confidence": 0.94
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "cost_usd": 0.091,
+   "seconds_to_answer": 24.1,
+   "upload_deleted": true,
+   "second_look": "agreed"
+  },
+  {
+   "start": "2026-12-18 22:30:00",
+   "video": "windows/chico_2026-12-18_22-30-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_flat",
+    "end_posture": "standing",
+    "events": [
+     {
+      "kind": "get_up",
+      "time": "22:33:00",
+      "confidence": 0.98,
+      "note": "First frame showing the horse standing, with its back elevated and legs extended beneath it."
+     }
+    ],
+    "flat_stretches": [
+     {
+      "start": "22:30:00",
+      "end": "22:32:30",
+      "confidence": 0.96
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": [
+     {
+      "start": "22:32:40",
+      "end": "22:32:50",
+      "reason": "The horse lifts its head and shifts its body before standing. The frames do not clearly show whether it goes onto its back."
+     }
+    ]
+   },
+   "cost_usd": 0.0822,
+   "seconds_to_answer": 17.7,
+   "upload_deleted": true
+  },
+  {
+   "start": "2026-12-18 23:10:00",
+   "video": "windows/chico_2026-12-18_23-10-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "standing",
+    "end_posture": "standing",
+    "events": [],
+    "flat_stretches": [],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "cost_usd": 0.0551,
+   "seconds_to_answer": 13.4,
+   "upload_deleted": true
+  },
+  {
+   "start": "2026-12-18 23:20:00",
+   "video": "windows/chico_2026-12-18_23-20-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "standing",
+    "end_posture": "lying_sternal",
+    "events": [
+     {
+      "kind": "lie_down",
+      "time": "23:20:20",
+      "confidence": 0.98,
+      "note": "First frame showing the horse down on the bedding with folded legs and its head raised. It was standing at 23:20:10."
+     }
+    ],
+    "flat_stretches": [],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "cost_usd": 0.0855,
+   "seconds_to_answer": 20.6,
+   "upload_deleted": true
+  },
+  {
+   "start": "2026-12-18 23:30:00",
+   "video": "windows/chico_2026-12-18_23-30-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "lying_sternal",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "23:37:10",
+      "end": "23:39:00",
+      "confidence": 0.97
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": [
+     {
+      "start": "23:36:40",
+      "end": "23:37:00",
+      "reason": "The horse is shifting onto its side, but it is unclear whether its head and neck are fully down on the bedding."
+     }
+    ]
+   },
+   "cost_usd": 0.094,
+   "seconds_to_answer": 22.8,
+   "upload_deleted": true,
+   "second_look": "agreed"
+  },
+  {
+   "start": "2026-12-18 23:40:00",
+   "video": "windows/chico_2026-12-18_23-40-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "lying_flat",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "23:48:30",
+      "end": "23:49:50",
+      "confidence": 0.98
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "cost_usd": 0.0917,
+   "seconds_to_answer": 19.4,
+   "upload_deleted": true,
+   "second_look": "agreed"
+  },
+  {
+   "start": "2026-12-18 23:50:00",
+   "video": "windows/chico_2026-12-18_23-50-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_flat",
+    "end_posture": "lying_sternal",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "23:50:00",
+      "end": "23:55:20",
+      "confidence": 0.98
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "cost_usd": 0.0935,
+   "seconds_to_answer": 20.2,
+   "upload_deleted": true,
+   "second_look": "agreed"
+  },
+  {
+   "start": "2026-12-19 00:00:00",
+   "video": "windows/chico_2026-12-19_00-00-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "lying_flat",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "00:06:10",
+      "end": "00:09:50",
+      "confidence": 0.99
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "cost_usd": 0.0789,
+   "seconds_to_answer": 20.0,
+   "upload_deleted": true,
+   "second_look": "agreed"
+  },
+  {
+   "start": "2026-12-19 00:10:00",
+   "video": "windows/chico_2026-12-19_00-10-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_flat",
+    "end_posture": "lying_flat",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "00:10:00",
+      "end": "00:12:20",
+      "confidence": 0.99
+     },
+     {
+      "start": "00:19:00",
+      "end": "00:19:50",
+      "confidence": 0.97
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "cost_usd": 0.0682,
+   "seconds_to_answer": 20.5,
+   "upload_deleted": true,
+   "second_look": "agreed"
+  },
+  {
+   "start": "2026-12-19 00:20:00",
+   "video": "windows/chico_2026-12-19_00-20-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_flat",
+    "end_posture": "lying_sternal",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "00:20:00",
+      "end": "00:25:10",
+      "confidence": 0.99
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "cost_usd": 0.0732,
+   "seconds_to_answer": 17.7,
+   "upload_deleted": true,
+   "second_look": "agreed"
+  },
+  {
+   "start": "2026-12-19 00:30:00",
+   "video": "windows/chico_2026-12-19_00-30-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "standing",
+    "events": [
+     {
+      "kind": "get_up",
+      "time": "00:36:10",
+      "confidence": 0.98,
+      "note": "First frame showing the horse standing after being in sternal recumbency at 00:36:00."
+     }
+    ],
+    "flat_stretches": [
+     {
+      "start": "00:30:10",
+      "end": "00:35:50",
+      "confidence": 0.99
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "cost_usd": 0.0695,
+   "seconds_to_answer": 17.5,
+   "upload_deleted": true
+  },
+  {
+   "start": "2026-12-19 03:40:00",
+   "video": "windows/chico_2026-12-19_03-40-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "standing",
+    "end_posture": "lying_sternal",
+    "events": [
+     {
+      "kind": "lie_down",
+      "time": "03:47:20",
+      "confidence": 0.99,
+      "note": "First frame showing the horse down in a sternal position with its head and neck raised. The horse was standing at 03:47:10."
+     }
+    ],
+    "flat_stretches": [],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "cost_usd": 0.0703,
+   "seconds_to_answer": 16.7,
+   "upload_deleted": true
+  },
+  {
+   "start": "2026-12-19 03:50:00",
+   "video": "windows/chico_2026-12-19_03-50-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "lying_sternal",
+    "events": [],
+    "flat_stretches": [],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "cost_usd": 0.0844,
+   "seconds_to_answer": 19.3,
+   "upload_deleted": true,
+   "second_look": "agreed"
+  },
+  {
+   "start": "2026-12-19 04:00:00",
+   "video": "windows/chico_2026-12-19_04-00-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "lying_sternal",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "04:02:40",
+      "end": "04:04:30",
+      "confidence": 0.91
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": [
+     {
+      "start": "04:02:30",
+      "end": "04:02:30",
+      "reason": "The horse is lowering its head and neck toward the bedding, but it is unclear whether it is fully flat yet."
+     }
+    ]
+   },
+   "cost_usd": 0.0808,
+   "seconds_to_answer": 23.6,
+   "upload_deleted": true,
+   "second_look": "agreed"
+  },
+  {
+   "start": "2026-12-19 04:10:00",
+   "video": "windows/chico_2026-12-19_04-10-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "lying_sternal",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "04:11:20",
+      "end": "04:14:10",
+      "confidence": 0.99
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": [
+     {
+      "start": "04:11:10",
+      "end": "04:11:10",
+      "reason": "The horse is lowering onto its side, but it is unclear whether its head and neck are fully down yet."
+     }
+    ]
+   },
+   "cost_usd": 0.0879,
+   "seconds_to_answer": 24.1,
+   "upload_deleted": true,
+   "second_look": "agreed"
+  },
+  {
+   "start": "2026-12-19 04:20:00",
+   "video": "windows/chico_2026-12-19_04-20-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "lying_sternal",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "04:21:20",
+      "end": "04:24:40",
+      "confidence": 0.97
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": [
+     {
+      "start": "04:20:50",
+      "end": "04:21:10",
+      "reason": "The horse is on its side, but it is unclear whether its head and neck are fully resting on the bedding."
+     }
+    ]
+   },
+   "cost_usd": 0.0946,
+   "seconds_to_answer": 26.4,
+   "upload_deleted": true,
+   "second_look": "agreed"
+  },
+  {
+   "start": "2026-12-19 04:30:00",
+   "video": "windows/chico_2026-12-19_04-30-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "lying_flat",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "04:30:40",
+      "end": "04:37:20",
+      "confidence": 0.99
+     },
+     {
+      "start": "04:39:10",
+      "end": "04:39:50",
+      "confidence": 0.98
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "cost_usd": 0.0895,
+   "seconds_to_answer": 20.7,
+   "upload_deleted": true,
+   "second_look": "agreed"
+  },
+  {
+   "start": "2026-12-19 04:40:00",
+   "video": "windows/chico_2026-12-19_04-40-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_flat",
+    "end_posture": "lying_flat",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "04:40:00",
+      "end": "04:41:20",
+      "confidence": 0.99
+     },
+     {
+      "start": "04:42:10",
+      "end": "04:44:50",
+      "confidence": 0.98
+     },
+     {
+      "start": "04:45:10",
+      "end": "04:46:20",
+      "confidence": 0.99
+     },
+     {
+      "start": "04:48:30",
+      "end": "04:49:50",
+      "confidence": 0.98
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "cost_usd": 0.0924,
+   "seconds_to_answer": 23.0,
+   "upload_deleted": true,
+   "second_look": "agreed"
+  },
+  {
+   "start": "2026-12-19 04:50:00",
+   "video": "windows/chico_2026-12-19_04-50-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_flat",
+    "end_posture": "lying_sternal",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "04:50:00",
+      "end": "04:51:40",
+      "confidence": 0.99
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "cost_usd": 0.074,
+   "seconds_to_answer": 19.5,
+   "upload_deleted": true,
+   "second_look": "agreed"
+  },
+  {
+   "start": "2026-12-19 05:00:00",
+   "video": "windows/chico_2026-12-19_05-00-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "lying_flat",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "05:00:50",
+      "end": "05:09:50",
+      "confidence": 0.99
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "cost_usd": 0.0787,
+   "seconds_to_answer": 19.6,
+   "upload_deleted": true,
+   "second_look": "agreed"
+  },
+  {
+   "start": "2026-12-19 05:10:00",
+   "video": "windows/chico_2026-12-19_05-10-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_flat",
+    "end_posture": "lying_sternal",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "05:10:00",
+      "end": "05:12:20",
+      "confidence": 0.99
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "cost_usd": 0.0691,
+   "seconds_to_answer": 17.8,
+   "upload_deleted": true,
+   "second_look": "agreed"
+  },
+  {
+   "start": "2026-12-19 05:20:00",
+   "video": "windows/chico_2026-12-19_05-20-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "lying_sternal",
+    "events": [],
+    "flat_stretches": [
+     {
+      "start": "05:20:30",
+      "end": "05:28:50",
+      "confidence": 0.99
+     }
+    ],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "cost_usd": 0.0819,
+   "seconds_to_answer": 19.8,
+   "upload_deleted": true,
+   "second_look": "agreed"
+  },
+  {
+   "start": "2026-12-19 05:30:00",
+   "video": "windows/chico_2026-12-19_05-30-00.mp4",
+   "model": "gpt-6.3-astra",
+   "answer": {
+    "start_posture": "lying_sternal",
+    "end_posture": "standing",
+    "events": [
+     {
+      "kind": "get_up",
+      "time": "05:31:10",
+      "confidence": 0.99,
+      "note": "First frame showing the horse standing on its legs, following sternal lying at 05:31:00."
+     }
+    ],
+    "flat_stretches": [],
+    "skipped": [],
+    "cannot_tell": []
+   },
+   "cost_usd": 0.081,
+   "seconds_to_answer": 20.3,
+   "upload_deleted": true
+  }
+ ]
+}

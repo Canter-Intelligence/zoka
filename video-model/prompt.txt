@@ -6,7 +6,7 @@ There is no sound.
 Report, with clock times (HH:MM:SS) and a confidence from 0 to 1 for each:
 - every lie down (the moment the horse is down), every get up (the moment the horse is standing),
 - every roll (the horse goes over or onto its back),
-- every stretch of flat lying (lying fully on its side, head and neck down), with start and end,
+- every stretch of flat lying (lying fully on its side, head and neck down), with start and end: the start is the time of the first frame that shows flat lying, the end is the time of the last frame that shows it,
 - the posture at the very start and at the very end of the recording: standing, lying_sternal, lying_flat, not_in_view or cannot_tell.
 A standing horse in a blanket, seen from above and behind, can look like a lying horse: judge the posture by how high the back and head are against the stall wall and by whether the legs are visible.
 Say "cannot_tell" whenever you are not sure. List any part of the recording you skipped or could not see, with times.
