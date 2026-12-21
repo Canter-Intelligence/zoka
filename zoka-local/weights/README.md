@@ -1,5 +1,7 @@
 # Posture model weights
 
+Copyright 2026 Canter Intelligence LLC. Licensed under the GNU Affero General Public License, version 3 only (AGPL-3.0-only).
+
 `zoka_posture.onnx` is the Zoka posture model: a small picture classifier that looks at one picture of a horse seen
 from above and answers standing, lying on the chest (sternal) or lying flat.
 

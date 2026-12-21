@@ -22,11 +22,17 @@
   .note { color: #5d5a50; font-size: 15px; }
   a { color: #23402b; }
   li { margin: 6px 0; }
+  .up { font-size: 15px; margin: 0 0 14px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 6px; }
+  .buttons a { display: inline-block; padding: 10px 18px; border: 1px solid #23402b; border-radius: 4px; background: #23402b; color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; }
+  .buttons a:hover, .buttons a:focus { background: #fff; color: #23402b; }
 </style>
 </head>
 <body>
 <div class="draft">DRAFT for review. Not published.</div>
 <main>
+
+<p class="up"><a href="/research/">All research</a></p>
 
 <h1>Zoka: watching a horse overnight, and telling someone when it matters</h1>
 <p class="sub">An open research project from Canter Intelligence. Updated December 21, 2026; builds on the Zoka technical paper, version 1.2, of September 2026.</p>
@@ -34,6 +40,12 @@
 <p>Colic is one of the leading causes of death in horses, and it is still found almost entirely by someone happening to look at the right stall at the right moment. Zoka began after exactly that: two people at one barn, Zoe and Beka, caught a colic episode in time because they looked. The project is named for them. Its aim is to catch what a person watching all night would catch, when nobody is watching.</p>
 
 <p>This page says what we built, what we measured, where it falls short, and what we are releasing so that any horse owner can try it on their own horse.</p>
+
+<p class="buttons">
+<a href="https://github.com/Canter-Intelligence/zoka/blob/main/guides/one-stall.md">Read the guide</a>
+<a href="https://github.com/Canter-Intelligence/zoka/releases/latest/download/zoka-kit.zip">Download the kit</a>
+<a href="https://github.com/Canter-Intelligence/zoka/tree/main/benchmark">See the benchmark</a>
+</p>
 
 <div class="status">
 <p>The local Zoka model works well on single pictures but still falls short on real overnight video (for example a horse at the back wall, or a dog read as a horse). We are still working to improve it.</p>
