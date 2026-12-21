@@ -1,5 +1,6 @@
 # Never part of the release: review sheets for the checker, private build helpers, test environments, run output.
 REVIEW_NOT_FOR_RELEASE/
+.claude/
 .venv/
 __pycache__/
 *.pyc
