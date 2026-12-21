@@ -65,6 +65,15 @@
 <p>From that stream of answers come the things an owner wants to know in the morning: when the horse lay down, how long it stayed down, whether it lay flat, whether it rolled, when it got up, and how that compares with its own usual night.</p>
 <p>Three choices shaped the design at our research site. It runs on a small computer in the barn. It learns each horse's own normal, because one limit for every horse does not work. And a simple hand-written rule runs underneath the learned model, so a failure of the model leaves the simple rule working. Only the first of these is in the released kit: the kit applies the same limits to every horse, and the hand-written rule is not in it.</p>
 
+<h2>Why it was built to run in the barn</h2>
+<p>Zoka was first designed for barn managers and commercial barns: one small computer watching many stalls, with nothing leaving the property. Several things shaped that choice.</p>
+<ul>
+<li><strong>Privacy.</strong> For many people, the barn is a safe place: where they ride, unwind, and learn, falling and trying again without being recorded. That depends on trust in the barn manager and in what happens there. Children ride there too, and other people's horses live there. So the system was built to record no sound, to do no facial recognition, and to protect the privacy of the children who ride. It was also meant to feed a barn management app holding personal information and horse health records. With public concern about AI and data leaks, all of that had to stay on a computer in the barn, not on a company's servers.</li>
+<li><strong>Rural connectivity.</strong> Many barns have slow, unreliable or no internet. A watch that lives in the barn keeps watching when the connection drops, and keeps writing its morning summary.</li>
+<li><strong>Paying once.</strong> Many barns would rather buy the equipment up front than pay a monthly subscription for every camera. The local path costs the hardware and nothing after that.</li>
+</ul>
+<p>That is still how the local software in this kit works. The optional upgrade is different: it sends one small picture every 10 seconds to a commercial video model, needs internet, and costs a few dollars a night, so an owner chooses it knowingly. The goal remains a complete solution that never needs to leave the barn.</p>
+
 <h2>Why lying down matters</h2>
 <p>Horses can doze standing up, but they reach REM sleep, the stage that completes a sleep cycle, only lying down: flat on the side, or on the chest with the muzzle resting on the ground. Adult horses sleep only a few hours a day, mostly standing, and need roughly half an hour of lying down a day to avoid REM sleep deprivation, which shows up as heavy drowsiness and even collapse.</p>
 <p>A horse lies down when it feels safe and comfortable. One that stops lying down may be in pain, stressed, or short of space, and studies have found less flat lying where horses have less room to lie down. So how long a horse lies down, and how often it lies flat, is one of the few welfare signals an owner can measure every night.</p>
