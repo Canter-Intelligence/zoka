@@ -85,4 +85,4 @@ whatever its class, so the finder must be one that finds horses only. We have no
 - It does not hide the camera password from other people who use the same computer: while the watch runs, the camera
   address with its password can be seen in the computer's list of running programs.
 
-It is a research tool, not a substitute for barn checks or a veterinarian.
+It is an evolving monitoring tool. Like any monitoring tool, it is no substitute for barn checks or a veterinarian.

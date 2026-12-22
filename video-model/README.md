@@ -74,7 +74,7 @@ Four safeguards are built in, the first two from mistakes we saw:
 - It does not start by itself. Your key is never written to a file, so after a power cut or a restart nobody is watching until you start it again by hand.
 - It does not check who is in the pictures. If a person walks into the stall during the night, that person is in the pictures that are sent.
 - It does not hide the camera password from other people who use the same computer: while the watch runs, the camera address with its password can be seen in the computer's list of running programs. Run it on a computer only you log in to.
-- It is a research tool, not a substitute for barn checks or a veterinarian.
+- It is an evolving monitoring tool. Like any monitoring tool, it is no substitute for barn checks or a veterinarian.
 
 ## Set it up
 

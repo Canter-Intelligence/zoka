@@ -68,4 +68,4 @@ or cloud service, and this kit can neither see nor stop that. Look in the camera
 ## What it is not
 
 It is not a barn management program and it keeps no history. It shows what the camera sees now and what the watch
-last read. It is a research tool, not a substitute for barn checks or a veterinarian.
+last read. It is an evolving monitoring tool. Like any monitoring tool, it is no substitute for barn checks or a veterinarian.
