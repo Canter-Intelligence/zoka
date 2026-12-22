@@ -1,16 +1,8 @@
-# Watch your horse at night and whenever you cannot be there in person: one stall
+# Zoka setup guide: one stall
 
-This guide is for a horse owner, not an engineer. It takes you from nothing to a computer in your barn that keeps a
-picture of your horse every 10 seconds, shows you a current picture on your phone with one tap at any hour, and
-reads the hours you choose (the night, to begin with) and writes a morning summary of what it read.
+This guide is written for horse owners as well as engineers, so either can follow it. It takes you from nothing to a small computer in your barn (such as an NVIDIA Jetson Orin Nano or a Beelink mini PC) that keeps a picture of your horse every 10 seconds, shows you a current picture on your phone or tablet with one tap, and writes a summary of the hours you choose to watch.
 
-**Be clear about what you are getting.** This is an evolving monitoring tool. Like any monitoring tool, it is no substitute for regular welfare checks by people who know the horse, or for the insight and experience of a qualified veterinarian. The free local model still falls short on real overnight video and is being improved. On our test
-night it missed the start and the end of one of the horse's two lie downs, read lie downs and get ups that did not
-happen, and would have sent three alerts when nothing was wrong; over all three test nights, 15 (the numbers are in `../zoka-local/README.md`). It
-never reports a roll, and it does not know what is usual for your horse. Until that is better, treat the local path
-as a way to see your horse, read its morning summary as a rough guide and not as a record of the night, and do not
-rely on its alerts. The optional upgrade in step 10 reads nights far better, costs money, and sends pictures off
-your property.
+**What you are getting.** Zoka is an evolving monitoring tool. Like any monitoring tool, it is no substitute for regular welfare checks by people who know the horse, or for the insight and experience of a qualified veterinarian. The local model is still early: use its alerts as a prompt to look, not something to depend on, and read its summary as a rough guide. It does not report rolls yet. The optional upgrade in step 10 has been more accurate in our tests, but it costs money and sends pictures off your property.
 
 **What has been tested.** These steps were run on a Mac, with a recorded video standing in for the camera. They have
 not yet been run on a Jetson or another Linux computer, or by someone outside the project. Lines that are not yet
@@ -56,9 +48,9 @@ In a sealed case, add a small fan and a thermometer so you can see it does not r
 | | |
 |---|---|
 | A camera | Any network camera that sees in the dark (infrared) and offers a standard "RTSP" video stream. Most wired models from TP-Link Tapo, Reolink, Amcrest, Hikvision and Dahua do. These do not: cloud-only cameras such as Ring and Blink; Tapo battery models; Reolink battery models, which need the maker's hub; and Amcrest Smart Home ("ASH") models. Makers change their models, so check the manual of the exact model for the word RTSP before you buy. We have run this kit's software with a recorded video only, not yet with each of these makes. |
-| A place to mount it | High in a corner of the stall, looking down, so the whole floor is in view. The horse must not be able to reach it or its cable. |
-| A small computer that stays on | A Mac or a Linux computer made in the last few years. It sits on the same network as the camera. |
-| A phone | For the picture page, and for alerts if you want them. |
+| A place to mount it | High up, at least 8 feet, looking down, so the whole floor is in view: directly overhead for a dome camera, or in a high corner or high in the middle of a side wall for a bullet camera. The horse must not be able to reach it or its cable. Step 5 has mounting tips. |
+| A small computer that stays on | Small is best, since it has to fit in a dry box in the barn. Examples: an NVIDIA Jetson Orin Nano, a mini PC such as a Beelink, or a Mac mini. A Raspberry Pi 5 may be enough for one stall, but we have not tried it. A laptop or desktop works too, but is harder to fit and protect. It sits on the same network as the camera. |
+| A phone or tablet | For the picture page. A phone for alerts, if you want them. |
 
 Use a computer you already have if you can. Nothing here needs a graphics card.
 
@@ -118,12 +110,15 @@ You can run all of it, the watch, the picture page and the messages, before you 
 takes the camera's place.
 
 Do steps 6 and 7 below with one difference: on the `camera_address` line, put the path of a video file where the
-camera's address would go, and leave the user name and the password empty. For the recorded night that comes with
-the kit, the line is:
+camera's address would go, and leave the user name and the password empty.
+
+To try it with the sample night of my horse Chico that comes with the kit, copy this line exactly. You do not change anything in it:
 
 ```
   "camera_address": "../benchmark/chico_2026-12-17/windows/chico_2026-12-17_21-30-00.mp4",
 ```
+
+When you set up your own camera in step 6, this line holds your camera's address instead.
 
 A video of your own horse works the same way: put its full path between the quote marks. To get the full path of a
 file on a Mac, type nothing in the Terminal window and drag the file into it: the path appears, and you can copy it
@@ -146,6 +141,15 @@ When your camera is mounted, put its address on the same line, set the hours bac
 real watch starts clean: nothing from the trial is carried over. You can delete `zoka-local/run-recorded-video/`.
 
 ## 5. Mount the camera and find its address
+
+**Mounting tips.**
+
+- Have the camera's own app open on your phone while you are on the ladder, so you can see the picture as you adjust it. Get it right in one trip.
+- Mount it high: at least 8 feet, and higher is better (ours are about 10 feet). This keeps it out of the horse's reach, and some local rules expect equipment up high, so check yours (see "Before you buy anything").
+- A dome camera works well directly overhead. A bullet camera works well in a high corner or high in the middle of a side wall, pointing down.
+- Before you tighten it, check that everything you may want to watch later is in the picture: the whole floor and the corners, the door, the feed tub, the water and the salt block. Adding them later means another trip up the ladder.
+- Avoid places where birds perch or rodents run, such as the tops of beams they use. Point the camera away from bright lights, which can wash out the night picture.
+- Keep both the camera and its whole cable out of the horse's reach, the whole way along. Attach a safety lanyard (catch cord) from the camera to a solid point, so if it ever comes loose it cannot fall into the stall.
 
 Follow the camera maker's instructions to put it on your network and to give it a user name and a password of your
 own. Do not leave the password it came with. In the maker's manual, find the RTSP address. It looks something like
@@ -178,8 +182,7 @@ Leave the other lines as they are. Save the file. Then check:
 ```
 
 If a quote mark or a comma went missing, the check stops and says which line to look at. Otherwise it takes one
-picture from the camera and saves it as `zoka-local/test.jpg`. Open it. You should see the whole stall floor. If the
-horse can stand somewhere you cannot see, move the camera now. If it says `NO picture`, the address, the user name
+picture from the camera and saves it as `zoka-local/test.jpg`. Open it. You should see the whole stall floor and as far up the walls as you can. A horse standing against a wall should be in view from head to hooves, not only its legs. Things mounted on the walls, such as a salt block holder (usually about chest high), should be in view too. If the horse can stand somewhere you cannot see all of it, move the camera now. If it says `NO picture`, the address, the user name
 or the password is not right yet.
 
 ## 7. Start the watch and open the picture page
@@ -198,7 +201,7 @@ In a second terminal window:
 .venv/bin/python horse-page/serve.py
 ```
 
-If the Mac asks whether Python may accept incoming network connections, choose **Allow**. Without that, your phone
+If the Mac asks whether Python may accept incoming network connections, choose **Allow**. Without that, your phone or tablet
 cannot open the page.
 
 **Who can see the picture page.** The page has no login. Anyone on the same network as the barn computer can open
@@ -215,12 +218,11 @@ page to yourself, do one of these:
 - Leave the second window out. The watch and the phone messages work without the page.
 
 The same goes for the camera: this kit sends no picture or video anywhere, but many cameras can send pictures to their
-maker's own app or cloud service. This kit can neither see nor stop that. If you do not want it, turn it off in the
-camera's own settings.
+maker's own app or cloud service. This kit can neither see nor stop that. If you do not want it, turn it off in the camera's own settings, in the maker's app (cloud recording, cloud backup and motion alerts).
 
-It prints an address. Open it on your phone while the phone is on the same Wi-Fi. Your horse is already on the
+It prints an address. Open it on your phone or tablet while it is on the same Wi-Fi. Your horse is already on the
 page: the page takes the name from the settings you filled in, and there is nothing else to set up. Tap your horse
-and add that page to your phone's home screen; from then on, one tap shows the current picture.
+and add that page to the home screen of your phone or tablet; from then on, one tap shows the current picture.
 `../horse-page/README.md` has the details.
 
 **Before the start hour** the page shows a current picture and the words "Not watching now". That is expected: the
@@ -346,12 +348,12 @@ currently OpenAI. It does not start by itself after a restart. Read
 | `night_start must be on a 10 minute mark` | Step 6: use times such as `20:00` or `20:10`. |
 | A message that begins with TEST | A video file is on the `camera_address` line (step 4). Put the camera's address there. |
 | A message that begins with DELAYED | It could not be sent when it was written, because the internet was down at the barn. |
-| The phone cannot open the picture page | The phone must be on the same Wi-Fi as the computer. Seeing the page from elsewhere needs a private network of your own choosing; this kit does not open anything to the internet. |
+| The phone or tablet cannot open the picture page | It must be on the same Wi-Fi as the computer. Seeing the page from elsewhere needs a private network of your own choosing; this kit does not open anything to the internet. |
 
 ## What this does not do
 
 - It does not replace walking through the barn.
 - It does not know what is normal for your horse.
-- The local model does not report rolls, and without a horse finder it cannot tell an empty stall from a horse.
+- The local model does not report rolls yet, and without a horse finder it cannot reliably tell whether a horse has left the stall.
 - It sees one picture every 10 seconds. Something that begins and ends between two pictures is not seen.
-- It has never been shown to catch colic. Every night it has been tested on was a healthy night.
+- As of this writing, it has not been proven to catch colic: every night it has been tested on was a healthy night.

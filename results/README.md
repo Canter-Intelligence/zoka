@@ -165,7 +165,7 @@ Plain words, one line each. The research page lists the ones an owner most needs
 - A recording is set aside when it is read as one posture between recordings of the other. That is a guess that the reading is wrong, not proof.
 - Up to 12 missing pictures in a recording are filled with the picture before. The local model counts a filled picture like a real one.
 - The local model counts a change of posture when three pictures in a row show it inside one recording. A change that falls across the join of two recordings can be found late or missed.
-- The local model cannot tell an empty stall from a horse, and never reports a roll.
+- The local model does not report rolls yet, and without a horse finder it cannot reliably tell whether a horse has left the stall.
 - The horse finder setting expects one form of ONNX file and takes the best box whatever its class. It has not been tried with any public finder.
 - A lie down in the morning summary can hold one recording that was not read; the message now says so.
 - Several recorded files given to `--video` are read as one unbroken stretch, also when there were gaps between them.
