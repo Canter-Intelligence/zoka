@@ -10,7 +10,7 @@ The project is named for Zoe and Beka, who caught a colic episode in my horse, R
 
 A camera looks down into the stall, and a small computer in the barn keeps one picture every 10 seconds. From those pictures come the things an owner wants to know: when the horse lay down, how long it stayed down, whether it lay flat, whether it rolled, and when it got up. You can see a current picture of your horse on your phone with one tap, at any hour, and you get a morning summary.
 
-So we are sharing what we built and what we learned, including what did not work, as an open project. The camera, computer, model, and alert rules are separate pieces, so each can be swapped out as hardware and models improve. It is built to work with any camera that provides a standard RTSP video stream; we have not yet tried each make. You only need to buy the hardware. There is no software to purchase and no subscription, and a paid video model is strictly optional.
+We are sharing what we built and what we learned, including what did not work, as an open project. The camera, computer, model, and alert rules are separate pieces, so each can be swapped out as hardware and models improve. It is built to work with any camera that provides a standard RTSP video stream; we have not yet tried each make. You only need to buy the hardware. There is no software to purchase and no subscription, and a paid video model is strictly optional.
 
 ## Where it stands
 
@@ -20,7 +20,7 @@ In the meantime, our own monitoring uses a commercial video model, which read ou
 
 The kit has been tested on one Mac with recorded video, on parts of a few nights of healthy horses at one barn. What worked, what falls short and every known limitation are in [`results/README.md`](results/README.md); the scores you can check yourself are in [`benchmark/README.md`](benchmark/README.md).
 
-Like any monitoring tool, Zoka is an evolving project and no substitute for barn checks or a veterinarian.
+It is an evolving monitoring tool. Like any monitoring tool, it is no substitute for barn checks or a veterinarian.
 
 ## What is in the kit
 
