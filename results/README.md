@@ -13,10 +13,10 @@ DRAFT. This file covers six nights. Three nights are given as times only; their 
 
 - **The local model on real overnight video.** It works well on single pictures but still falls short on real overnight video (for example a horse at the back wall, or a dog read as a horse). We are still working to improve it. The first scores on a real night are in the section on the first benchmark night below.
 - **Finding the horse from above.** The posture model needs the horse cut out of the picture first. The freely available general purpose finders found the horse in none of the 780 pictures of the first benchmark night. Our research site's own finder does much better but is not in this kit (see `../LICENSES.md`), and it still lost a standing horse at the wall in 42 of 60 pictures of one stretch. Without any finder, one lie down is read as several, and that sets off alerts.
-- **The commercial model makes one kind of mistake we know of: a standing horse in a blanket is read as lying.** We have seen it nine times, and none led to an alert.
-  - Six times a horse standing still was read as lying for a whole 10 minute recording. Once on the night of Horse B, with the horse asleep on his feet and seen from behind. Three times on Dec 19 2026, when this kit sent the 13 benchmark videos to the provider four times: of the 52 readings, the 21:30 video was read as lying in two runs and correctly in two (and correctly on the live night), and the 00:50 video was read as lying flat in one run. And twice on Chico's live night of December 19 (21:50 and 22:20); that night is benchmark night three, and the scorer shows both videos as set aside. The alert rules set such a recording aside when the recordings before and after it show the horse standing, or, for the first recording of a night, when the next one starts with the horse standing; and they hold it back for one recording before it may send anything. Since Dec 21 2026 the kit also asks a second time about every recording read as lying from start to end (the second look, on unless you turn it off). In testing that day it caught the mistake on all four of Chico's recordings named here (21:30, 00:50, 21:50 and 22:20): 12 of 12 answers said he was not lying, and 12 of 12 answers on four recordings of true lying said lying. The recording of Horse B was not part of that test.
-  - Twice more on Dec 21 2026, when the kit as it is now read benchmark night three: the 22:20 video was read as lying from start to end and the second look caught it; the 22:30 video was read as lying from its start, with a get up at 22:33:30 that did not happen, and nothing caught that one. In the same run the 21:50 video, read wrongly on the live night, was read right.
-  - Once, on Chico's live night of December 18 (20:09; benchmark night two, where it counts as an event that did not happen), he stood with his head down in the hay and the model reported a lie down, with a confidence of 0.98. The two recordings after it were not read, so nothing corrected it that night. The rules have no safeguard for this one: had he then been read getting up and lying down again within 30 minutes, an alert would have gone out.
+- **The commercial model makes one kind of mistake we know of: a standing horse in a blanket is read as lying.** We have seen it eight times, and one mistake of another kind once (the head down in the hay, below). None of the nine led to an alert.
+  - Six of the eight times a horse standing still was read as lying for a whole 10 minute recording. Once on the night of Horse B, with the horse asleep on his feet and seen from behind. Three times on Dec 19 2026, when this kit sent the 13 benchmark videos to the provider four times: of the 52 readings, the 21:30 video was read as lying in two runs and correctly in two (and correctly on the live night), and the 00:50 video was read as lying flat in one run. And twice on Chico's live night of December 19 (21:50 and 22:20); that night is benchmark night three, and the scorer shows both videos as set aside. The alert rules set such a recording aside when the recordings before and after it show the horse standing, or, for the first recording of a night, when the next one starts with the horse standing; and they hold it back for one recording before it may send anything. Since Dec 21 2026 the kit also asks a second time about every recording read as lying from start to end (the second look, on unless you turn it off). In testing that day it caught the mistake on all four of Chico's recordings named here (21:30, 00:50, 21:50 and 22:20): 12 of 12 answers said he was not lying, and 12 of 12 answers on four recordings of true lying said lying. The recording of Horse B was not part of that test.
+  - The other two times were on Dec 21 2026, when the kit as it is now read benchmark night three: the 22:20 video was read as lying from start to end and the second look caught it; the 22:30 video was read as lying from its start, with a get up at 22:33:30 that did not happen, and nothing caught that one. In the same run the 21:50 video, read wrongly on the live night, was read right.
+  - The mistake of another kind: once, on Chico's live night of December 18 (20:09; benchmark night two, where it counts as an event that did not happen), he stood with his head down in the hay and the model reported a lie down, with a confidence of 0.98. The two recordings after it were not read, so nothing corrected it that night. The rules have no safeguard for this one: had he then been read getting up and lying down again within 30 minutes, an alert would have gone out.
   - Separately from that kind of mistake, one of the 52 readings placed a get up 10 seconds late.
 - **Events at the end of a recording.** On the night of Horse C the get up fell 3 seconds before the end of a recording and was not reported as an event. The posture at the start of the next recording showed it. The rules now count it.
 - **Gaps.** On the first live night, 6 of the 62 recordings that start between 19:50 and 06:00 were not read: a short network loss, and safeguards of our own that stopped the pictures when they did not need to. Those safeguards are changed.
@@ -63,7 +63,7 @@ A healthy night: four flat spells, one roll from lying, then up. No alert is wan
 
 ## The first benchmark night (Chico, December 17 to 18)
 
-The answers for this night began as the commercial video model's own reading. The horse's owner has confirmed every change against the pictures and corrected one time by 10 seconds (the flat stretch that begins at 01:18:50).
+The answers for this night began as the commercial video model's own reading. I have confirmed every change against the pictures and corrected one time by 10 seconds (the flat stretch that begins at 01:18:50).
 
 | Event | Checked time |
 |---|---|
@@ -76,9 +76,9 @@ The answers for this night began as the commercial video model's own reading. Th
 | Flat | 01:34:10 to 01:35:00 |
 | Get up | 01:35:30 |
 
-The lie downs, get ups and flat stretches of this night were confirmed by the horse's owner against the pictures; one flat stretch was corrected by 10 seconds. The answers began as the commercial video model's own reading, so the first row leans in its favor: the check would not find a short event that the model missed entirely.
+I confirmed the lie downs, get ups and flat stretches of this night against the pictures; one flat stretch was corrected by 10 seconds. The answers began as the commercial video model's own reading, so the first row leans in its favor: the check would not find a short event that the model missed entirely.
 
-No person appears in any picture of this night: the horse's owner looked through all 780 and confirmed it on Dec 19 2026.
+No person appears in any picture of this night: I looked through all 780 and confirmed it on Dec 19 2026.
 
 | Reading | Events found (of 4) | Events that did not happen | Flat minutes read (7.7 checked) | Alerts the rules would send (right number: 0) |
 |---|---|---|---|---|
@@ -99,7 +99,7 @@ The last row changed on Dec 21 2026. The local reader now counts a picture as no
 
 ## Benchmark nights two and three (Chico, December 18 and 19)
 
-Added on Dec 21 2026. The horse's owner confirmed every lie down, get up and flat stretch against the pictures that day, and looked through all 1,740 and 1,020 pictures: no person appears in any. The answers began as the commercial video model's reading of the live night, so its rows lean in its favor in the same way as on night one. The checked times are in each night's `checked.json`.
+Added on Dec 21 2026. I confirmed every lie down, get up and flat stretch against the pictures that day, and looked through all 1,740 and 1,020 pictures: no person appears in any. The answers began as the commercial video model's reading of the live night, so its rows lean in its favor in the same way as on night one. The checked times are in each night's `checked.json`.
 
 | Night | Reading | Events found | Events that did not happen | Flat minutes read | Alerts the rules would send (right number: 0) | Videos not read | Videos set aside as misread |
 |---|---|---|---|---|---|---|---|
@@ -130,6 +130,52 @@ These two nights have one run of each reading. The local model with the research
 You can check: the four rows of the benchmark table, the rows of nights two and three, the cost of each kit run of Dec 21 2026 (`cost_usd_all_requests` in each `video_model_kit_run_answers.json`) and that every upload was recorded as deleted, the same for the two earlier runs and the run after the second outside review in `history/`, and the rules and safeguards that the self tests name. The rows for all three nights together are the three nights added up by hand; `score.py` prints one night at a time.
 
 You cannot check from this kit, because the records are not in it: the three checked nights of Horses A, B and C (times only, above); the scores on single pictures and the test sets behind them; runs two to four of the four kit runs and their cost; the test of the sharper question of the second look (24 of 24, 1.81 US dollars; its answers were not kept in the kit); the trial of the added prompt sentence; the parts of the live nights of December 18 and 19 that are outside the benchmark stretches; the replay over earlier nights; and the comparison of horse finders. Those rest on our own records. Nights two and three of the benchmark were added on Dec 21 2026 so that more of this can be checked.
+
+## Run the self tests
+
+Run these from the top folder of the kit. Every program that decides something has a test with known answers:
+
+```
+python3 shared/rules.py --selftest
+python3 shared/pictures.py --selftest
+python3 shared/night.py --selftest
+python3 shared/autostart.py --selftest
+python3 horse-page/serve.py --selftest
+python3 zoka-local/reader.py --selftest
+python3 benchmark/score.py --selftest
+python3 video-model/ask.py --selftest
+python3 benchmark/score.py chico_2026-12-17        # and chico_2026-12-18, chico_2026-12-19
+```
+
+`rules.py`, `night.py`, `autostart.py`, `serve.py` and `score.py` need only Python. `pictures.py`, `reader.py` and the last two checks of `ask.py` need the packages and ffmpeg of step 2 of the guide, so run those as `.venv/bin/python zoka-local/reader.py --selftest` and so on. The self tests cover the rules and safeguards they name. They do not cover a real camera, a real phone, a paid request to the provider, or the two `watch.py` programs as a whole.
+
+## Known limitations
+
+Plain words, one line each. The research page lists the ones an owner most needs to know. This list is here, and not in the main README, so that each is said once.
+
+- No sick horse has been in any tested night. Nothing here shows that colic would be caught.
+- The guide does not yet say where to download the kit: the public repository does not exist yet.
+- Tested on one Mac with recorded video. Not yet run on a Jetson or another Linux computer, by anyone outside the project, or with four stalls for a night. On Linux there are no written steps for starting by itself, and the install lines assume `apt`.
+- The guide leaves finding the camera's RTSP address to the camera maker's manual.
+- The video model programs have never run a whole live night from a camera. After the second outside review they read benchmark night one against the provider once; the cases the changes are for (the spending limit reached, an upload that cannot be deleted) did not come up in that run and are covered by self tests only.
+- The watch does one thing at a time. A slow answer from the provider delays what comes after it, and deleting an upload is not counted in the time allowed for a recording, so an alert can come later than the 12 or 22 minutes named in `../video-model/README.md`.
+- The spending limit is the kit's own count. It keeps 15 US cents free for each request before sending it, because the cost is not known beforehand. The provider's bill is the real number.
+- The second look compares only whether both answers say lying from start to end. It does not compare flat spells or rolls. When the spending limit or the clock stops it, or no answer comes, the first reading is used and marked as not confirmed.
+- A recording held back to be checked against the next one is not checked when it is the last of the night, or when the next one could not be read: an alert that rests on it alone is then not sent, or is sent without the check.
+- A recording is set aside when it is read as one posture between recordings of the other. That is a guess that the reading is wrong, not proof.
+- Up to 12 missing pictures in a recording are filled with the picture before. The local model counts a filled picture like a real one.
+- The local model counts a change of posture when three pictures in a row show it inside one recording. A change that falls across the join of two recordings can be found late or missed.
+- The local model cannot tell an empty stall from a horse, and never reports a roll.
+- The horse finder setting expects one form of ONNX file and takes the best box whatever its class. It has not been tried with any public finder.
+- A lie down in the morning summary can hold one recording that was not read; the message now says so.
+- Several recorded files given to `--video` are read as one unbroken stretch, also when there were gaps between them.
+- The morning message is the only check that messages reach your phone.
+- With four stalls, every settings file holds a camera password, and the kept nights follow the `data_folder` line, not the horse.
+- Each picture is filed under the 10 second mark it falls in, so the time shown can be up to 10 seconds before the picture was taken.
+- The check for a frozen camera picture was set on the pictures of one camera.
+- While the watch runs, the camera password can be seen in the computer's list of running programs.
+- The scores on single pictures, the labeling counts and the earlier nights rest on our own records and cannot be checked from this kit. The fixed test set of 110 pictures was also used to choose between versions, so it is not an independent test.
+- Files are still marked DRAFT.
 
 ## Cost of the commercial model
 

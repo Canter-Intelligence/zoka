@@ -36,7 +36,7 @@ line of `settings.json`; the guide's step 4 has the details.
 
 ## How well it works today
 
-Three nights of one horse are in `../benchmark/`. The horse's owner confirmed every change against the pictures. On the first night:
+Three nights of one horse are in `../benchmark/`. I confirmed every change against the pictures. On the first night:
 
 | | Lie downs and get ups found (of 4) | Events that did not happen | Flat lying (7.7 minutes checked) | Alerts sent (right number: 0) |
 |---|---|---|---|---|

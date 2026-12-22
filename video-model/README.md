@@ -3,7 +3,7 @@
 This is not the main path. The main path is local and free (`guides/one-stall.md`). Use this only if you accept two things: it costs money, and small pictures of your stall leave your property and go to a commercial provider.
 
 We use it ourselves while the local model is being improved, because it read our checked nights closely, with one known kind of mistake: a blanketed horse standing still through a whole 10 minute recording is sometimes read
-as lying. We have seen that eight times, once of them for only the first minutes of a recording. Once more, a standing horse with his head down in the hay was read as lying down. None of the nine led to an alert (see `results/`).
+as lying. We have seen that eight times, one of them for only the first minutes of a recording. Once more, a standing horse with his head down in the hay was read as lying down. None of the nine led to an alert (see `results/`).
 
 ## How it works
 

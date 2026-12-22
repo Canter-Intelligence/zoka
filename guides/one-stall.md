@@ -1,8 +1,8 @@
-# Watch your own horse at night: one stall
+# Watch your horse at night and whenever you cannot be there in person: one stall
 
 This guide is for a horse owner, not an engineer. It takes you from nothing to a computer in your barn that keeps a
-picture of your horse every 10 seconds through the night, shows you a current picture on your phone with one tap,
-and writes a morning summary of what it read.
+picture of your horse every 10 seconds, shows you a current picture on your phone with one tap at any hour, and
+reads the hours you choose (the night, to begin with) and writes a morning summary of what it read.
 
 **Be clear about what you are getting.** This is an evolving monitoring tool, not a substitute for barn checks or a
 veterinarian. The free local model still falls short on real overnight video and is being improved. On our test
@@ -19,7 +19,7 @@ tested say so.
 
 ## Before you buy anything: power and connectivity
 
-Settle this first. It took the author longer than the software did.
+Settle this first. It took me longer than the software did.
 
 The barn needs internet for messages to reach your phone and for the optional upgrade. Many barns have none. Options
 include satellite internet such as Starlink, a cellular router, or an existing broadband line. Without internet, the
@@ -36,7 +36,7 @@ A camera needs power and a network connection at the stall. There are three ways
 
 Many barns have no outlet near the stalls. Adding outlets or running cable in a barn usually needs an electrical
 permit, and often a licensed electrician. The rules differ from place to place, so check with your state and county
-before you start. The author worked through the rules of Oregon and of Clackamas County.
+before you start. I worked through the rules of Oregon and of Clackamas County.
 
 Look at your own stall before you choose a camera: where is the nearest outlet, and can the horse reach anything
 between it and the camera? Think of the next stall too: the horse there must not reach the cable either.

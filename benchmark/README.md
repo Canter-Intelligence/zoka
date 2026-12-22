@@ -3,7 +3,7 @@
 One horse, Chico, in his own stall, seen from a camera high in a corner. He wears a blanket. The pictures are in
 black and white because the camera works by infrared light at night; the first video of night two (20:00) and part
 of one of night three (20:10) are in color, taken before the stall light went out. There is no sound, and no person appears in
-any picture: the horse's owner looked through all 3,540 pictures of the three nights and confirmed it (the `people` line in
+any picture: I looked through all 3,540 pictures of the three nights and confirmed it (the `people` line in
 each `checked.json` gives the date).
 
 Use it to answer one question about any way of reading a night: does it find what the horse did, at the right times,
@@ -49,7 +49,7 @@ these stretches would not be known.
 
 **What "end" means for flat lying.** The end of a flat stretch is the time of the last flat picture, and that picture
 counts for its 10 seconds: a stretch from 22:10:30 to 22:12:00 is 10 pictures, 100 seconds. The `notes` in each
-`checked.json` name the pictures the horse's owner called marginal.
+`checked.json` name the pictures I called marginal.
 
 ## Score it
 
@@ -109,8 +109,8 @@ video and the first of the next. For the two videos of night three the checked a
 The local model's alerts are counted as messages. The third lie down within 15 minutes sends one message; until the
 second outside review of Dec 21 2026 it sent two, and the local rows then read 4, 7 and 7 alerts, 18 in all.
 
-**How the answers were checked.** The checked answers of every night began as the video model's own reading. The
-horse's owner then looked at the pictures around every change. Night one: the four events confirmed, one flat stretch
+**How the answers were checked.** The checked answers of every night began as the video model's own reading.
+I then looked at the pictures around every change. Night one: the four events confirmed, one flat stretch
 corrected by 10 seconds. Night two: six events confirmed, one lie down taken out, one flat start and six flat ends
 corrected by 10 or 20 seconds. Night three: three events confirmed, three flat ends corrected by 10 seconds.
 A check that starts from one reader's answers leans toward that reader: it would not find a short event that the
@@ -152,5 +152,5 @@ An event counts as found when you report the same kind of event within 60 second
 
 ## Terms
 
-The videos and the checked answers are published by the horse's owner.
+Chico is my horse, and I publish the videos and the checked answers as his owner.
 License: see `../LICENSES.md`.
