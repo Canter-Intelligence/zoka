@@ -51,7 +51,7 @@ lying horse as lying only part of the time, so one lie down turns into several. 
 start and the end of the first lie down altogether, so its morning summary was wrong about when the horse lay down
 and got up.
 
-**It cannot tell an empty stall from a horse.** Without a horse finder nothing checks that a horse is in the
+**It cannot reliably tell whether a horse has left the stall.** Without a horse finder nothing checks that a horse is in the
 picture: the posture model answers standing, on the chest or flat for whatever it is shown. Two things are caught. A
 picture the model is unsure of (confidence below 0.5) counts as not read, and so does a blank picture from a covered
 or dark lens; when most pictures of a 10 minute window are like that, the window counts as not read. A camera that
@@ -78,7 +78,7 @@ whatever its class, so the finder must be one that finds horses only. We have no
 ## What it never does
 
 - It never records or keeps sound.
-- It never reports a roll. It reads single pictures 10 seconds apart; a roll is a movement.
+- It does not report rolls yet. It reads single pictures 10 seconds apart; a roll is a movement.
 - It does not know your horse. The same limits apply to every horse.
 - It keeps the pictures of the last 24 hours and then deletes them. The newest picture on the horse page and the
   folders of trials (`run-trial/`, `run-recorded-video/`) stay until you delete them.

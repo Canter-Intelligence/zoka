@@ -97,7 +97,7 @@
 <ul>
 <li>Runs locally on a small computer in the barn, saving one picture every 10 seconds with no horse finder.</li>
 <li>Applies the same fixed alert limits to every horse (a record of each horse's own normal and the hand-written fallback rule are not yet included).</li>
-<li>The local model reads single pictures, so it never reports a roll; only the optional video model does.</li>
+<li>The local model reads single pictures, so it does not report rolls yet; only the optional video model does.</li>
 </ul>
 </div>
 </div>
@@ -312,7 +312,7 @@
 <li><strong>Severe restlessness:</strong> Three or more down and up cycles within 15 minutes.</li>
 </ul>
 <p>Everything else goes into a morning summary. These rules were set on a small number of nights at one barn. They will miss things and they will sometimes be wrong.</p>
-<p class="note">The released kit works more simply than that. It includes the roll rules, which only the optional video model can set off, because the local model never reports a roll. It includes two down and up rules: one message at the second lie down within 30 minutes with a get up in between, and one message, in place of that one, at the third lie down within 15 minutes with a get up between each. Because it does not yet track each horse's own normal, it uses a fixed 30 minute limit on flat lying for every horse and sends that alert from the first night.</p>
+<p class="note">The released kit works more simply than that. It includes the roll rules, which only the optional video model can set off, because the local model does not report rolls yet. It includes two down and up rules: one message at the second lie down within 30 minutes with a get up in between, and one message, in place of that one, at the third lie down within 15 minutes with a get up between each. Because it does not yet track each horse's own normal, it uses a fixed 30 minute limit on flat lying for every horse and sends that alert from the first night.</p>
 
 <h2>Beyond colic: everyday monitoring for horse welfare</h2>
 <p>Colic started this project, but knowing what a horse is doing whenever you cannot be there (at home in the barn, in a stall at a show, at night, or while you travel) is the foundation for much more. Once a camera can tell standing, resting on the chest, or lying flat every 10 seconds, the same watch can grow toward the other things owners worry about:</p>
@@ -351,7 +351,7 @@
 <li><strong>The second look checks one thing.</strong> It compares only whether both answers say lying from start to end. It does not compare flat spells or rolls, and it is not asked at all when the spending limit is reached or no time is left; the reading is then used and marked as not confirmed.</li>
 <li><strong>Copied pictures.</strong> Up to 12 missing pictures in a recording are filled with the picture before, and the local model counts a filled picture like a real one.</li>
 <li><strong>An empty stall.</strong> Neither the local model nor the rules can tell that the horse has left the stall. The video model can answer that the horse is not in view, and such a recording counts as not read.</li>
-<li><strong>The local model without a horse finder.</strong> As released, the local model cannot tell an empty stall from a horse, broke lie downs into pieces across all three benchmark nights, and would have sent 15 false alerts over those nights.</li>
+<li><strong>The local model without a horse finder.</strong> As released, the local model cannot reliably tell whether a horse has left the stall, broke lie downs into pieces across all three benchmark nights, and would have sent 15 false alerts over those nights.</li>
 <li><strong>The kit's video model code has not yet run a full live night.</strong> It was changed on December 21 after an outside review and then read all 59 benchmark videos: every lie down and get up found, no alert, and the two wrong readings on night three described above (the kit rows in the benchmark table). After a second outside review the same day, the handling of the spending limit, of uploads that could not be deleted, and of files that cannot be written was changed again; those changes are covered by self tests, and one run of benchmark night one against the provider followed (18 requests, every upload deleted, all four events found, no alert); the limit and the failed delete themselves did not come up in that run. It has not yet run a full live night from a real camera.</li>
 <li><strong>Tested on a Mac with recorded video.</strong> The setup guide has not yet been run on a Jetson or another Linux computer, or by someone outside the project, and the four stall setup has not been run for a night.</li>
 <li><strong>Numbers you cannot check from the kit.</strong> The single picture scores, the labeling counts and the results from earlier nights rest on our own records; the pictures behind them are not published. The benchmark is the part anyone can check.</li>
