@@ -207,7 +207,7 @@ def selftest():
     check("a first set up with no choice stops and asks; nothing is started", on_plain and chosen_before(Path("/people/someone/nowhere")) is None)
     words = globals().get("page_words_for", lambda p: "")
     check("a page for everyone on the network is said out loud in the terminal, with NO LOGIN in capitals", "NO LOGIN" in words("all") and "EVERYONE" in words("all") and "NO LOGIN" not in words("127.0.0.1") and "not started" in words("none"))
-    check("a choice that is not all, none or an address is refused", globals().get("page_choice", lambda w: (w, ""))("--help; rm")[0] is None and globals().get("page_choice", lambda w: (None, ""))("100.64.0.7") == ("100.64.0.7", ""))
+    check("a choice that is not all, none or an address is refused", globals().get("page_choice", lambda w: (w, ""))("--help; rm")[0] is None and globals().get("page_choice", lambda w: (None, ""))("192.0.2.7") == ("192.0.2.7", ""))
     print("self test " + ("passed" if ok else "FAILED")); return 0 if ok else 1
 
 
