@@ -12,7 +12,7 @@ the honest state of it, not a finished product. The numbers are below.
 |---|---|
 | `watch.py` | The night watch. Keeps one picture every 10 seconds, reads each 10 minutes, sends alerts, writes a morning summary, feeds the horse page. |
 | `reader.py` | Reads one picture: finds the horse if a horse finder is set, cuts it out, asks the posture model. A picture counts as not read when it is blank, when the finder sees no horse, or when the posture model gives its answer a confidence below 0.5. |
-| `weights/zoka_posture.onnx` | The posture model. It has its own license, AGPL-3.0; see `weights/README.md`. |
+| `weights/zoka_posture.onnx` | The posture model. It has its own license, AGPL-3.0; see `weights/README.md`. The training checkpoint it was made from is beside it; you do not need it to run the watch. |
 | `settings.example.json` | Copy to `settings.json` and fill in. |
 | `requirements.txt` | The three Python packages needed: ONNX Runtime, NumPy and Pillow. |
 | `../shared/` | The parts both ways of watching share: pictures, alert rules, the night loop, phone messages. |
@@ -41,11 +41,11 @@ Three nights of one horse are in `../benchmark/`. The horse's owner confirmed ev
 | | Lie downs and get ups found (of 4) | Events that did not happen | Flat lying (7.7 minutes checked) | Alerts sent (right number: 0) |
 |---|---|---|---|---|
 | The commercial video model (`../video-model/`) | 4 | 0 | 7.5 minutes | 0 |
-| This folder as you get it: the posture model reads the whole picture | 2 | 8 | 8.7 minutes | 4 |
+| This folder as you get it: the posture model reads the whole picture | 2 | 8 | 8.7 minutes | 3 |
 | The posture model after our research site's own horse finder | 4 | 0 | 16.2 minutes | 0 |
 
-Read the middle row carefully: **as you get it, this folder would have sent four alerts, at three moments, on an ordinary night.**
-The other two nights went no better. Night two: 4 of 6 events found, 16 that did not happen, 7 alerts. Night three: 2 of 3 found, 11 that did not happen, 7 alerts, and 2 of 17 windows not read. Across the three nights: 8 of 13 events found, and 18 alerts when none was called for (`../benchmark/README.md` has the tables).
+Read the middle row carefully: **as you get it, this folder would have sent three alerts on an ordinary night.**
+The other two nights went no better. Night two: 4 of 6 events found, 16 that did not happen, 7 alerts. Night three: 2 of 3 found, 11 that did not happen, 5 alerts, and 2 of 17 windows not read. Across the three nights: 8 of 13 events found, and 15 alerts when none was called for (`../benchmark/README.md` has the tables).
 The posture model was trained on pictures of a horse already cut out of the stall. Given the whole stall it reads a
 lying horse as lying only part of the time, so one lie down turns into several. On this night it also missed the
 start and the end of the first lie down altogether, so its morning summary was wrong about when the horse lay down
@@ -55,7 +55,7 @@ and got up.
 picture: the posture model answers standing, on the chest or flat for whatever it is shown. Two things are caught. A
 picture the model is unsure of (confidence below 0.5) counts as not read, and so does a blank picture from a covered
 or dark lens; when most pictures of a 10 minute window are like that, the window counts as not read. A camera that
-has frozen on one picture is caught too. A clear view of an empty stall is not caught. The limit of 0.5 is a setting
+has frozen on one picture is caught too, also when only the camera's own clock in the picture still changes. A clear view of an empty stall is not caught. The limit of 0.5 is a setting
 (`"posture_min_confidence"`): on the first benchmark night a higher limit sent fewer false alerts and read fewer windows
 (0.6: fewer false alerts, and one window of 13 not read; 0.7: no alert, four not read, and only one of the four events found).
 
@@ -72,7 +72,8 @@ as a rough guide, not as a record of the night. Do not rely on its alerts. An op
 
 `settings.json` has a line `"horse_finder_model"`. Give it the path of an ONNX detection model whose output rows are
 `x1, y1, x2, y2, score, class` for a 640 by 640 picture (the form the common YOLO exports with built in box filtering
-give). `reader.py` then cuts the horse out before the posture model sees it.
+give). `reader.py` then cuts the horse out before the posture model sees it. It takes the box with the best score
+whatever its class, so the finder must be one that finds horses only. We have not tried this with any public finder.
 
 ## What it never does
 

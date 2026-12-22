@@ -7,7 +7,7 @@ and writes a morning summary of what it read.
 **Be clear about what you are getting.** This is an evolving monitoring tool, not a substitute for barn checks or a
 veterinarian. The free local model still falls short on real overnight video and is being improved. On our test
 night it missed the start and the end of one of the horse's two lie downs, read lie downs and get ups that did not
-happen, and would have sent four alerts when nothing was wrong; over all three test nights, 18 (the numbers are in `../zoka-local/README.md`). It
+happen, and would have sent three alerts when nothing was wrong; over all three test nights, 15 (the numbers are in `../zoka-local/README.md`). It
 never reports a roll, and it does not know what is usual for your horse. Until that is better, treat the local path
 as a way to see your horse, read its morning summary as a rough guide and not as a record of the night, and do not
 rely on its alerts. The optional upgrade in step 10 reads nights far better, costs money, and sends pictures off
@@ -44,8 +44,13 @@ between it and the camera? Think of the next stall too: the horse there must not
 A barn is dusty, damp and full of bedding and hay, and a barn fire is the worst thing that can happen in one. Do not
 run the camera for months from an extension cord or a power strip lying in the aisle: an extension cord is for a
 trial, not for a permanent setup. Keep power adapters and spare loops of cable off the floor, away from bedding, hay
-and cobwebs, and out of reach of horses. Use equipment made for damp and dusty places, or put it in a closed box.
-If you are not sure, ask an electrician.
+and cobwebs, and out of reach of horses. If you are not sure, ask an electrician.
+
+Keep the computer in a closed enclosure made for dusty, damp places (one with an IP rating, such as IP65), with some
+space around the computer inside. In winter that is all it needs. In summer, check that it does not run hot; a
+fanned or vented enclosure helps in a warm barn. A large electrical junction box with a clear door works well: it
+keeps out dust and damp, lets you see the lights without opening it, and, unlike a metal box, does not block Wi-Fi.
+In a sealed case, add a small fan and a thermometer so you can see it does not run hot.
 
 ## 1. What you need
 
@@ -219,9 +224,10 @@ page: the page takes the name from the settings you filled in, and there is noth
 and add that page to your phone's home screen; from then on, one tap shows the current picture.
 `../horse-page/README.md` has the details.
 
-**Before the start hour** the page shows a current picture and the words "Not read yet". That is expected: the
-picture is live all day, and the watch reads the horse only between `night_start` and `night_end`. The first reading
-appears 10 to 20 minutes after the start hour.
+**Before the start hour** the page shows a current picture and the words "Not watching now". That is expected: the
+picture is live all day, and the watch reads the horse only between `night_start` and `night_end`. From the start
+hour the card says "Not read yet", and the first reading appears 10 to 20 minutes later. If nothing has been read 25
+minutes after the start hour, the card says so in red.
 
 Leave both windows open. The watch keeps the last 24 hours of pictures and deletes older ones. It never records
 sound. If the computer's disk is nearly full, the watch says so in a message.
@@ -234,18 +240,24 @@ that only you log in to.
 
 As set up in step 7, the watch stops when you close its window, when the computer restarts, and after a power cut.
 On a Mac, one line makes the watch and the picture page start by themselves every time you log in, and start again
-if they ever stop:
+if they ever stop.
 
 First stop the two programs of step 7: click into each of the two terminal windows and press Ctrl-C. Otherwise two
-watches would run at once. Then:
+watches would run at once. Then type the line that matches what you chose for the picture page in step 7. The page
+starts the way you say here and no other way; nothing is chosen for you.
 
 ```
-.venv/bin/python shared/autostart.py on
+.venv/bin/python shared/autostart.py on --page all
 ```
 
-After that you can close both terminal windows of step 7. To see whether both are running, type the same line with
-`status` in place of `on`. To undo it, type `off`. After you change `zoka-local/settings.json`, type the `on` line
-again so the watch reads the new settings.
+That is for a page that everyone on the same network may open (it has no login). If you gave the page an address in
+step 7, give the same address here in place of `all`, for example `--page 127.0.0.1`. If you left the page out, type
+`--page none`: then only the watch starts by itself.
+
+After that you can close both terminal windows of step 7. To see what is running, and who the page answers to, type
+`.venv/bin/python shared/autostart.py status`. To undo it, type the line with `off` in place of `on --page all`.
+After you change `zoka-local/settings.json`, type `.venv/bin/python shared/autostart.py on` so the watch reads the
+new settings; without a `--page` choice it keeps the one you made before.
 
 This starts the watch when someone logs in, not before. After a power cut the Mac has to turn on again and be
 logged in. If the Mac asks for a password after every restart, nothing is watching until you have typed it. The same holds
@@ -262,8 +274,8 @@ What you can do about that:
 - **A Jetson or another Linux computer is the better choice for a barn**, because it starts without a password. The
   Linux lines of this guide are not yet tested.
 
-**If you have no morning message by 8 AM, the watch is not running.** That is the check that does not depend on
-anything in the barn working. It needs the phone messages of step 9.
+**If you have no morning message by 8 AM, the watch is not running, or its messages are not getting through.** That
+is the check that does not depend on anything in the barn working. It needs the phone messages of step 9.
 
 We have tested this on one Mac in two ways. A watch stopped by hand was running again within a minute. After a
 restart of the Mac, the watch and the picture page started by themselves once the password was typed at the login
@@ -277,7 +289,7 @@ On Linux, use a systemd service; we have not yet written or tested steps for tha
    Anyone who knows the name can read your messages, so treat it like a password.
 3. In the app, subscribe to that topic. Put the same name between the quote marks of the `ntfy_topic` line in `zoka-local/settings.json`. Stop the watch
    with Ctrl-C and start it again. If the watch starts by itself (step 8), there is no window to press Ctrl-C in:
-   type the `on` line of step 8 again.
+   type `.venv/bin/python shared/autostart.py on` again.
 
 You will get a morning summary every day, and an alert when a rule is met. The summary comes shortly after
 `night_end`. **If you have no morning message by 8 AM, the watch is not running, or its messages are not getting
@@ -287,18 +299,21 @@ hour: one hour after your `night_end`.)
 Three things to know about messages:
 
 - **They are not instant.** The night is read in 10 minute pieces, so an alert reaches you up to about 12 minutes
-  after the thing it is about, and sometimes 10 minutes later than that.
+  after the thing it is about, and sometimes 10 minutes later than that. With the optional upgrade, a slow provider
+  or a slow connection can add to that.
 - **They need the internet.** A message that cannot be sent is kept and tried again every few minutes for 24 hours;
   when it arrives late it begins with the word DELAYED and the time it was written. During a power cut or an
   internet failure at the barn nothing can reach you, including the warning about the failure. That is what the
   morning message is for.
-- **Try it once.** After the first night, check that the morning summary arrived on your phone.
+- **Try it once.** After the first night, check that the morning summary arrived on your phone. That is the only
+  check of delivery there is: if messages stop getting through later, the missing morning message is how you find out.
 
 | Alert | When |
 |---|---|
 | Flat | Lying flat more than 30 minutes in a row |
 | Down, up and down again | Down, up and down again within 30 minutes |
-| Down three times | Down three times within 15 minutes, with a get up between each |
+| Down three times | The third lie down within 15 minutes, with a get up between each. It comes in place of the "down, up and down again" message for that lie down: one message, not two |
+| The watch cannot write its files | The disk is full, or a folder cannot be written. The watch goes on, but the picture page or the night's record may be out of date |
 | The watch is down | Nothing could be read for about 40 minutes: no pictures, a camera frozen on one picture, or pictures the model could not read |
 
 An alert means "go and look", nothing more. With the local model as it is today, expect false alerts, mostly "down,
@@ -308,7 +323,7 @@ up and down again". Only the text of a message goes through the ntfy service; no
 
 `../video-model/` reads the same pictures with a commercial video model. It read our checked
 nights closely, with one known kind of mistake: a standing horse in a blanket is sometimes read as lying
-(9 times that we know of; none led to an alert; the kit now asks a second time about such a recording). It costs about 4 to 6 US dollars for one horse for one night, a little more on a night with much lying down, and one small
+(9 times that we know of; none led to an alert; the kit now asks a second time about a recording read as lying from start to end). It costs about 4 to 6 US dollars for one horse for one night, a little more on a night with much lying down, and one small
 picture every 10 seconds leaves your property. You need your own account and your own key with the provider, which is
 currently OpenAI. It does not start by itself after a restart. Read
 `../video-model/README.md` before you decide. You run one or the other on a camera, not both.
@@ -322,9 +337,12 @@ currently OpenAI. It does not start by itself after a restart. Read
 | `settings.json is missing` | The `cp` line in step 3. |
 | `settings.json cannot be used as it is` | A quote mark or a comma was lost while editing. The message names the line. If you cannot find it, start again from the `cp` line in step 3. |
 | The picture page shows "Example horses" | The watch has no `zoka-local/settings.json` yet. The `cp` line in step 3. |
-| The card on the picture page says "Not read yet" | It is before the start hour, or the watch started less than 20 minutes ago. Step 7. |
+| The card on the picture page says "Not watching now" | It is outside the hours of the watch. Step 7. |
+| The card on the picture page says "Not read yet" | The watch started less than 20 minutes ago. Step 7. |
+| The card says in red that nothing has been read since the watch began | The watch is running but cannot read the pictures. Look at the terminal window of the watch, or `Library/Logs/zoka-watch.log` in your home folder. |
 | The card on the picture page says "No new picture for ... minutes" in red | The camera or the watch has stopped. Look at the terminal window of the watch; run the `--check` line of step 6 again. |
-| No morning message by 8 AM | The watch is not running. Is the computer on and logged in? Then step 8: the `status` line, and the `on` line again. |
+| No morning message by 8 AM | The watch is not running, or its messages are not getting through. Is the computer on and logged in? Is the internet up at the barn? Then step 8: the `status` line, and the `on` line again. |
+| A message "the watch cannot write its files" | The disk of the barn computer is full, or a folder cannot be written. Free some space; the watch goes on by itself. |
 | The summary says few windows were read | Most often the camera stream is dropping; a network cable is steadier than Wi-Fi. It can also mean pictures the model could not read (a dark or blocked view), or, with the optional upgrade, that the spending limit stopped the night. The terminal window of the watch, or `Library/Logs/zoka-watch.log` in your home folder, says which. |
 | `night_start must be on a 10 minute mark` | Step 6: use times such as `20:00` or `20:10`. |
 | A message that begins with TEST | A video file is on the `camera_address` line (step 4). Put the camera's address there. |

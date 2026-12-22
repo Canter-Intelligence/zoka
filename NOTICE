@@ -1,4 +1,12 @@
 Zoka
 Copyright 2026 Canter Intelligence LLC
 
-The code is under the Apache License 2.0, the posture weights (zoka-local/weights/) are under AGPL-3.0-only, and the guides, results and benchmark are under CC BY 4.0.
+This kit holds parts under three licenses. LICENSES.md has the full table.
+
+- The code is under the Apache License 2.0 (LICENSE): shared/, video-model/, horse-page/, zoka-local/ except its
+  weights folder, and benchmark/score.py.
+- Everything in zoka-local/weights/ is under the GNU Affero General Public License, version 3 only (AGPL-3.0-only;
+  zoka-local/weights/LICENSE): the posture weights (zoka_posture.onnx), the training checkpoint they were made from
+  (zoka_posture_checkpoint.pt) and export_onnx.py.
+- The guides, the results, the research write up with its pictures, and the benchmark videos and checked answers
+  (benchmark/ except score.py) are under Creative Commons Attribution 4.0 (CC BY 4.0).

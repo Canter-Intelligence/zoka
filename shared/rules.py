@@ -167,9 +167,10 @@ def timeline(recs):
             mine.append((a, t, cur)); a, cur = t, ("lying" if kind == "lie_down" else "standing")
         mine.append((a, t1, cur))
         segs += mine; prev = (t1, mine[-1][2])
-        for f in ans.get("flat_stretches") or []:
+        ever_lying = any(s[2] == "lying" for s in mine)
+        for f in ans.get("flat_stretches") or []:                      # a flat stretch counts only inside its own recording, and only in a recording that holds lying at all
             fa, fb = clock(t0, f.get("start")), clock(t0, f.get("end"))
-            if fa and fb and fb >= fa: flats.append((fa, fb, f.get("confidence")))
+            if fa and fb and fb >= fa and ever_lying and fa < t1 and fb >= t0: flats.append((max(fa, t0), min(fb, t1), f.get("confidence")))
     return [s for s in segs if s[1] > s[0]], sorted(events, key=lambda x: x[0]), sorted(flats, key=lambda x: x[0])
 
 
@@ -434,6 +435,10 @@ def selftest():
     check("a flat stretch whose last flat picture is 30 seconds before the end of what was read has ended: it is not described as going on", "so far" not in alerts(ended, since)[0]["message"] and "lay flat from" in alerts(ended, since)[0]["message"])
     up = [(D("03:00:00"), R("lying_sternal", "lying_sternal", [("roll", "03:02:10")])), (D("03:10:00"), R("lying_sternal", "standing", [("get_up", "03:19:50")]))]
     check("a horse that got up 10 seconds before the end of the recording is not called still down", "still down" not in alerts(up, since)[0]["message"] and "up at" in alerts(up, since)[0]["message"])
+    wild = [(D("20:00:00"), {"start_posture": "standing", "end_posture": "standing", "events": [], "flat_stretches": [{"start": "20:00:00", "end": "21:00:00", "confidence": 0.9}]})]
+    check("a flat stretch of an hour inside an answer for 10 minutes of standing is not counted: no flat time and no alert", summary(wild)["flat"] == [] and rules(wild) == [])
+    over = [(D("02:00:00"), {"start_posture": "lying_flat", "end_posture": "lying_flat", "events": [], "flat_stretches": [{"start": "02:00:00", "end": "03:00:00", "confidence": 0.9}]})]
+    check("a flat stretch that runs past the end of its own recording counts only to the end of that recording", summary(over)["flat"][0]["end"] == "2026-01-10 02:10:00" and rules(over) == [])
     print("SELFTEST " + ("PASS" if ok else "FAIL")); return 0 if ok else 1
 
 

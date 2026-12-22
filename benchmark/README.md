@@ -1,7 +1,8 @@
 # Benchmark: real nights of one horse
 
 One horse, Chico, in his own stall, seen from a camera high in a corner. He wears a blanket. The pictures are in
-black and white because the camera works by infrared light at night. There is no sound, and no person appears in
+black and white because the camera works by infrared light at night; the first video of night two (20:00) and part
+of one of night three (20:10) are in color, taken before the stall light went out. There is no sound, and no person appears in
 any picture: the horse's owner looked through all 3,540 pictures of the three nights and confirmed it (the `people` line in
 each `checked.json` gives the date).
 
@@ -25,7 +26,7 @@ without inventing things?
 21:30 to 22:40 on December 17 (seven videos; down 21:49:00, up 22:26:10) and 00:50 to 01:50 on December 18 (six
 videos; down 01:03:20, up 01:35:30). Four short flat spells, 7.7 minutes in all. No rolls. In the rest of the night
 that was read no other lie down was seen; it is left out to keep the download small. "The rest that was read" is 56
-of the 62 videos that start between 19:50 and 06:00 (the last of those ends at 06:10); the other 6 were not read, so
+(the 13 here among them, so 43 outside these stretches) of the 62 videos that start between 19:50 and 06:00 (the last of those ends at 06:10); the other 6 were not read, so
 a lie down inside them would not be known.
 
 **Night two, December 18.** Four stretches, 29 videos, three lie downs:
@@ -66,7 +67,7 @@ Results on night one (December 17):
 | Commercial video model, live night | 4 | 0, 0, 0, 0 | 0 | 7.5 | 0 | 0 | 0 |
 | Commercial video model, kit as released | 4 | 0, 0, 0, 0 | 0 | 7.3 | 0 | 0 | 0 |
 | Local posture model after the site's horse finder | 4 | 0, 10, 0, 30 | 0 | 16.2 | 0 | 1 | 0 |
-| Local posture model, no horse finder | 2 | 0, 0 | 8 | 8.7 | 4 | 0 | 0 |
+| Local posture model, no horse finder | 2 | 0, 0 | 8 | 8.7 | 3 | 0 | 0 |
 
 Results on night two (December 18; 6 events, 91.5 flat minutes checked, 29 videos):
 
@@ -82,15 +83,15 @@ Results on night three (December 19; 3 events, 26.2 flat minutes checked, 17 vid
 |---|---|---|---|---|---|---|---|
 | Commercial video model, live night | 3 | 0, 0, 0 | 0 | 26.0 | 0 | 0 | 2 |
 | Commercial video model, kit as released | 3 | 10, 0, 0 | 1 | 25.5 | 0 | 1 | 0 |
-| Local posture model, no horse finder | 2 | 20, 10 | 11 | 73.7 | 7 | 2 | 0 |
+| Local posture model, no horse finder | 2 | 20, 10 | 11 | 73.7 | 5 | 2 | 0 |
 
-The three nights together (13 events, 125.4 flat minutes checked, 59 videos):
+The three nights together (13 events, 125.3 flat minutes checked, 59 videos). `score.py` scores one night at a time; these rows are the three nights added up, the flat minutes from the seconds and not from the rounded rows:
 
-| Reading | Events found (of 13) | Events that did not happen | Flat minutes read (125.4 checked) | Alerts (right number: 0) | Videos not read (of 59) | Videos set aside as misread |
+| Reading | Events found (of 13) | Events that did not happen | Flat minutes read (125.3 checked) | Alerts (right number: 0) | Videos not read (of 59) | Videos set aside as misread |
 |---|---|---|---|---|---|---|
 | Commercial video model, live nights | 13 | 1 | 125.7 | 0 | 0 | 2 |
 | Commercial video model, kit as released | 13 | 1 | 123.5 | 0 | 1 | 0 |
-| Local posture model, no horse finder | 8 | 35 | 228.6 | 18 | 2 | 0 |
+| Local posture model, no horse finder | 8 | 35 | 228.5 | 15 | 2 | 0 |
 
 **The wrong readings of the commercial video model on the live nights, all three of them in these tables.**
 On night two it reported a lie down at 20:09:20 while the horse stands with his head down in the hay: the one "event
@@ -100,8 +101,13 @@ blanket: the two "videos set aside as misread". The rules do not count a video r
 when the videos around it hold the other posture, so these two added no event and no alert; without that rule each
 would add a lie down and a get up that did not happen. On night one no video of either video model row was set aside.
 
-"Videos set aside as misread" is counted from the reading alone (`score.py` prints it), so a reading can only gain a
-count there by contradicting itself.
+"Videos set aside as misread" is counted from the reading alone (`score.py` prints it). Set aside means the rules
+discarded a reading as unlikely: one posture from start to end, with no event, between videos that hold the other.
+It is not proof that the reading was wrong, because a horse can change posture between the last picture of one
+video and the first of the next. For the two videos of night three the checked answers settle it: the horse stands.
+
+The local model's alerts are counted as messages. The third lie down within 15 minutes sends one message; until the
+second outside review of Dec 21 2026 it sent two, and the local rows then read 4, 7 and 7 alerts, 18 in all.
 
 **How the answers were checked.** The checked answers of every night began as the video model's own reading. The
 horse's owner then looked at the pictures around every change. Night one: the four events confirmed, one flat stretch
@@ -113,7 +119,7 @@ video model missed entirely. Read the video model's rows with that in mind.
 **The rows "kit as released".** The same model, sent the same 59 videos on Dec 21 2026 by the programs in
 `../video-model/` as they are in this kit: the second look on, and the prompt as it is in the kit. 95 requests
 (59 videos and 36 second looks), 7.92 US dollars (1.48, 4.25 and 2.19 for the three nights), every upload deleted.
-On nights one and two every video was read right, and the lie down that did not happen on the live night two
+On nights one and two every posture and event was right (the flat minutes a little under the checked ones), and the lie down that did not happen on the live night two
 (20:09:20) was not reported. Of the 36 second looks, 35 agreed with a true reading of lying and one disagreed with a
 wrong one.
 

@@ -42,12 +42,12 @@ def same_view(a, b):
     is cut into 48 parts; in a live picture nearly all of them change a little from one picture to the next, even with
     the horse standing still (in the 3,481 pairs of pictures of our three benchmark nights: 43 or more of 48, apart
     from the pairs that were copies). Fewer than SAME_PARTS changed parts is the same view."""
-    from PIL import Image, ImageChops, ImageStat
     try:
+        from PIL import Image, ImageChops, ImageStat
         with Image.open(a) as x, Image.open(b) as y:
             if x.size != y.size: return False
             d = ImageChops.difference(x.convert("L"), y.convert("L"))
-    except (OSError, ValueError): return Path(a).read_bytes() == Path(b).read_bytes()
+    except (OSError, ValueError, ImportError): return Path(a).read_bytes() == Path(b).read_bytes()
     w, h = d.size; gx, gy = SAME_GRID; changed = 0
     for j in range(gy):
         for i in range(gx):

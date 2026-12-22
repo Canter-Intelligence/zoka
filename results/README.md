@@ -1,6 +1,6 @@
 # Results so far
 
-DRAFT. Three nights are given as times only; their horses are called Horse A, Horse B and Horse C, and no video or picture from those nights is part of this kit. Three more nights, of a horse named Chico, are the benchmark nights, and their pictures are in `../benchmark/`.
+DRAFT. This file covers six nights. Three nights are given as times only; their horses are called Horse A, Horse B and Horse C, and no video or picture from those nights is part of this kit. Three more nights, of a horse named Chico, are the benchmark nights, and their pictures are in `../benchmark/`.
 
 ## What worked
 
@@ -85,15 +85,15 @@ No person appears in any picture of this night: the horse's owner looked through
 | Commercial video model, live night | 4 | 0 | 7.5 | 0 |
 | Commercial video model, kit as released (the same videos sent on Dec 21 2026; one run) | 4 | 0 | 7.3 | 0 |
 | Local posture model after the research site's horse finder (finder not in this kit) | 4, within 30 seconds | 0 | 16.2 | 0 |
-| Local posture model as it is in this kit (no horse finder) | 2 | 8 | 8.7 | 4 |
+| Local posture model as it is in this kit (no horse finder) | 2 | 8 | 8.7 | 3 |
 
-The second row is the programs in `../video-model/`, as they are in this kit, sending the same 13 videos to the provider on Dec 21 2026, with the second look on and the prompt as it is in the kit: all 13 read and all 13 read right, both videos that had been read wrongly before included; five second looks, all in agreement; 18 requests, 1.48 US dollars, every upload deleted and confirmed gone. The row rests on one run.
+The second row is the programs in `../video-model/`, as they are in this kit, sending the same 13 videos to the provider on Dec 21 2026, with the second look on and the prompt as it is in the kit: all 13 read, every posture and event right, both videos that had been read wrongly before included (7.3 flat minutes read against 7.7 checked); five second looks, all in agreement; 18 requests, 1.48 US dollars, every upload deleted and confirmed gone. The row rests on one run.
 
 **History of the second row.** For part of Dec 21 2026 the row held a run of that day with the second look off and without the prompt's sentence about the end of a flat stretch: 13 of 13 read right, 4 events found, 0 that did not happen, 7.8 flat minutes, 0 alerts, 1.09 US dollars (`history/video_model_kit_run_2026-12-21_second_look_off_answers.json`). Before that, until Dec 21 2026, the row held a run of Dec 19 2026, made with the programs as they were then and the prompt as it was before the blanket sentence: 4 events found, 0 events that did not happen, 7.5 flat minutes, 0 alerts, all 13 read, 1.02 US dollars, every upload deleted and confirmed gone. Its answers are in `history/video_model_kit_run_2026-12-19_answers.json`, and `python3 benchmark/score.py chico_2026-12-17 results/history/video_model_kit_run_2026-12-19_answers.json` scores them. In that run the 21:30 video was read as lying while the horse stands. The score shows no event that did not happen only because the rules set that video aside; without that rule the reading would add a 10 minute lie down and a get up at 21:40.
 
 That run was the first of four on Dec 19 2026. All four found the four events (one get up 10 seconds off in one run) and none would have sent an alert. Flat minutes read were 7.5, 7.5, 7.7 and 7.3. For each of the 13 videos, the number of runs that gave the same postures and events: 4 of 4 for ten videos, 3 of 4 for two (00:50, read once as lying flat; 22:20, the get up placed 10 seconds later once), and 2 of 4 for one (21:30). The four runs cost 4.39 US dollars together.
 
-The last row changed on Dec 21 2026. The local reader now counts a picture as not read when the posture model gives its answer a confidence below 0.5; before that change the same row read 2, 10, 10.2 and 4. Its four alerts are three "down, up and down again" and one "down three times within 15 minutes", a rule added the same day; the rule for a horse down more than 2 hours was taken out the same day and had sent nothing on this night.
+The last row changed on Dec 21 2026. The local reader now counts a picture as not read when the posture model gives its answer a confidence below 0.5; before that change the same row read 2, 10, 10.2 and 4. Its three alerts are two "down, up and down again" and one "down three times within 15 minutes", a rule added the same day (until the second outside review of Dec 21 2026 the third lie down sent both messages, and the row read 4); the rule for a horse down more than 2 hours was taken out the same day and had sent nothing on this night.
 
 `python3 benchmark/score.py chico_2026-12-17` prints the four rows of the table from the files in the kit.
 
@@ -108,16 +108,16 @@ Added on Dec 21 2026. The horse's owner confirmed every lie down, get up and fla
 | | Local posture model as it is in this kit | 4 of 6 | 16 | 146.2 | 7 | 0 | 0 |
 | Three, Dec 19 (3 events, 26.2 flat minutes, 17 videos) | Commercial video model, live night | 3 of 3 | 0 | 26.0 | 0 | 0 | 2 |
 | | Commercial video model, kit as released | 3 of 3 | 1 | 25.5 | 0 | 1 | 0 |
-| | Local posture model as it is in this kit | 2 of 3 | 11 | 73.7 | 7 | 2 | 0 |
-| All three nights (13 events, 125.4 flat minutes, 59 videos) | Commercial video model, live nights | 13 of 13 | 1 | 125.7 | 0 | 0 | 2 |
+| | Local posture model as it is in this kit | 2 of 3 | 11 | 73.7 | 5 | 2 | 0 |
+| All three nights (13 events, 125.3 flat minutes, 59 videos) | Commercial video model, live nights | 13 of 13 | 1 | 125.7 | 0 | 0 | 2 |
 | | Commercial video model, kit as released | 13 of 13 | 1 | 123.5 | 0 | 1 | 0 |
-| | Local posture model as it is in this kit | 8 of 13 | 35 | 228.6 | 18 | 2 | 0 |
+| | Local posture model as it is in this kit | 8 of 13 | 35 | 228.5 | 15 | 2 | 0 |
 
 What the owner's check changed. Night two: the lie down the video model reported at 20:09:20 did not happen (the horse stands with his head down in the hay) and was taken out; one flat start and six flat ends moved by 10 or 20 seconds. Night three: three flat ends moved by 10 seconds; in the 21:50 and 22:20 videos the horse stands, and the video model read both as lying from start to end.
 
 Those three wrong readings are in the table: the one event that did not happen on night two, and the two videos set aside on night three. The rules set a video aside when it is read as one posture from start to end while the videos around it hold the other, so the two of night three added no event and no alert. Nothing in the rules catches the mistake of night two. No alert followed on that night.
 
-The local model's alerts. Night two: six "down, up and down again" and one "flat more than 30 minutes". Night three: five "down, up and down again" and two "down three times within 15 minutes". None was called for.
+The local model's alerts. Night two: six "down, up and down again" and one "flat more than 30 minutes". Night three: three "down, up and down again" and two "down three times within 15 minutes". None was called for.
 
 The rows "kit as released" are the programs in `../video-model/` as they are in this kit, with the second look on, sending the videos of these two nights on Dec 21 2026: 77 requests (46 videos and 31 second looks), 6.44 US dollars, every upload deleted and confirmed gone. Night two was read right throughout, and the lie down that did not happen on the live night was not reported. On night three the kit run shows the blanket mistake twice more, in the half hour before he lies down at 22:34:00. The 22:20 video was first read as lying from start to end; the second look answered standing, so the kit did not count the video (the one video not read). The 22:30 video was read as lying from its start, with a get up at 22:33:30 that did not happen (the one event that did not happen), and then the true lie down at 22:34:00. The second look does not ask again about a video that holds an event, so nothing caught that one. No alert followed; the morning summary would show a lie down of 4 minutes that did not happen.
 
@@ -127,9 +127,9 @@ These two nights have one run of each reading. The local model with the research
 
 ## What you can check from this kit, and what you cannot
 
-You can check: the four rows of the benchmark table, the rows of nights two and three, the cost of each kit run of Dec 21 2026 (`cost_usd_all_requests` in each `video_model_kit_run_answers.json`) and that every upload was recorded as deleted, the same for the two earlier runs in `history/`, and every rule and safeguard through the self tests.
+You can check: the four rows of the benchmark table, the rows of nights two and three, the cost of each kit run of Dec 21 2026 (`cost_usd_all_requests` in each `video_model_kit_run_answers.json`) and that every upload was recorded as deleted, the same for the two earlier runs in `history/`, and the rules and safeguards that the self tests name. The rows for all three nights together are the three nights added up by hand; `score.py` prints one night at a time.
 
-You cannot check from this kit, because the records are not in it: the three checked nights of Horses A, B and C (times only, above); the scores on single pictures and the test sets behind them; runs two to four of the four kit runs and their cost; the test of the second look (24 of 24, 1.81 US dollars); the trial of the added prompt sentence; the parts of the live nights of December 18 and 19 that are outside the benchmark stretches; the replay over earlier nights; and the comparison of horse finders. Those rest on our own records. Nights two and three of the benchmark were added on Dec 21 2026 so that more of this can be checked.
+You cannot check from this kit, because the records are not in it: the three checked nights of Horses A, B and C (times only, above); the scores on single pictures and the test sets behind them; runs two to four of the four kit runs and their cost; the test of the sharper question of the second look (24 of 24, 1.81 US dollars; its answers were not kept in the kit); the trial of the added prompt sentence; the parts of the live nights of December 18 and 19 that are outside the benchmark stretches; the replay over earlier nights; and the comparison of horse finders. Those rest on our own records. Nights two and three of the benchmark were added on Dec 21 2026 so that more of this can be checked.
 
 ## Cost of the commercial model
 

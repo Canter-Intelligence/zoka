@@ -32,7 +32,7 @@ def main():
     second = ask.second_look_setting(s)          # on unless the settings say false
     if a.check:
         print("settings read"); print(f"provider: {cfg['provider']}, model: {cfg['model']}"); print(f"videos and the key go to: {cfg['api']} and nowhere else")
-        print("key: " + ("set in this terminal" if key else f"NOT set (see README.md, Set it up, step 3; the variable is {cfg['key_env']})"))
+        print("key: " + ("set in this terminal" if key else f"NOT set (see README.md, Set it up, step 5; the variable is {cfg['key_env']})"))
         night.check_camera(s)
         print(f"spending limit: {cap:.2f} US dollars a night; the night stops asking when one more request could pass it")
         print("second look at a window read as lying from start to end: " + ("ON (one more request for each such window)" if second else "OFF (second_look is false in the settings)"))

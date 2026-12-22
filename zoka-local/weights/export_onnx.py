@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """export_onnx.py: how the weight files in this folder were made. You do not need to run this to use Zoka.
 
+Copyright 2026 Canter Intelligence LLC. License: AGPL-3.0-only, like everything in this folder (see LICENSE here).
+It calls the Ultralytics software, which is AGPL-3.0.
+
 It turns a training checkpoint into an ONNX file that holds the network and nothing else. A training checkpoint
 is a Python pickle: it can hold the folder paths of the computer it was trained on and it needs the training
 software to open. The ONNX file needs only ONNX Runtime.

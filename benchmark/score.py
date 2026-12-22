@@ -16,9 +16,11 @@ What is counted, stretch by stretch:
              counts for its 10 seconds: 21:40:00 to 21:41:50 is 12 pictures, 2.0 minutes.
   alerts     what ../shared/rules.py would have sent. The benchmark nights are ordinary nights, so the right number is 0.
   not read   windows with no answer.
-  set aside  windows the rules do not count because the reading cannot be true: one posture from start to end while
-             the windows around it hold the other (rules.islands). Such a window leaves no trace in the other
-             counts, so it is shown here. A reading with one or more of these made a mistake that the rules caught.
+  set aside  windows the rules do not count: read as one posture from start to end, with no event, while the windows
+             around it hold the other (rules.islands). Such a window leaves no trace in the other counts, so it is
+             shown here. Set aside means the rules discarded the reading because it is unlikely, not that it was
+             proved wrong: a horse can change posture between the last picture of one window and the first of the
+             next. Whether it was wrong is for the checked answers to say.
 """
 import datetime as dt, json, sys
 from pathlib import Path
@@ -43,8 +45,8 @@ def score(checked, answers):
     for st in checked["stretches"]:
         t0, t1 = P(st["start"]), P(st["end"]); recs = []; t = t0
         while t < t1:
-            ans = by_start.get(t); recs.append((t, ans if isinstance(ans, dict) else None)); out["windows"] += 1
-            if not isinstance(ans, dict): out["not_read"].append(t.strftime(F))
+            ans = rules.usable(by_start.get(t))[0]; recs.append((t, ans)); out["windows"] += 1          # an answer the night watch would not use (empty, broken, nothing seen) is not read here either
+            if ans is None: out["not_read"].append(t.strftime(F))
             t += dt.timedelta(minutes=10)
         _, ev, fl = rules.timeline(recs)
         out["set_aside"] += [t.strftime(F) for t in rules.islands(recs)]
@@ -102,6 +104,8 @@ def selftest():
     check("a reading that sees nothing: both events missed, no flat", [e["found"] for e in r["events"]] == [False, False] and r["flat"]["read_min"] == 0)
     r = score(checked, [A("21:30:00", "standing", "standing", []), A("21:40:00", "lying_sternal", "lying_sternal", []), A("21:50:00", "standing", "standing", [])])
     check("a window read as lying between two windows read as standing is shown as set aside, and adds no event", r["set_aside"] == ["2026-01-10 21:40:00"] and not r["extra_events"] and not score(checked, right)["set_aside"])
+    r = score(checked, [{"start": "2026-01-10 21:30:00", "answer": {}}, right[1], right[2]])
+    check("an empty answer is counted as not read, as the night watch counts it", r["not_read"] == ["2026-01-10 21:30:00"])
     print("SELFTEST " + ("PASS" if ok else "FAIL")); return 0 if ok else 1
 
 

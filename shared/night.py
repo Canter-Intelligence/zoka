@@ -319,7 +319,7 @@ class Night:
         self.keep("the morning summary file", lambda: write_json(self.dir / "morning.json", sm, indent=1))
         horse = rules.HORSE
         if sm["lie_downs"]:
-            parts = [f"down {x['down'][11:16]} " + (f"to {x['up_or_last_seen'][11:16]}" if x["get_up_seen"] else f"and last seen down {x['up_or_last_seen'][11:16]}") + f" ({round(x['minutes'])} min)" for x in sm["lie_downs"]]
+            parts = [f"down {x['down'][11:16]} " + (f"to {x['up_or_last_seen'][11:16]}" if x["get_up_seen"] else f"and last seen down {x['up_or_last_seen'][11:16]}") + f" ({round(x['minutes'])} min" + (", one recording inside it not read" if x["one_recording_unread_inside"] else "") + ")" for x in sm["lie_downs"]]
             text = f"{horse}: {len(parts)} lie down{'s' if len(parts) != 1 else ''}: " + "; ".join(parts) + "."
         else: text = f"{horse}: no lie down read."
         flat = sum(x["minutes"] for x in sm["flat"])
@@ -331,7 +331,7 @@ class Night:
         failed = sum(1 for m in self.messages if m["result"].startswith("failed"))
         if failed: text += f" {failed} message{'s' if failed != 1 else ''} of this night could not be sent when written."
         if late: text += f" The watch started at {self.began:%H:%M}; the time before that is not counted."
-        text += f" If you have no morning message by {by_when(self.s)}, the watch is not running."
+        text += f" If you have no morning message by {by_when(self.s)}, the watch is not running or its messages are not getting through."
         self.morning_done = True
         self.say("morning", f"{horse}: the night", text, urgent=False, send=send)
         return sm
@@ -508,7 +508,7 @@ def selftest():
             ok &= bool(hit); print(("PASS  " if hit else "FAIL  ") + what + ("" if hit else f"\n        got: {sm} / {text}"))
         check2("watch started at 20:44: the five windows it did not see in full are not counted (4 of 4 windows read, none not read)", sm["windows_read"] == 4 and sm["windows"] == 4 and not sm["not_read"])
         check2("they are logged as before the watch started and leave no answer file", sum(1 for x in logged if x.get("note") == "before the watch started") == 5 and len(list((n.dir / "answers").glob("*.json"))) == 4)
-        check2("every morning message ends with: If you have no morning message by 8 AM, the watch is not running.", all(x.messages[-1]["message"].endswith(" If you have no morning message by 8 AM, the watch is not running.") for x in (n, n2, n3)))
+        check2("every morning message ends with: If you have no morning message by 8 AM, the watch is not running or its messages are not getting through.", all(x.messages[-1]["message"].endswith(" If you have no morning message by 8 AM, the watch is not running or its messages are not getting through.") for x in (n, n2, n3)))
         check2("that hour is one hour after the end of the night (06:30 gives 7:30 AM, 23:00 gives 12 AM, 11:15 gives 12:15 PM)", [by_when({"night_end": e}) for e in ("06:30", "23:00", "11:15")] == ["7:30 AM", "12 AM", "12:15 PM"])
         check2("the morning message says when the watch started", "The watch started at 20:44" in text and sm.get("watch_started") == "2026-01-10 20:44:00")
         check2("watch started at 20:51: the window it started in has enough pictures and is read (4 of 4)", sm3["windows_read"] == 4 and sm3["windows"] == 4)

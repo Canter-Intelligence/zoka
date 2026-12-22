@@ -30,7 +30,10 @@ In each file change four lines so that no two files share them:
 | `data_folder` | `run-stall2` |
 
 The names `stall1.json` to `stall4.json` hold camera passwords. Keep them on the computer and out of anything you
-share.
+share. Give each camera a password of its own, and put that camera's user name and password in its own file.
+
+No two files may share a `horse_id`: the picture page shows only the first horse with an id and says in its window
+that it left the other off.
 
 **Four watches.** One terminal window for each:
 
@@ -55,7 +58,8 @@ names the horse. Use different topics if different people look after different h
 ## When a horse changes stall
 
 The watch follows the camera, not the horse. When a horse moves, change `horse` in that stall's settings file and
-restart that watch, or the morning summary will carry the wrong name.
+restart that watch, or the morning summary will carry the wrong name. The kept nights stay in that stall's
+`data_folder`: they are the stall's history, not the horse's.
 
 ## If you use the optional upgrade
 
