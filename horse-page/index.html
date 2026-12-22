@@ -44,7 +44,8 @@
 // One small page: a card for each stall, and one tap to a current picture of any horse.
 // serve.py works out what each card says (cards.json), with the clock of the watching computer, so a phone in another time zone or with a wrong clock shows the same. The night watch keeps pictures/<id>.jpg fresh.
 // Save the address ending in #<id> on your phone's home screen and one tap opens that horse's current picture.
-let S = null, LOST = null;
+let S = null, LOST = null, GOOD = Date.now();
+const ANSWER_MS = 10000, OLD_MS = 60000;   // the barn computer gets 10 seconds to answer; with no good answer for a minute, what is shown is marked as old
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const hhmm = d => d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
@@ -82,16 +83,22 @@ function lost(why) {
   $("problem").style.display = "block"; document.body.classList.add("stale");
 }
 async function refresh() {
+  // A request that hangs is given up after 10 seconds, so a barn computer that has stopped answering never leaves the page waiting without a word.
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), ANSWER_MS);
   try {
-    const r = await fetch("cards.json", { cache: "no-store" });
+    const r = await fetch("cards.json", { cache: "no-store", signal: stop.signal });
     if (!r.ok) throw new Error("answer " + r.status);
-    S = await r.json(); LOST = null; $("title").textContent = S.title || "Horses";
+    S = await r.json(); LOST = null; GOOD = Date.now(); $("title").textContent = S.title || "Horses";
     $("problem").style.display = "none"; document.body.classList.remove("stale"); draw();
-  } catch (e) { lost(e && e.message ? e.message : "no answer"); }
+  } catch (e) { lost(e && e.name === "AbortError" ? "no answer within 10 seconds" : e && e.message ? e.message : "no answer"); }
+  finally { clearTimeout(timer); }
 }
+// A second check that does not depend on any request coming back: no good answer for a minute means what is shown is old.
+function ageCheck() { if (!LOST && Date.now() - GOOD > OLD_MS) lost("no answer for a minute"); }
 window.addEventListener("hashchange", () => { if (S) draw(); });
 refresh();
 setInterval(refresh, 20000);
+setInterval(ageCheck, 5000);
 </script>
 </body>
 </html>

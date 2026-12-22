@@ -33,13 +33,39 @@ def redact(text, url=""):
     return re.sub(r"([a-z][a-z0-9+.-]*://)[^\s/@]*@", r"\1...@", text, flags=re.I)
 
 
+SAME_GRID, SAME_LEVEL, SAME_PARTS = (8, 6), 0.5, 8          # see same_view()
+
+
+def same_view(a, b):
+    """True when two pictures show the same frozen view. A camera that prints its own clock into the picture changes a
+    few spots of an otherwise frozen picture every second, so the files differ while nothing new is seen. The picture
+    is cut into 48 parts; in a live picture nearly all of them change a little from one picture to the next, even with
+    the horse standing still (in the 3,481 pairs of pictures of our three benchmark nights: 43 or more of 48, apart
+    from the pairs that were copies). Fewer than SAME_PARTS changed parts is the same view."""
+    from PIL import Image, ImageChops, ImageStat
+    try:
+        with Image.open(a) as x, Image.open(b) as y:
+            if x.size != y.size: return False
+            d = ImageChops.difference(x.convert("L"), y.convert("L"))
+    except (OSError, ValueError): return Path(a).read_bytes() == Path(b).read_bytes()
+    w, h = d.size; gx, gy = SAME_GRID; changed = 0
+    for j in range(gy):
+        for i in range(gx):
+            if ImageStat.Stat(d.crop((i * w // gx, j * h // gy, (i + 1) * w // gx, (j + 1) * h // gy))).mean[0] > SAME_LEVEL: changed += 1
+    return changed < SAME_PARTS
+
+
 def distinct(pictures):
     """How many really different pictures a window holds. A camera that has frozen, or a stream that repeats its last
-    picture, gives the same picture again and again under new clock times."""
-    seen = {}
+    picture, gives the same picture again and again under new clock times. Counted from one picture to the next: a
+    picture that is the same file, has the same bytes, or shows the same view as the one before it (same_view) is not
+    a new one."""
+    n, last, digest = 0, None, {}
     for _, p in pictures:
-        if p not in seen: seen[p] = hashlib.sha1(Path(p).read_bytes()).hexdigest()
-    return len(set(seen.values()))
+        if p not in digest: digest[p] = hashlib.sha1(Path(p).read_bytes()).hexdigest()
+        if last is None or (p != last and digest[p] != digest[last] and not same_view(last, p)): n += 1
+        last = p
+    return n
 
 
 def camera_command(url, outdir):
@@ -73,7 +99,7 @@ def from_video(video, start, outdir):
                             "-vf", f"fps=1/{STEP_S}:start_time=0,scale={SIZE[0]}:{SIZE[1]}", "-q:v", "3", str(tmp / "f_%05d.jpg")],
                            capture_output=True, text=True)
         frames = sorted(tmp.glob("f_*.jpg"))
-        if r.returncode or not frames: raise RuntimeError("could not read the video: " + redact(r.stderr[-300:], str(video)))
+        if r.returncode or not frames: raise RuntimeError("could not read the video: " + redact(r.stderr, str(video))[-300:])          # taken out first, cut short after
         out = []
         for k, f in enumerate(frames):
             p = outdir / f"p_{start + dt.timedelta(seconds=STEP_S * k):%Y%m%d_%H%M%S}.jpg"
@@ -94,12 +120,14 @@ def window_start(t):
 
 def window_pictures(folder, t0):
     """The 60 picture slots of the window that starts at t0 (:00, :10, ... :50 of each minute): [(slot time, path or
-    None)]. A camera picture is not taken exactly on the slot, so each picture goes to the slot nearest its own time."""
+    None)]. A camera picture is not taken exactly on the slot, so each picture goes to the slot its own time falls in:
+    a picture taken at 20:00:07 is the picture of 20:00:00. A picture from before t0 is never part of the window, so
+    nothing from before the hour you set for the start of the night is read."""
     slots = {}
     for p in sorted(Path(folder).glob(f"p_{t0:%Y%m%d}_*.jpg")) + (sorted(Path(folder).glob(f"p_{t0 + dt.timedelta(seconds=WINDOW_S):%Y%m%d}_*.jpg")) if (t0 + dt.timedelta(seconds=WINDOW_S)).date() != t0.date() else []):
         t = time_of(p)
         if t is None or p.stat().st_size < 3000: continue
-        k = int(((t - t0).total_seconds() + STEP_S / 2) // STEP_S)
+        k = int((t - t0).total_seconds() // STEP_S)
         if 0 <= k < WINDOW_S // STEP_S and k not in slots: slots[k] = p
     return [(t0 + dt.timedelta(seconds=STEP_S * k), slots.get(k)) for k in range(WINDOW_S // STEP_S)]
 
@@ -173,6 +201,19 @@ def selftest():
         pics, n = filled(slots)
         check("the 3 missing pictures are filled with the picture before", pics is not None and n == 3 and pics[5][1] == pics[4][1] and pics[6][1] == pics[4][1])
         check("a frozen view is seen: 60 clock times, one picture", distinct([(t0, pics[0][1])] * 60) == 1 and distinct(pics) == 57)
+        # the second outside review (Dec 21 2026). Each one failed before its fix.
+        from PIL import ImageDraw
+        fz = td / "frozen"; fz.mkdir(); base = Image.effect_noise((768, 432), 40).convert("RGB"); frozen = []
+        for k in range(60):
+            im = base.copy(); ImageDraw.Draw(im).rectangle([20, 10, 260, 40], fill=(0, 0, 0)); ImageDraw.Draw(im).text((24, 14), f"2026-01-10 21:{k:02d}:07", fill=(255, 255, 255))
+            im.save(fz / f"p_20260110_21{k:02d}07.jpg", quality=90); frozen.append((t0, fz / f"p_20260110_21{k:02d}07.jpg"))
+        check("a frozen view in which only the camera's own clock changes is seen as one picture, though all 60 files differ", len({p.read_bytes() for _, p in frozen}) == 60 and distinct(frozen) == 1)
+        early = td / "early"; early.mkdir()
+        for name in ("p_20260110_195955.jpg", "p_20260110_200005.jpg", "p_20260110_200955.jpg"): Image.effect_noise((768, 432), 40).convert("RGB").save(early / name, quality=90)
+        sl = window_pictures(early, dt.datetime(2026, 1, 10, 20, 0, 0)); sl2 = window_pictures(early, dt.datetime(2026, 1, 10, 20, 10, 0))
+        check("a picture taken at 19:59:55 is not part of the window that starts at 20:00, and one taken at 20:09:55 is its last picture", [p.name for _, p in sl if p] == ["p_20260110_200005.jpg", "p_20260110_200955.jpg"] and sl[59][1] is not None and all(p is None for _, p in sl2))
+        long_address = "rtsp://someone:made-up-word@" + "a" * 190 + ".example/stream"
+        check("a long camera address is taken out before an error text is cut short, so no cut can leave the password behind", "made-up-word" not in redact("x " + long_address + ": Connection refused", long_address)[-200:] and "made-up-word" not in redact(long_address + " failed")[-200:])
         check("a window that crosses midnight keeps its pictures", window_start(t0 + dt.timedelta(minutes=9, seconds=59)) == t0 and slots[59][1] is not None)
         info = make_video(pics, td / "w.mp4")
         check("the video has 60 frames, 600 seconds, no sound", info["frames"] == 60 and abs(info["seconds"] - 600) < 1 and not info["sound"])

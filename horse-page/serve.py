@@ -50,7 +50,8 @@ def watch_horses(folders=None, say=print):
                 say(f"{f.parent.name}/{f.name} could not be read; its horse is left off the page. Run that watch with --check to see which line is wrong."); continue
             if not isinstance(s, dict) or "camera_address" not in s: continue
             hid = str(s.get("horse_id") or "horse1")
-            if hid in seen: continue
+            if hid in seen:
+                say(f"{f.parent.name}/{f.name} has the same horse_id ({hid}) as another settings file; its horse is left off the page. Give every horse its own horse_id."); continue
             seen.add(hid); out.append({"id": hid, "name": str(s.get("horse") or hid), "stall": str(s.get("stall") or ""), "note": str(s.get("note") or "")})
     return out
 
@@ -90,7 +91,10 @@ def card(horse, st, now, old_after=3):
     elif st.get("watching") is False:
         out["tag"] = "Not watching now"; out["note"] = f"Picture {hhmm('picture_time')}. The watch reads from {st.get('night_start', '20:00')} to {st.get('night_end', '07:00')}" + extra
     elif st.get("posture") in (None, "not read yet") or read is None:
-        out["tag"] = "Not read yet"; out["note"] = f"Picture {hhmm('picture_time')}" + extra
+        since = None if st.get("watching_since_epoch") is None else (now - st["watching_since_epoch"]) / 60
+        if since is not None and since > READ_OLD_MIN:                # the hours of the watch began long ago and nothing was ever read: a failed night, not a start
+            out["tag"] = "Not known"; out["old"] = f"The picture is new, but nothing has been read since the watch began at {st.get('watching_since', '')[11:16]}"
+        else: out["tag"] = "Not read yet"; out["note"] = f"Picture {hhmm('picture_time')}" + extra
     elif read > READ_OLD_MIN:
         out["tag"] = "Not known"; out["old"] = f"The picture is new, but nothing has been read since {hhmm('read_up_to')}"
     else:
@@ -165,6 +169,15 @@ def selftest():
     check("the age of a picture is worked out on this computer, so a phone in another time zone gets the same card", card(h, ST(), now) == card(h, ST(), now) and "epoch" in "picture_epoch")
     check("a recorded video in place of the camera is marked as a test on the card", card(h, ST(stand_in=True), now)["test"] is True and card(h, ST(), now)["test"] is False)
     check("no status from the watch yet: said, and no posture", card(h, None, now)["old"] == "No picture from the watch yet")
+    # the second outside review (Dec 21 2026)
+    c = card(h, ST(posture="not read yet", read_up_to=None, read_up_to_epoch=None, watching_since="2026-01-10 20:00:00", watching_since_epoch=now - 15 * 60), now)
+    check("the watch began 15 minutes ago and nothing is read yet: Not read yet, as expected at the start", c["tag"] == "Not read yet" and not c["old"])
+    c = card(h, ST(posture="not read yet", read_up_to=None, read_up_to_epoch=None, watching_since="2026-01-10 20:00:00", watching_since_epoch=now - 100 * 60), now)
+    check("the watch began 100 minutes ago and nothing was ever read: said in red, not shown as a start", c["tag"] == "Not known" and "nothing has been read since the watch began at 20:00" in c["old"])
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d); said = []
+        (d / "settings.json").write_text('{"horse": "Thimble", "horse_id": "horse1", "camera_address": ""}'); (d / "stall2.json").write_text('{"horse": "Moth", "horse_id": "horse1", "camera_address": ""}')
+        check("two settings files with the same horse_id: the second horse is left off, and that is said by name", [x["name"] for x in watch_horses([d], said.append)] == ["Thimble"] and len(said) == 1 and "stall2.json" in said[0] and "same horse_id" in said[0])
     check("only the page and the pictures can be fetched: no settings file, no program, no other folder", all(ALLOWED.fullmatch(x) for x in ("/", "/index.html", "/pictures/horse1.jpg", "/pictures/no-picture.svg")) and not any(ALLOWED.fullmatch(x) for x in ("/settings.json", "/serve.py", "/status/horse1.json", "/../zoka-local/settings.json", "/pictures/../serve.py", "/pictures/.horse1.jpg", "/README.md")))
     print("self test " + ("passed" if ok else "FAILED")); return 0 if ok else 1
 

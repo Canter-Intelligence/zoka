@@ -9,7 +9,8 @@ Alert only when:
   roll      a roll straight from standing (within 60 seconds of lying down, or with no lie down read before it);
             the third roll in one lie down; a roll followed by staying down 10 minutes or more
   cycles    down, up and down again within 30 minutes (sent at the second lie down)
-  severe    down three times within 15 minutes, with a get up between each (sent at the third lie down)
+  severe    the third lie down within 15 minutes, with a get up between each (sent at that third lie down, in place
+            of the "down, up and down again" message for it: one message, not two)
 How long the horse is down is not an alert by itself (decided Dec 21 2026): horses differ too much for one limit. Every
 lie down and its length is in the morning summary.
 Every other event is kept for the morning summary and wakes nobody.
@@ -21,8 +22,9 @@ Three things keep a wrong or unclear answer from turning into a false alert or a
                named in the morning summary. They do not change the timeline: the video model lists the 10 seconds
                between two pictures around every change as cannot_tell, and has listed a whole recording that way
                while reading the horse as standing in every picture, so the list cannot be taken as "not seen".
-  alerts()     a newest recording read as lying from start to end, with standing (or nothing) before it, is held for
-               one recording: it sends nothing until the next recording shows whether it must be set aside.
+  alerts()     a newest recording read as lying from start to end with no event at all, with standing (or nothing)
+               before it, is held for one recording: it sends nothing until the next recording shows whether it must
+               be set aside. A recording that holds a roll, a lie down or a get up is never held and never set aside.
 
 These limits are a starting point from a small number of checked nights. They are not veterinary advice. Change them
 at the top of this file for your own horse.
@@ -89,7 +91,11 @@ def usable(ans):
 
 
 def _moves(ans): return sorted((e for e in ans.get("events") or [] if e.get("kind") in ("lie_down", "get_up")), key=lambda e: str(e.get("time")))
-def _whole(ans): return isinstance(ans, dict) and not _moves(ans) and st(ans.get("start_posture")) == st(ans.get("end_posture")) != "unknown"
+def _rolls(ans): return [e for e in ans.get("events") or [] if e.get("kind") == "roll"]
+def _whole(ans):
+    """One posture from start to end and NO event of any kind. A recording that holds a roll, a lie down or a get up is
+    never held and never set aside: what it reports is judged like any other recording."""
+    return isinstance(ans, dict) and not _moves(ans) and not _rolls(ans) and st(ans.get("start_posture")) == st(ans.get("end_posture")) != "unknown"
 def _end(ans):
     cur = st(ans.get("start_posture"))
     for e in _moves(ans): cur = "lying" if e["kind"] == "lie_down" else "standing"
@@ -98,7 +104,7 @@ def _end(ans):
 
 def held(recs):
     """True when the newest recording must wait for the next one before it may send anything: it is read as lying from
-    start to end with no event, and the recording before it ended standing, was not read, or does not exist. That is
+    start to end with no event of any kind (no roll either), and the recording before it ended standing, was not read, or does not exist. That is
     exactly the reading islands() sets aside once the next recording starts standing. Without the wait, a wrong
     recording could send an alert 10 minutes before the rules find out it was wrong."""
     if not recs or not _whole(recs[-1][1]) or st(recs[-1][1].get("start_posture")) != "lying": return False
@@ -109,7 +115,7 @@ def held(recs):
 
 
 def islands(recs):
-    """Start times of recordings read as ONE posture from start to end, with no event, while the recording before and the
+    """Start times of recordings read as ONE posture from start to end, with no event of any kind, while the recording before and the
     one after (both read, both neighbours in time) hold the other posture at the joins. A horse cannot change posture
     exactly at both joins, so this is a misreading (seen once in our tests: a horse standing asleep in a blanket, seen from
     behind, was read as lying for one whole recording). Such a recording counts as not read.
@@ -269,7 +275,9 @@ def alerts(recs, since):
     if not segs: return []
     seen_to = segs[-1][1]
     rose = lambda b: any(k == "get_up" and abs((t - b).total_seconds()) < 1 for t, k, _ in events)
-    now_ = lambda b: (seen_to - b).total_seconds() <= 30                    # still so at the end of what has been read
+    # Still so at the end of what has been read: nothing later was read, and no get up was seen. A flat stretch ends at
+    # its last flat picture, so it is still going on only when that is the last picture read (step = PICTURE_S).
+    now_ = lambda b, step=0: (seen_to - b).total_seconds() <= step and not any(k == "get_up" and t >= b for t, k, _ in events)
     S = lambda sec: dt.timedelta(seconds=sec)
     hms = lambda t: t.strftime("%-I:%M:%S %p")
     out = []
@@ -279,7 +287,7 @@ def alerts(recs, since):
         if flat_s(a, b) > FLAT_S and a >= since:
             out.append({"key": f"flat@{a:%Y%m%d_%H%M%S}", "rule": "flat", "time": a, "at": min(a + S(FLAT_S), seen_to - S(20)),
                         "title": f"{HORSE} flat more than 30 minutes",
-                        "message": (f"{HORSE} has been lying flat since {hm(a)}, {mins} minutes so far" if now_(b) else f"{HORSE} lay flat from {hm(a)} to {hm(b)}, {mins} minutes") + conf_txt(c) + "."})
+                        "message": (f"{HORSE} has been lying flat since {hm(a)}, {mins} minutes so far" if now_(b, PICTURE_S) else f"{HORSE} lay flat from {hm(a)} to {hm(b)}, {mins} minutes") + conf_txt(c) + "."})
     rolls = [(t, c) for t, k, c in events if k == "roll" and t >= since]
     used = set()
     for a, b, _ in bouts:
@@ -321,6 +329,8 @@ def alerts(recs, since):
             out.append({"key": f"severe@{tn:%Y%m%d_%H%M%S}", "rule": "severe", "time": tn, "at": tn - S(8),
                         "title": f"{HORSE} down {SEVERE_N} times within 15 minutes",
                         "message": f"{HORSE} has lain down {SEVERE_N} times since {hm(t1)}, getting up in between (" + ", ".join(hms(t) for t, _ in run) + ")" + conf_txt(cn) + ". Go and look now."})
+    worst = {x["time"] for x in out if x["rule"] == "severe"}           # the third lie down gets one message, the severe one, not two
+    out = [x for x in out if not (x["rule"] == "cycles" and x["time"] in worst)]
     return sorted(out, key=lambda x: x["time"])
 
 
@@ -411,6 +421,19 @@ def selftest():
     sm = summary(night)
     check("the summary says whether the get up was seen", sm["lie_downs"][0]["get_up_seen"] is True and summary(rs + [(D("03:20:00"), None), (D("03:30:00"), None)])["lie_downs"][0]["get_up_seen"] is False)
     check("summary: one lie down of 34 minutes and one roll", len(sm["lie_downs"]) == 1 and 33 < sm["lie_downs"][0]["minutes"] < 35 and len(sm["rolls"]) == 1)
+    # the second outside review (Dec 21 2026). Each one failed before its fix.
+    r3 = [(D("20:00:00"), st_("standing")), (D("20:10:00"), R("lying_sternal", "lying_sternal", [("roll", "20:11:00"), ("roll", "20:12:00"), ("roll", "20:13:00")])), (D("20:20:00"), st_("standing"))]
+    check("a recording read as lying with three rolls in it is not held: the rolls are judged at once", not held(r3[:2]) and "rolls_in_one_lie_down" in rules(r3[:2]))
+    check("and it is not set aside when the next recording starts standing: the rolls stay in the alerts and in the summary", islands(r3) == [] and "rolls_in_one_lie_down" in rules(r3) and len(summary(r3)["rolls"]) == 3)
+    check("a recording read as lying with no event at all between two standing ones is still set aside", islands(isl) == [D("02:10:00")])
+    three = [(D("20:00:00"), R("standing", "lying_sternal", [("lie_down", "20:01:00"), ("get_up", "20:02:00"), ("lie_down", "20:03:00"), ("get_up", "20:04:00"), ("lie_down", "20:05:00")]))]
+    a3 = alerts(three, since)
+    check("down 20:01, 20:03 and 20:05 with a get up between each: one message at the second lie down, and ONE at the third (the severe one), not two", [(x["rule"], x["time"]) for x in a3] == [("cycles", D("20:03:00")), ("severe", D("20:05:00"))])
+    check("the severe message tells you to go and look once", [x for x in a3 if x["rule"] == "severe"][0]["message"].count("Go and look") == 1)
+    ended = fl[:3] + [(D("02:30:00"), {"start_posture": "lying_flat", "end_posture": "lying_sternal", "events": [], "flat_stretches": [{"start": "02:30:00", "end": "02:39:30", "confidence": 0.9}]})]
+    check("a flat stretch whose last flat picture is 30 seconds before the end of what was read has ended: it is not described as going on", "so far" not in alerts(ended, since)[0]["message"] and "lay flat from" in alerts(ended, since)[0]["message"])
+    up = [(D("03:00:00"), R("lying_sternal", "lying_sternal", [("roll", "03:02:10")])), (D("03:10:00"), R("lying_sternal", "standing", [("get_up", "03:19:50")]))]
+    check("a horse that got up 10 seconds before the end of the recording is not called still down", "still down" not in alerts(up, since)[0]["message"] and "up at" in alerts(up, since)[0]["message"])
     print("SELFTEST " + ("PASS" if ok else "FAIL")); return 0 if ok else 1
 
 

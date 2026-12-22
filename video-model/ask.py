@@ -7,7 +7,8 @@
 
 What happens to your video: it is uploaded to the provider, read there by the provider's video reading tool, and
 deleted there as soon as the answer has come back, before anything else is done with the answer. The delete is
-checked. An upload that could not be deleted is said out loud, written to undeleted_uploads.json, and tried again.
+checked. An upload that could not be deleted, on any try, is said out loud, written to undeleted_uploads.json in the
+watch's run folder, and tried again before every later window, on later nights too.
 Each request stands alone: the model is told the start time of the recording and nothing else.
 
 The command by hand does to your video what the night watch does: one picture every 10 seconds, 768 by 432 pixels,
@@ -45,6 +46,8 @@ MAX_REQUEST_USD = 0.15           # the most one request is taken to cost. Counte
 LIMIT_MOST_USD = 100.0           # a limit above this for one horse and one night is taken for a typing mistake
 UPLOAD_S, ANSWER_S, TIDY_S = 120, 300, 30          # the longest wait for the upload, for the answer, and for each delete or check
 WINDOW_BUDGET_S = 420            # all tries for one window together; less than the 10 minutes until the next window is due
+SECOND_MIN_S = 60                # a second look is not started with less than this left of the window's time
+LIST_PAGES = 50                  # the provider's list of files is read page by page, at most this many pages
 F = "%Y-%m-%d %H:%M:%S"
 
 
@@ -158,6 +161,29 @@ def _call(method, url, key, body=None, ctype=None, timeout=60):
         return 0, {"error": type(e).__name__}
 
 
+def find_uploads(API, key, name):
+    """(True, [ids of the uploads with this name]) when the provider's list of files was read to its end, else
+    (False, [those found so far]). The list comes in pages; a name that is missing from the first page proves nothing."""
+    ids, after = [], None
+    for _ in range(LIST_PAGES):
+        st, ls = _call("GET", f"{API}/files?limit=1000" + (f"&after={urllib.parse.quote(str(after))}" if after else ""), key, timeout=TIDY_S)
+        data = ls.get("data") if st == 200 and isinstance(ls, dict) else None
+        if not isinstance(data, list): return False, ids
+        ids += [f["id"] for f in data if isinstance(f, dict) and f.get("filename") == name and f.get("id")]
+        if not ls.get("has_more"): return True, ids
+        after = ls.get("last_id") or (data[-1].get("id") if data and isinstance(data[-1], dict) else None)
+        if not after: return False, ids
+    return False, ids
+
+
+def second_look_setting(settings):
+    """True unless the settings say false. Anything that is not true or false (the word "false" between quote marks,
+    for example) is refused, by the night watch and by hand alike, so it can never be read as on without a word."""
+    v = settings.get("second_look", True)
+    if not isinstance(v, bool): sys.exit('second_look in settings.json must be true or false, without quote marks. Nothing was started.')
+    return v
+
+
 def delete_upload(API, key, fid):
     """(deleted, gone): the delete, and the check that the file is really gone."""
     st, d = _call("DELETE", f"{API}/files/{fid}", key, timeout=TIDY_S); deleted = st == 200 and d.get("deleted") is True
@@ -183,11 +209,10 @@ def ask(video, start, key, cfg, timezone="local time", deadline=None, second_loo
     if not fid:
         out.update(http=st, problem=f"the upload failed (HTTP {st})")
         if st in (0, 500, 502, 503, 504):                             # no answer does not mean no upload: look for the file by its name and delete it
-            st2, ls = _call("GET", f"{API}/files", key, timeout=TIDY_S)
-            mine = [f.get("id") for f in (ls.get("data") or []) if isinstance(f, dict) and f.get("filename") == name] if st2 == 200 else None
-            if mine is None: out.update(deleted=False, gone_after_delete=False, problem=out["problem"] + "; the provider's list of files could not be read, so a copy may have stayed there")
-            for f in mine or []:
+            whole, mine = find_uploads(API, key, name)
+            for f in mine:
                 out["file_id"] = f; out["deleted"], out["gone_after_delete"] = delete_upload(API, key, f)
+            if not whole and not (mine and out["gone_after_delete"]): out.update(deleted=False, gone_after_delete=False, problem=out["problem"] + "; the provider's list of files could not be read to its end, so a copy may have stayed there")
         out["seconds"] = round(time.time() - t0, 1); return out
     out["file_id"] = fid
     try:
@@ -211,7 +236,8 @@ def ask(video, start, key, cfg, timezone="local time", deadline=None, second_loo
 # ---- uploads that could not be deleted: never passed over
 
 def note_leftover(folder, r, say=print):
-    """Called after every request. An upload that is not confirmed gone is written to undeleted_uploads.json and said out loud."""
+    """Called after every request. An upload that is not confirmed gone is written to undeleted_uploads.json and said out
+    loud. `folder` is the watch's run folder, the same for every night, so a later night still tries again."""
     if r.get("deleted") is not False and r.get("gone_after_delete") is not False: return False
     if not r.get("file_id") and r.get("deleted") is None: return False
     f = Path(folder) / "undeleted_uploads.json"
@@ -231,10 +257,10 @@ def retry_leftovers(folder, key, cfg, say=print):
     for x in old:
         fid = x.get("file_id")
         if not fid:
-            st, ls = _call("GET", f"{cfg['api']}/files", key, timeout=TIDY_S)
-            fid = next((y.get("id") for y in (ls.get("data") or []) if isinstance(y, dict) and y.get("filename") == x.get("upload_name")), None) if st == 200 else None
-            if st == 200 and fid is None: continue                    # the list was read and the file is not in it
-            if fid is None: keep.append(x); continue
+            whole, ids = find_uploads(cfg["api"], key, x.get("upload_name"))
+            if whole and not ids: continue                            # the whole list was read and the file is not in it
+            if not ids: keep.append(x); continue
+            fid = ids[0]
         _, gone = delete_upload(cfg["api"], key, fid)
         if gone: say(f"an upload left at the provider earlier is now deleted and confirmed gone (file {fid})")
         else: keep.append(x)
@@ -255,12 +281,19 @@ def lying_throughout(ans):
 
 # ---- one window, with the spending check before every request and a record of every request
 
-def send_window(video, start, key, cfg, folder, cap, stem, timezone="local time", second_look=False, say=print, budget_s=WINDOW_BUDGET_S):
+def send_window(video, start, key, cfg, folder, cap, stem, timezone="local time", second_look=False, say=print, budget_s=WINDOW_BUDGET_S, leftovers=None):
     """The one way a video is sent, by the night watch and by hand alike. Before every request (the first try, the one
     more try after a provider or network failure, and the second look) the spending limit is checked, and a record is
-    written BEFORE the request goes out, so a crash in between still counts as money spent. Returns the result of
-    ask() with "limit": True when the limit stopped it, and "second" (agreed, disagreed or None)."""
-    folder = Path(folder); end = time.time() + budget_s
+    written BEFORE the request goes out, so a crash in between still counts as money spent. Every request gets a
+    record with a name of its own, so a window that is sent again after the watch was stopped and started never
+    writes over an earlier charge. Returns the result of ask() with:
+      "limit"        True when the limit stopped the first request (nothing was read)
+      "limit_after"  True when the limit stopped the second look (the first reading is kept, not confirmed)
+      "second"       None, "agreed", "disagreed" (the window is not counted as read), "not asked" (the limit, or no
+                     time left) or "no answer"; in the last two the first reading is kept and marked UNCONFIRMED
+      "undeleted"    True when ANY upload of this window, on any try or the second look, was not confirmed deleted
+    `leftovers` is the folder that holds undeleted_uploads.json (the watch gives its run folder)."""
+    folder = Path(folder); end = time.time() + budget_s; leftovers = Path(leftovers) if leftovers else folder; undeleted = []
     def go(tag, second=False):
         r = None
         for k in (1, 2):
@@ -268,19 +301,26 @@ def send_window(video, start, key, cfg, folder, cap, stem, timezone="local time"
             if not ok:
                 return {"answer": None, "limit": True, "asked": False, "cost_usd": None, "seconds": 0, "deleted": None, "gone_after_delete": None,
                         "problem": f"spending limit: {sp:.2f} of {cap:.2f} US dollars are counted as spent and one more request could pass the limit; not sent"}
-            rec = folder / "requests" / f"{stem}{tag}_try{k}.json"
+            rec = folder / "requests" / f"{stem}{tag}_try{k}_{uuid.uuid4().hex[:8]}.json"
             write_json(rec, {"start": start, "asked": True, "cost_usd": None, "state": "sent; no answer written down yet"})
-            r = ask(video, start, key, cfg, timezone, deadline=end, second_look=second); write_json(rec, r); note_leftover(folder, r, say)
+            r = ask(video, start, key, cfg, timezone, deadline=end, second_look=second); write_json(rec, r)
+            if note_leftover(leftovers, r, say): undeleted.append(r.get("file_id") or r.get("upload_name"))
             if r["answer"] is not None or r.get("http") not in (0, 500, 502, 503, 504) or end - time.time() < 150: break       # one more try at once after a provider or network failure, if there is time
         return r
     r = go(""); r.setdefault("limit", False); r["second"] = None
     if second_look and lying_throughout(r["answer"]):
-        r2 = go("_second_look", second=True)
+        if end - time.time() < SECOND_MIN_S: r2 = {"answer": None, "no_time": True}          # never started after the window's time has run out
+        else: r2 = go("_second_look", second=True)
         r["second_cost_usd"] = r2.get("cost_usd"); r["second_answer"] = r2.get("answer")
         if lying_throughout(r2.get("answer")): r["second"] = "agreed"
-        else:
+        elif isinstance(r2.get("answer"), dict):                      # a second answer came back and says something else
             r["second"] = "disagreed"; r["first_answer"], r["answer"] = r["answer"], None
-            r["problem"] = "read as lying from start to end, and the second look did not agree" + (f" ({r2.get('problem')})" if r2.get("problem") else f" (second look: start {r2['answer'].get('start_posture')}, end {r2['answer'].get('end_posture')})" if isinstance(r2.get("answer"), dict) else "") + "; the window is not counted as read"
+            r["problem"] = f"read as lying from start to end, and the second look did not agree (second look: start {r2['answer'].get('start_posture')}, end {r2['answer'].get('end_posture')}); the window is not counted as read"
+        else:                                                         # no second answer at all: that is not a disagreement
+            r["limit_after"] = bool(r2.get("limit")); r["second"] = "not asked" if r2.get("limit") or r2.get("no_time") else "no answer"
+            why = "was not sent because of the spending limit" if r2.get("limit") else "was not sent because no time was left before the next window" if r2.get("no_time") else f"got no answer ({r2.get('problem')})"
+            r["problem"] = f"read as lying from start to end; the second look {why}; the first reading is used, UNCONFIRMED"
+    r["undeleted"] = bool(undeleted)
     return r
 
 
@@ -320,20 +360,25 @@ def selftest():
                 return self._send(200, {"id": "file-test1"})
             if self.path == "/v1/elsewhere": return self._send(200, {})
             if seen.get("redirect"): self.send_response(307); self.send_header("Location", f"http://127.0.0.1:{self.server.server_address[1]}/v1/elsewhere"); self.end_headers(); return
-            if seen["fail"]: return self._send(503, {"error": {"message": "unavailable"}})
+            if seen["fail"] or (seen.get("fail_second") and b"Look again" in body): return self._send(503, {"error": {"message": "unavailable"}})
             j = json.loads(body); c = j["input"][0]["content"]; seen["asked"] = seen.get("asked", 0) + 1; seen["texts"] = seen.get("texts", []) + [c[1]["text"]]
             if seen.get("hang"): time.sleep(3)
             seen["request_ok"] = j["model"] == MODEL and j["tools"] == [{"type": "video_read", "execution": "server"}] and c[0] == {"type": "input_video_reference", "execution": "server", "file_id": "file-test1"} and "21:30:00" in c[1]["text"]
             give = seen["script"].pop(0) if seen.get("script") else want
             self._send(200, {"output": [{"type": "message", "content": [{"type": "output_text", "text": "```json\n" + json.dumps(give) + "\n```"}]}], "usage": {"input_tokens": 9949, "output_tokens": 625}})
         def do_DELETE(self):
-            seen["calls"].append("DELETE " + self.path); fid = self.path.rsplit("/", 1)[1]; had = fid in seen["files"]
-            if seen.get("no_delete"): return self._send(500, {})
+            seen["calls"].append("DELETE " + self.path); fid = self.path.rsplit("/", 1)[1]; had = fid in seen["files"]; seen["deletes"] = seen.get("deletes", 0) + 1
+            if seen.get("no_delete") or (seen.get("no_delete_after") is not None and seen["deletes"] > seen["no_delete_after"]): return self._send(500, {})
             seen["files"].discard(fid); self._send(200 if had else 404, {"deleted": had})
         def do_GET(self):
             seen["calls"].append("GET " + self.path)
-            if self.path == "/v1/files": return self._send(200, {"data": [{"id": f, "filename": seen.get("names")} for f in sorted(seen["files"])]})
-            self._send(200 if self.path.rsplit("/", 1)[1] in seen["files"] else 404, {})
+            path, _, query = self.path.partition("?")
+            if path == "/v1/files":
+                mine = [{"id": f, "filename": seen.get("names")} for f in sorted(seen["files"])]
+                if not seen.get("pages"): return self._send(200, {"data": mine, "has_more": False})
+                if "after=file-other" in query: return self._send(500, {}) if seen.get("page2_fails") else self._send(200, {"data": mine, "has_more": False})
+                return self._send(200, {"data": [{"id": "file-other", "filename": "another.mp4"}], "has_more": True, "last_id": "file-other"})       # the first page of a longer list: the file asked for is on the next one
+            self._send(200 if path.rsplit("/", 1)[1] in seen["files"] else 404, {})
 
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H); threading.Thread(target=srv.serve_forever, daemon=True).start()
     cfg = dict(cfg, api=f"http://127.0.0.1:{srv.server_address[1]}/v1", stand_in=True)
@@ -366,7 +411,7 @@ def selftest():
         check("a limit below the cost of one request, a negative one, and one above 100 dollars are refused", all(isinstance(limit(x), str) for x in (0.01, 0, -5, 1000)) and limit(10) == 10.0 and limit(0.5) == 0.5)
         f1 = td / "night1"; asked0 = seen.get("asked", 0)
         r = send_window(v, "2026-01-10 21:30:00", "test-key-not-real", cfg, f1, 0.20, "w1", say=said.append)
-        check("a first request goes out under a limit of 0.20 dollars and is written down with its cost", r["answer"] == want and spent(f1) == 0.1046 and (f1 / "requests" / "w1_try1.json").exists())
+        check("a first request goes out under a limit of 0.20 dollars and is written down with its cost", r["answer"] == want and spent(f1) == 0.1046 and len(list((f1 / "requests").glob("w1_try1*.json"))) == 1)
         r = send_window(v, "2026-01-10 21:40:00", "test-key-not-real", cfg, f1, 0.20, "w2", say=said.append)
         check("the next one is stopped BEFORE it is sent, because it could pass the limit (0.10 spent, 0.15 kept free, limit 0.20)", r["limit"] is True and r["answer"] is None and seen["asked"] == asked0 + 1 and "spending limit" in r["problem"])
         f2 = td / "night2"; seen["hang"] = True; old = ANSWER_S; globals()["ANSWER_S"] = 1
@@ -404,6 +449,36 @@ def selftest():
         seen["script"] = [want]; a0 = seen["asked"]
         r = send_window(v, "2026-01-10 21:30:00", "test-key-not-real", cfg, td / "night10", 10, "w1", second_look=True, say=said.append)
         check("with the second look on, a reading that holds a lie down is not asked about twice", r["answer"] == want and seen["asked"] == a0 + 1)
+        # ---- the second outside review (Dec 21 2026). Each one failed before its fix.
+        seen["script"] = [lying]; a0 = seen["asked"]
+        r = send_window(v, "2026-01-10 21:30:00", "test-key-not-real", cfg, td / "night11", 0.20, "w1", second_look=True, say=said.append)
+        check("the second look is stopped by the spending limit: it is not sent, the limit is reported, and the first reading is kept, marked as not confirmed", seen["asked"] == a0 + 1 and r["answer"] == lying and r.get("limit_after") is True and r["second"] == "not asked" and "UNCONFIRMED" in (r["problem"] or ""))
+        f12 = td / "night12"
+        for _ in range(3): send_window(v, "2026-01-10 21:30:00", "test-key-not-real", cfg, f12, 10, "w1", say=said.append)
+        check("the same window sent three times (the watch stopped and started in between): three records, and all three charges are counted", len(list((f12 / "requests").glob("*.json"))) == 3 and spent(f12) == 0.3138)
+        seen["script"] = [lying, lying]; seen["deletes"] = 0; seen["no_delete_after"] = 1; f13 = td / "night13"; said.clear()
+        r = send_window(v, "2026-01-10 21:30:00", "test-key-not-real", cfg, f13, 10, "w1", second_look=True, say=said.append, leftovers=td / "root13"); seen["no_delete_after"] = None
+        check("the upload of the second look could not be deleted: the result says so, though the first upload was deleted", r["deleted"] is True and r.get("undeleted") is True and r["second"] == "agreed")
+        check("uploads still to delete are written down in one place for every night, so a later night tries them again", (td / "root13" / "undeleted_uploads.json").exists() and not (f13 / "undeleted_uploads.json").exists() and retry_leftovers(td / "root13", "test-key-not-real", cfg, said.append) == 0 and not seen["files"])
+        seen["pages"] = True; seen["lose_upload_answer"] = True; r = ask(v, "2026-01-10 21:30:00", "test-key-not-real", cfg); seen["lose_upload_answer"] = False
+        check("an upload whose answer was lost is found on the SECOND page of the provider's list of files, and deleted", r["file_id"] == "file-test1" and r["gone_after_delete"] is True and not seen["files"])
+        seen["page2_fails"] = True; seen["lose_upload_answer"] = True; r = ask(v, "2026-01-10 21:30:00", "test-key-not-real", cfg); seen["lose_upload_answer"] = False
+        check("a list of files that could not be read to its end is not taken as proof that the upload is gone", r["gone_after_delete"] is False and "could not be read" in r["problem"])
+        write_json(td / "root14" / "undeleted_uploads.json", [{"file_id": None, "upload_name": seen["names"], "start": "x"}])
+        check("the same holds for an upload waiting to be deleted: it stays on the list until the whole list of files was read", retry_leftovers(td / "root14", "test-key-not-real", cfg, said.append) == 1)
+        seen["page2_fails"] = False
+        check("and it is deleted once the list can be read", retry_leftovers(td / "root14", "test-key-not-real", cfg, said.append) == 0 and not seen["files"]); seen["pages"] = False
+        def setting(v_):
+            try: return globals()["second_look_setting"]({"second_look": v_})
+            except SystemExit as e: return str(e)
+            except KeyError: return None
+        check('second_look written as "false" between quote marks is refused by hand as in the night watch, not read as on', isinstance(setting("false"), str) and setting(False) is False and setting(True) is True and globals().get("second_look_setting", lambda s: None)({}) is True)
+        seen["script"] = [lying]; a0 = seen["asked"]
+        r = send_window(v, "2026-01-10 21:30:00", "test-key-not-real", cfg, td / "night15", 10, "w1", second_look=True, say=said.append, budget_s=5)
+        check("with no time left before the next window is due, the second look is not sent; the first reading is kept, marked as not confirmed", seen["asked"] == a0 + 1 and r["answer"] == lying and r["second"] == "not asked")
+        seen["script"] = [lying]; seen["fail_second"] = True; a0 = seen["asked"]
+        r = send_window(v, "2026-01-10 21:30:00", "test-key-not-real", cfg, td / "night16", 10, "w1", second_look=True, say=said.append); seen["fail_second"] = False
+        check("a second look that got no answer is not counted as a disagreement: the first reading is kept, marked as not confirmed", r["answer"] == lying and r["second"] == "no answer" and "UNCONFIRMED" in (r["problem"] or ""))
         # the command by hand does what the night watch does
         try:
             sys.path.insert(0, str(HERE.parent / "shared")); import pictures
@@ -453,12 +528,17 @@ def main():
     s = read_settings(a.settings); cfg = config(s); cap = spend_limit(s); key = os.environ.get(cfg["key_env"], "").strip()
     if not key: sys.exit(f"set the environment variable {cfg['key_env']} to your own key first (see README.md)")
     folder = HERE / "run-by-hand" / f"day_{dt.date.today():%Y-%m-%d}"          # everything sent by hand on one day counts toward one limit
+    second = second_look_setting(s); kept = HERE / "run-by-hand"
+    retry_leftovers(kept, key, cfg)                                             # uploads an earlier run could not delete are tried again first
     with tempfile.TemporaryDirectory() as td:
         video, info = prepare(a.video, a.start, td)
         print(f"sending to {cfg['api']} ({cfg['provider']}, {cfg['model']}): 60 pictures, {info['size'][0]} by {info['size'][1]}, 10 minutes from {a.start}, no sound, {info['bytes']} bytes"
               + (f". The rest of the file ({info['left_out_pictures'] * 10} seconds) is NOT sent." if info["left_out_pictures"] else "."), flush=True)
-        r = send_window(video, a.start, key, cfg, folder, cap, f"{dt.datetime.strptime(a.start, F):%Y-%m-%d_%H-%M-%S}_{uuid.uuid4().hex[:6]}", a.timezone, bool(s.get("second_look", True)))
+        r = send_window(video, a.start, key, cfg, folder, cap, f"{dt.datetime.strptime(a.start, F):%Y-%m-%d_%H-%M-%S}", a.timezone, second, leftovers=kept)
     print(json.dumps(r, indent=1)); print(f"counted as spent by hand today: {spent(folder):.2f} of {cap:.2f} US dollars")
+    if r.get("limit") or r.get("limit_after"): print("SPENDING LIMIT: a request was not sent because it could have passed the limit.")
+    left = retry_leftovers(kept, key, cfg)
+    if left: print(f"PROBLEM: {left} upload(s) could NOT be confirmed deleted at the provider. Run this command again later, or delete them by hand in the provider's account pages (Files); their ids are in {kept / 'undeleted_uploads.json'}.")
     return 0 if r["answer"] else 1
 
 

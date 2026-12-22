@@ -29,8 +29,7 @@ def main():
     ap.add_argument("--out"); ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
     s = night.load_settings(a.settings); cfg = ask.config(s); key = os.environ.get(cfg["key_env"], "").strip(); cap = ask.spend_limit(s)
-    second = s.get("second_look", True)          # on unless the settings say false
-    if not isinstance(second, bool): sys.exit('second_look in settings.json must be true or false, without quote marks. Nothing was started.')
+    second = ask.second_look_setting(s)          # on unless the settings say false
     if a.check:
         print("settings read"); print(f"provider: {cfg['provider']}, model: {cfg['model']}"); print(f"videos and the key go to: {cfg['api']} and nowhere else")
         print("key: " + ("set in this terminal" if key else f"NOT set (see README.md, Set it up, step 3; the variable is {cfg['key_env']})"))
@@ -43,19 +42,25 @@ def main():
 
     def read_window(t0, pics):
         (n.dir / "requests").mkdir(exist_ok=True); (n.dir / "videos").mkdir(exist_ok=True)
-        left = ask.retry_leftovers(n.dir, key, cfg, n.problem)
+        left = ask.retry_leftovers(n.root, key, cfg, n.problem)          # one list for every night, so an upload left by an earlier night is tried again
         stem = f"{t0:%Y-%m-%d_%H-%M-%S}"; vid = n.dir / "videos" / f"{stem}.mp4"
         if not ask.room(n.dir, cap)[0]: r = {"limit": True, "problem": "spending limit reached; not sent"}      # before the video is even made
         else:
             info = pictures.make_video(pics, vid)
             if info["frames"] != 60: return None, f"{info['frames']} frames in the video, not 60; not sent"
-            r = ask.send_window(vid, t0.strftime(night.F), key, cfg, n.dir, cap, stem, s.get("timezone_words", "local time"), second, n.problem)
-        if r.get("limit"):
+            r = ask.send_window(vid, t0.strftime(night.F), key, cfg, n.dir, cap, stem, s.get("timezone_words", "local time"), second, n.problem, leftovers=n.root)
+        return after(r, left)
+
+    def after(r, left):
+        """What one window's result means for the owner. An upload that was not deleted, on any try of this window or
+        left over from before, comes first: it is reported even when the spending limit stops the reading."""
+        if r.get("undeleted") or r.get("deleted") is False or r.get("gone_after_delete") is False or left:
+            n.say("undeleted", f"{s.get('horse', 'Your horse')}: an upload was not deleted", f"A video sent to the provider could not be confirmed deleted there. The watch tries again before every window, on later nights too. If it is still there tomorrow, delete it by hand in the provider's account pages (Files); its id is in undeleted_uploads.json in the folder {n.root.name} beside the settings.", send=not a.video)
+        if r.get("limit") or r.get("limit_after"):
             n.say("limit", f"{s.get('horse', 'Your horse')}: spending limit reached", f"{ask.spent(n.dir):.2f} of the limit of {cap:.2f} US dollars for this night are counted as spent, and one more request could pass it. The video model is not asked again tonight. The horse is not being watched.", send=not a.video)
-            return None, r["problem"]
-        if r["deleted"] is False or r["gone_after_delete"] is False or left:
-            n.say("undeleted", f"{s.get('horse', 'Your horse')}: an upload was not deleted", "A video sent to the provider could not be confirmed deleted there. The watch keeps trying. If you get no word that it is gone, delete it by hand in the provider's account pages (Files); its id is in undeleted_uploads.json in tonight's folder.", send=not a.video)
-        note = f"cost {r['cost_usd']}, {r['seconds']} s, deleted at the provider: {bool(r['deleted'] and r['gone_after_delete'])}" + (f"; second look {r['second']}" if r.get("second") else "") + (f"; {r['problem']}" if r["problem"] else "")
+        if r.get("limit"): return None, r["problem"]
+        cost = (r.get("cost_usd") or 0) + (r.get("second_cost_usd") or 0)
+        note = f"cost {round(cost, 4) if r.get('cost_usd') is not None else None}, {r['seconds']} s, every upload deleted at the provider: {bool(r['deleted'] and r['gone_after_delete'] and not r.get('undeleted'))}" + (f"; second look {r['second']}" if r.get("second") else "") + (f"; {r['problem']}" if r["problem"] else "")
         return r["answer"], note
 
     n = night.Night(s, read_window, "video model " + cfg["model"], a.out or (night.trial_folder(s) if a.video else None))

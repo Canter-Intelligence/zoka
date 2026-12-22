@@ -13,7 +13,8 @@ each of them (copy settings.example.json).
   python3 night.py --selftest        checks that a broken settings file is reported with the right line, how a watch
                                      started in the middle of its hours counts its windows, that a message which
                                      cannot be sent is kept and tried again, and that an answer which says nothing
-                                     never counts as a window read
+                                     never counts as a window read, and that a page folder, a log or an answer file
+                                     that cannot be written never stops the watch
 """
 import datetime as dt, json, re, shutil, signal, sys, time
 from pathlib import Path
@@ -177,12 +178,28 @@ class Night:
         self.began = None; self.before = set()        # when the watch first ran for this night, and the windows before that
         self.pending = None; self.told = set(); self.morning_done = False; self.last_note = ""
         self.clock = dt.datetime.now; self.launched = None
+        self.log_lost = False; self.write_trouble = ""    # a log or a file of the watch's own that could not be written
 
     # ---- problems are said out loud, once each, and logged
     def problem(self, text):
         if text in self.told: return
         self.told.add(text); print("PROBLEM: " + text, flush=True)
         if self.dir is not None: self.log(type="problem", text=text)
+
+    def keep(self, what, write):
+        """One write of the watch's own files. A write that fails (a full disk, a folder that cannot be written) is said
+        out loud and never stops what comes after it: reading, alerts and messages go on from what is held in memory."""
+        try: write(); return True
+        except OSError as e:
+            self.write_trouble = f"{what} could not be written ({type(e).__name__}: {e.strerror or e})"
+            self.problem(self.write_trouble + ". The watch goes on. Is the disk full?"); return False
+
+    def guarded(self, what, do, *a):
+        """One part of a pass of the watch. A part that fails is said out loud and the other parts still run."""
+        try: return do(*a)
+        except Exception as e:
+            self.problem(f"{what} failed ({type(e).__name__}: {pictures.redact(e, camera_url(self.s))}). The rest of the watch goes on, and this is tried again on the next pass.")
+            if isinstance(e, OSError): self.write_trouble = f"{what} failed ({type(e).__name__}: {e.strerror or type(e).__name__})"
 
     # ---- one night's folder and what was already done in it
     def open(self, start, end=None):
@@ -201,13 +218,19 @@ class Night:
     def first_start(self, now):
         """When the watch first ran for this night. Kept in the night's folder, so stopping and starting again later does not move it."""
         f = self.dir / "watch_started.txt"
-        if not f.exists(): f.write_text((self.start if self.recs else now).strftime(F) + "\n")       # answers already there and no note: the watch ran before, so nothing is called "before the watch started"
+        first = self.start if self.recs else now                      # answers already there and no note: the watch ran before, so nothing is called "before the watch started"
+        if not f.exists() and not self.keep("the note of when the watch started", lambda: f.write_text(first.strftime(F) + "\n")): self.began = first; return first
         try: self.began = dt.datetime.strptime(f.read_text().strip(), F)
-        except ValueError: self.began = self.start; self.problem("watch_started.txt could not be read; the whole night is counted")
+        except (ValueError, OSError): self.began = self.start; self.problem("watch_started.txt could not be read; the whole night is counted")
         return self.began
 
     def log(self, night=None, **kw):
-        with open(self.root / (night or self.dir.name) / "log.jsonl", "a") as f: f.write(json.dumps({"time": dt.datetime.now().strftime(F), **kw}) + "\n")
+        """One line in the night's log. A log that cannot be written must never stop the watch: it is said once, and what
+        the watch does is still printed."""
+        try:
+            with open(self.root / (night or self.dir.name) / "log.jsonl", "a") as f: f.write(json.dumps({"time": dt.datetime.now().strftime(F), **kw}) + "\n")
+        except OSError as e:
+            if not self.log_lost: self.log_lost = True; self.write_trouble = f"the log could not be written ({type(e).__name__}: {e.strerror or e})"; print("PROBLEM: " + self.write_trouble + ". The watch goes on; what it does is only printed until this is fixed. Is the disk full?", flush=True)
 
     # ---- messages: sent, or kept and tried again. Never marked sent unless they went through.
     def _waiting(self, key): return any(p["key"] == key and p["night"] == self.dir.name for p in self.pending or [])
@@ -215,7 +238,7 @@ class Night:
     def _mark_sent(self, night, key):
         if night == self.dir.name: self.sent.add(key); keys = self.sent
         else: keys = set(read_json(self.root / night / "sent.json", [], self.problem)) | {key}
-        write_json(self.root / night / "sent.json", sorted(keys))
+        self.keep("the list of messages sent", lambda: write_json(self.root / night / "sent.json", sorted(keys)))
 
     def say(self, key, title, message, urgent=True, send=True):
         if key in self.sent or self._waiting(key): return
@@ -227,8 +250,8 @@ class Night:
             now = self.clock()
             print(f"MESSAGE NOT DELIVERED ({how}); it is kept and will be tried again: {title}", flush=True)
             self.pending.append({"night": self.dir.name, "key": key, "title": title, "message": message, "urgent": urgent, "first": now.strftime(F), "tries": 1,
-                                 "next": (now + dt.timedelta(seconds=RETRY_S[0])).strftime(F)})
-            write_json(self.root / "undelivered.json", self.pending)
+                                 "next": (now + dt.timedelta(seconds=RETRY_S[0])).strftime(F), "topic": (self.s.get("ntfy_topic") or "").strip()})
+            self.keep("the list of messages still to send", lambda: write_json(self.root / "undelivered.json", self.pending))
             self.log(type="message_failed", key=key, title=title, message=message, result=how); return
         self._mark_sent(self.dir.name, key); self.log(type="message", key=key, title=title, message=message, result=how)
 
@@ -244,14 +267,16 @@ class Night:
                 print(f"MESSAGE NEVER DELIVERED in {GIVE_UP_H} hours, given up: {p['title']}: {p['message']}", flush=True)
                 self.log(night=p["night"], type="message_given_up", key=p["key"], title=p["title"], tries=p["tries"]); continue
             text = p["message"] if late <= 300 else f"DELAYED: written at {P('first'):%H:%M on %b %-d}, it could not be sent until now. " + p["message"]
-            how = notify.send(self.s, p["title"], text, p["urgent"], tries=1, quiet=True); p["tries"] += 1
+            to = dict(self.s, ntfy_topic=p["topic"]) if p.get("topic") else self.s          # a kept message goes to the topic it was written for, also after the settings changed
+            how = notify.send(to, p["title"], text, p["urgent"], tries=1, quiet=True); p["tries"] += 1
+            if how == "printed": how = "failed: no topic is set, so it cannot reach a phone"          # never counted as delivered
             if how.startswith("failed"):
                 p["next"] = (now + dt.timedelta(seconds=RETRY_S[min(p["tries"] - 1, len(RETRY_S) - 1)])).strftime(F); keep.append(p)
                 print(f"MESSAGE STILL NOT DELIVERED (try {p['tries']}, {how}): {p['title']}", flush=True)
                 self.log(night=p["night"], type="message_failed", key=p["key"], title=p["title"], result=how, tries=p["tries"]); continue
             print(f"MESSAGE DELIVERED LATE (try {p['tries']}): {p['title']}: {text}", flush=True)
             self._mark_sent(p["night"], p["key"]); self.log(night=p["night"], type="message", key=p["key"], title=p["title"], message=text, result=how, tries=p["tries"])
-        if changed: self.pending = keep; write_json(self.root / "undelivered.json", keep)
+        if changed: self.pending = keep; self.keep("the list of messages still to send", lambda: write_json(self.root / "undelivered.json", keep))
 
     # ---- one window
     def window(self, t0, send=True):
@@ -274,22 +299,24 @@ class Night:
                 if n: note = f"{note}; {n} missing pictures were filled with the picture before"
         rec = {"start": t0.strftime(F), "reader": self.label, "answer": answer, "note": note}
         if unusable is not None: rec["unusable_answer"] = unusable
-        write_json(self.dir / "answers" / f"{t0:%Y-%m-%d_%H-%M-%S}.json", rec, indent=1)
+        self.keep(f"the answer for the window of {t0:%H:%M}", lambda: write_json(self.dir / "answers" / f"{t0:%Y-%m-%d_%H-%M-%S}.json", rec, indent=1))
         self.recs.append((t0, answer)); self.recs.sort(key=lambda r: r[0])
         self.log(type="window", start=t0.strftime(F), read=answer is not None, note=note)
         if answer is not None: self.last_read = t0 + dt.timedelta(seconds=pictures.WINDOW_S); self.down_said = False
         else: self.last_note = note; print(f"window {t0:%H:%M} NOT read: {note}", flush=True)
         try: found = rules.alerts(self.recs, self.start)
-        except Exception as e: found = []; self.problem(f"the alert rules failed on tonight's answers ({type(e).__name__}: {e}). No alert can be worked out until this is fixed.")
+        except Exception as e:
+            found = []; self.problem(f"the alert rules failed on tonight's answers ({type(e).__name__}: {e}). No alert can be worked out until this is fixed.")
+            self.say("rules", f"{rules.HORSE}: the alert rules failed", "The watch is reading, but its alert rules failed on tonight's answers, so no alert can be worked out. The horse is not being watched for alerts. Look at the watch's log.", send=send)
         for a in found:
-            self.say(a["key"], a["title"], a["message"] + " Go and look.", send=send)
+            self.say(a["key"], a["title"], a["message"] + ("" if "Go and look" in a["message"] else " Go and look."), send=send)
 
     def morning(self, send=True):
         sm = rules.summary(self.recs); sm.update({"night": f"{self.start:%Y-%m-%d}", "reader": self.label, "windows_read": sum(1 for _, a in self.recs if a is not None),
                                                   "windows": len(self.recs), "messages": self.messages})
         late = self.began is not None and self.began > self.start + dt.timedelta(seconds=pictures.WINDOW_S)
         if late: sm["watch_started"] = self.began.strftime(F)
-        write_json(self.dir / "morning.json", sm, indent=1)
+        self.keep("the morning summary file", lambda: write_json(self.dir / "morning.json", sm, indent=1))
         horse = rules.HORSE
         if sm["lie_downs"]:
             parts = [f"down {x['down'][11:16]} " + (f"to {x['up_or_last_seen'][11:16]}" if x["get_up_seen"] else f"and last seen down {x['up_or_last_seen'][11:16]}") + f" ({round(x['minutes'])} min)" for x in sm["lie_downs"]]
@@ -319,12 +346,14 @@ class Night:
         segs, _, _ = rules.timeline(self.recs) if self.recs else ([], [], [])
         last = next((s for s in reversed(segs) if s[2] != "unknown"), None)
         watching = self.dir is not None and self.end is not None and self.start <= now < self.end
+        since = max(self.start, self.launched or self.start) if watching else None          # since when the watch has been reading tonight; the page warns when nothing was read long after that
         # Times are also given as seconds since 1970, which mean the same on a phone in another time zone.
         write_json(dst / "status" / f"{hid}.json", {"picture_time": pictures.time_of(newest).strftime(F), "picture_epoch": int(pictures.time_of(newest).timestamp()),
                                                     "posture": last[2] if last else "not read yet", "read_up_to": last[1].strftime(F) if last else None,
                                                     "read_up_to_epoch": int(last[1].timestamp()) if last else None, "watching": watching,
                                                     "night_start": self.s.get("night_start", "20:00"), "night_end": self.s.get("night_end", "07:00"),
-                                                    "stand_in": self.stand_in, "written_epoch": int(now.timestamp()), "reader": self.label})
+                                                    "stand_in": self.stand_in, "written_epoch": int(now.timestamp()), "reader": self.label,
+                                                    "watching_since": since.strftime(F) if since else None, "watching_since_epoch": int(since.timestamp()) if since else None})
 
     # ---- live, from a camera
     def read_due(self, upto):
@@ -342,7 +371,7 @@ class Night:
 
     def tick(self, now=None):
         """One pass of the live watch at clock time `now`: open the right night, read the windows that are due, warn when
-        nothing could be read for too long, send the morning message, and try undelivered messages again."""
+        nothing could be read for too long, and send the morning message. (Undelivered messages are tried again by step().)"""
         now = now or self.clock()
         if self.launched is None: self.launched = now
         start, end = night_of(now - dt.timedelta(seconds=90), self.s)       # 90 seconds of grace, so the last window of a night is still read
@@ -350,7 +379,7 @@ class Night:
             if self.dir is not None: self.close_night()
             self.open(start, end); self.first_start(now)
         if start <= now:
-            self.read_due(min(now, end + dt.timedelta(seconds=15)))
+            self.guarded("reading the windows that are due", self.read_due, min(now, end + dt.timedelta(seconds=15)))
             now = self.clock()                                         # reading can take minutes: look at the clock again
             ref = max(self.last_read or start, self.launched)          # a watch started in the middle of the night counts from when it started
             if not self.down_said and now < end and (now - ref).total_seconds() > QUIET_S + pictures.WINDOW_S:
@@ -358,7 +387,19 @@ class Night:
                 self.say(f"down@{now:%Y%m%d_%H%M}", f"{rules.HORSE}: the watch is down", f"Nothing could be read since {ref:%H:%M}." + (f" The last reason: {self.last_note}." if self.last_note else "")
                          + " The camera, this computer or the connection may be down. The horse is not being watched.")
             if now >= end + dt.timedelta(seconds=30) and not self.morning_done: self.close_night()                # the windows still due first, then the morning message
-        self.retry(now)
+
+    def step(self, now=None):
+        """One pass of the live watch. The watch itself comes first: the windows that are due, the alerts, the warning
+        that nothing could be read. Then the messages still to send, the tidying up and the horse page, each on its
+        own: one that fails (a page folder that cannot be written, a full disk) is said out loud and never keeps the
+        others from running."""
+        now = now or self.clock()
+        self.guarded("reading the night", self.tick, now)
+        self.guarded("sending the messages that are still waiting", self.retry, self.clock())
+        self.guarded("tidying up old pictures", self.housekeeping, self.clock())
+        self.guarded("writing the horse page", lambda: self.page(max(self.pics.glob("p_*.jpg"), default=None, key=lambda p: p.name)))
+        if self.write_trouble and self.dir is not None:               # loud: on the phone too, once a night
+            self.say(f"files@{self.start:%Y%m%d}", f"{rules.HORSE}: the watch cannot write its files", f"On the watching computer, {self.write_trouble}. Its disk may be full, or a folder cannot be written. The watch goes on reading and sending messages, but the picture page or the night's record may be out of date. Go and look at the computer.")
 
     def housekeeping(self, now):
         """Old pictures and old window videos are deleted, and a nearly full disk is said out loud."""
@@ -386,18 +427,15 @@ class Night:
                 try:
                     if cam is None or cam.poll() is not None:
                         if cam is not None and time.time() >= cam_wait:
-                            print("the camera stream ended: " + pictures.redact((cam.stderr.read() or b"").decode(errors="replace")[-200:].strip(), url), flush=True); cam = None; cam_wait = time.time() + 30
+                            print("the camera stream ended: " + pictures.redact((cam.stderr.read() or b"").decode(errors="replace"), url)[-200:].strip(), flush=True); cam = None; cam_wait = time.time() + 30          # the address is taken out BEFORE the text is cut short
                         if cam is None and time.time() >= cam_wait: cam = pictures.start_camera(url, self.pics); cam_since = time.time()
                     newest = max(self.pics.glob("p_*.jpg"), default=None, key=lambda p: p.name)
                     if cam is not None and cam.poll() is None and time.time() - cam_since > STALE_S and (newest is None or (now - pictures.time_of(newest)).total_seconds() > STALE_S):
                         print(f"no new picture for {STALE_S} seconds: starting the camera reader again", flush=True); cam.kill(); cam.wait(); cam = None; cam_wait = time.time() + 10
-                    self.page(newest, now)                             # first, so the page stays current while a window is being read
-                    self.tick(now)
-                    newest = max(self.pics.glob("p_*.jpg"), default=None, key=lambda p: p.name); self.page(newest)
-                    self.housekeeping(self.clock())
                 except KeyboardInterrupt: raise
-                except Exception as e:                                 # a full disk or a file that cannot be written must not end the watch without a word
-                    self.problem(f"one pass of the watch failed ({type(e).__name__}: {pictures.redact(e, url)}). The watch goes on and tries again in 20 seconds.")
+                except Exception as e:                                 # the camera reader could not be looked after: said out loud, and the watch still runs on the pictures there are
+                    self.problem(f"looking after the camera reader failed ({type(e).__name__}: {pictures.redact(e, url)}). The watch goes on and tries again in 20 seconds.")
+                self.step(now)                                         # every part of it is guarded on its own; see step()
                 time.sleep(20)
         except KeyboardInterrupt:
             print("stopped", flush=True)
@@ -491,7 +529,7 @@ def selftest():
         def do_POST(self):
             body = self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode()
             if got["fail"]: self.send_response(503); self.end_headers(); return
-            got["posts"].append((self.headers.get("Title"), body)); self.send_response(200); self.end_headers()
+            got["posts"].append((self.headers.get("Title"), body)); got.setdefault("paths", []).append(self.path); self.send_response(200); self.end_headers()
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Ntfy); threading.Thread(target=srv.serve_forever, daemon=True).start()
     def check3(what, hit, show=""):
         nonlocal ok
@@ -580,6 +618,28 @@ def selftest():
             check3("a recorded video in place of the camera: kept in a folder of its own, apart from the real watch", t.root.name == "run-recorded-video" and Night(dict(base, camera_address="rtsp://192.0.2.20/s"), lying, "x").root.name == "run")
             check3("its messages and its line on the horse page are marked as a test", got["posts"][0][0].startswith("TEST ") and got["posts"][0][1].startswith("TEST with a recorded video") and st["stand_in"] is True, (got["posts"], st))
             check3("the horse page is told whether the watch is reading now, and times in a form that is the same in every time zone", st["watching"] is True and st["picture_epoch"] == int(D("20:09:50").timestamp()) and st["written_epoch"] == int(D("20:15:00").timestamp()), st)
+            # ---- the second outside review (Dec 21 2026). Each one failed before its fix.
+            (Path(d) / "notafolder").write_text("a file where the page folder should be")
+            pw = Night(dict(base, data_folder="pagefail", horse_page_folder="notafolder"), lying, "stand in"); pw.pics.mkdir(parents=True); pw.clock = lambda: D("20:10:20"); fill(pw, "20:00:00", "20:10:00"); got["posts"].clear(); said = io.StringIO()
+            with contextlib.redirect_stdout(said): pw.step(); pw.step()
+            check3("a horse page folder that cannot be written does not stop the watch: the window that is due is still read", pw.recs == [(D("20:00:00"), {"start_posture": "standing", "end_posture": "standing", "events": []})], pw.recs)
+            check3("and it is said out loud: printed, and once on the phone", "writing the horse page failed" in said.getvalue() and [x[0] for x in got["posts"]] == ["Thimble: the watch cannot write its files"], (said.getvalue(), got["posts"]))
+            lg = Night(dict(base, data_folder="logfail", ntfy_topic=""), lying, "stand in"); lg.pics.mkdir(parents=True); lg.open(D("20:00:00"), D("21:00:00")); (lg.dir / "log.jsonl").mkdir(); fill(lg, "20:00:00", "20:10:00"); said = io.StringIO()
+            with contextlib.redirect_stdout(said): lg.problem("something went wrong"); lg.window(D("20:00:00"), send=False)
+            check3("a log that cannot be written does not stop the watch or the report of a problem; it is said once", len(lg.recs) == 1 and said.getvalue().count("the log could not be written") == 1 and "something went wrong" in said.getvalue(), said.getvalue())
+            aw = Night(dict(base, data_folder="ansfail", ntfy_topic=""), lying, "stand in"); aw.pics.mkdir(parents=True); aw.open(D("20:00:00"), D("21:00:00")); fill(aw, "20:00:00", "20:10:00"); (aw.dir / "answers").rmdir(); (aw.dir / "answers").write_text("x")
+            with contextlib.redirect_stdout(io.StringIO()): aw.window(D("20:00:00"), send=False)
+            check3("an answer file that cannot be written (a full disk): the reading is still used for tonight's alerts, and the failure is kept for the phone", len(aw.recs) == 1 and aw.recs[0][1] is not None and "could not be written" in aw.write_trouble, aw.write_trouble)
+            sev = {"start_posture": "standing", "end_posture": "lying_sternal", "events": [{"kind": k, "time": t} for k, t in (("lie_down", "20:01:00"), ("get_up", "20:02:00"), ("lie_down", "20:03:00"), ("get_up", "20:04:00"), ("lie_down", "20:05:00"))]}
+            sv = Night(dict(base, data_folder="severe", ntfy_topic=""), lambda t0, pics: (sev, "stand in"), "stand in"); sv.pics.mkdir(parents=True); sv.open(D("20:00:00"), D("21:00:00")); fill(sv, "20:00:00", "20:10:00")
+            with contextlib.redirect_stdout(io.StringIO()): sv.window(D("20:00:00"), send=False)
+            check3("the third lie down within 15 minutes sends one message, and it says to go and look once", [m["key"][:6] for m in sv.messages] == ["cycles", "severe"] and sv.messages[1]["message"].count("Go and look") == 1 and sv.messages[0]["message"].endswith(" Go and look."), sv.messages)
+            got["fail"] = True; tp = Night(dict(base, data_folder="topic"), lying, "stand in"); tp.clock = lambda: D("20:15:00"); tp.open(D("20:00:00"), D("21:00:00"))
+            with contextlib.redirect_stdout(io.StringIO()): tp.say("a1", "Thimble flat", "Flat."); tp.s["ntfy_topic"] = ""; tp.retry(D("20:17:00"))
+            check3("a kept message is never counted as delivered because the topic was taken out of the settings meanwhile", len(tp.pending) == 1 and "a1" not in tp.sent, tp.pending)
+            got["fail"] = False; got["posts"].clear(); got["paths"] = []; tp.s["ntfy_topic"] = "another-made-up-topic"
+            with contextlib.redirect_stdout(io.StringIO()): tp.retry(D("20:30:00"))
+            check3("it goes to the topic it was written for, also after the topic in the settings was changed", got["paths"] == ["/made-up-topic"] and not tp.pending, got["paths"])
             a1 = Night(dict(base, data_folder="aft", night_start="13:00", night_end="17:00"), lying, "x"); a1.open(D("13:00:00")); a2 = Night(dict(base, data_folder="aft"), lying, "x"); a2.open(D("20:00:00"))
             check3("an afternoon trial and the real night of the same date do not share a folder (or a morning message already marked sent)", a1.dir != a2.dir)
     finally:
