@@ -1,6 +1,6 @@
 # zoka-local: the night watch on your own computer
 
-Everything here runs on a computer in your barn or house. No account with anyone, and no picture leaves your
+Everything here runs on a computer in your barn or house. No account with anyone, and no picture or video leaves your
 property. If you set up phone alerts, the short text of an alert goes through a notification service; nothing else.
 
 **Read this first.** The local model still falls short on real overnight video and is being improved. This folder is
@@ -85,4 +85,4 @@ whatever its class, so the finder must be one that finds horses only. We have no
 - It does not hide the camera password from other people who use the same computer: while the watch runs, the camera
   address with its password can be seen in the computer's list of running programs.
 
-It is an evolving monitoring tool. Like any monitoring tool, it is no substitute for barn checks or a veterinarian.
+It is an evolving monitoring tool. Like any monitoring tool, it is no substitute for regular welfare checks by people who know the horse, or for the insight and experience of a qualified veterinarian.

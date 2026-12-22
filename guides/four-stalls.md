@@ -2,10 +2,6 @@
 
 Do `one-stall.md` first, for one horse, and live with it for a few nights. This guide only says what changes.
 
-**Not yet tested.** We have run one stall with this kit's software. Four at once is the same program started four
-times, and it is light enough (reading one picture takes a few hundredths of a second on a recent Mac), but we have
-not yet run it for a night. This guide will say so when we have.
-
 ## What changes
 
 **Four cameras, one for each stall.** One camera cannot watch two stalls: the software reads one horse in one

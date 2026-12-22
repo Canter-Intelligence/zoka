@@ -51,7 +51,7 @@
 
 <p>Colic is one of the leading causes of death in horses, and catching it often still comes down to luck: someone happening to glance at the right stall at the right moment and recognizing that something is off. Zoka is an open source posture model from Canter Intelligence built to change that. By watching a horse at night and whenever the owner cannot be there in person, the toolkit around it is built to learn what normal looks like for that individual animal, with the potential to flag early shifts in behavior before they become an emergency.</p>
 
-<p>The project is named for Zoe and Beka, who caught a colic episode in my horse, Roman Candle, in time to get the vet out and get him to the veterinary teaching hospital at Oregon State University. Without them, he almost certainly would have died. That day made one thing clear: catching the earliest signs is everything. Zoka is designed to be a tireless extra set of eyes on the stall, never replacing barn staff or a final night check, just adding a quiet layer of protection that can catch what a passing owner, rider, or barn hand might miss.</p>
+<p>The project is named for Zoe and Beka, who caught a colic episode in my horse, Roman, in time to get the vet out and get him to the veterinary teaching hospital at Oregon State University. Without them, he almost certainly would have died. That day made one thing clear: catching the earliest signs is everything. Zoka is designed to be a tireless extra set of eyes on the stall, never replacing barn staff or a final night check, just adding a quiet layer of protection that can catch what a passing owner, rider, or barn hand might miss.</p>
 
 <p>A standard barn camera only gives you a live picture. I wanted a system that actually understands what it is looking at, turning hours of video into clear, actionable context: when a horse lay down, whether they stayed down long enough for real deep sleep, when they got back up, and how the night compared to their usual routine.</p>
 
@@ -66,7 +66,7 @@
 </p>
 
 <div class="status">
-<p><strong>Where the model stands today:</strong> The local Zoka model reads still frames well, but still falls short on real overnight video. (The still frame score: on an autumn test set of 185 research pictures, each already cut down to the horse, the model in the kit told standing from lying correctly on 180. That measures standing against lying on prepared pictures, not the three postures and not the kit on a whole stall picture.) Because it judges each picture on its own, the moments in between (lying down, getting up, or rolling) are hard for it to catch, and a horse standing at the back wall or a dog in the stall can be misread. We are still working to improve it. In the meantime, our own monitoring uses a commercial video model, which read our checked nights closely, though none of those nights held a sick horse (see <a href="#known">Known issues and things to watch</a> below for what to watch out for). Our goal remains a complete, end to end open source solution that never needs to leave the barn, and this project will return to it. Like any monitoring tool, it is no substitute for barn checks or a veterinarian.</p>
+<p><strong>Where the model stands today:</strong> The local Zoka model reads still frames well, but still falls short on real overnight video. (The still frame score: on an autumn test set of 185 research pictures, each already cut down to the horse, the model in the kit correctly identified standing or lying on 180. That measures standing against lying on prepared pictures, not the three postures and not the kit on a whole stall picture.) Because it judges each picture on its own, the moments in between (lying down, getting up, or rolling) are hard for it to catch, and a horse standing at the back wall or a dog in the stall can be misread. We are still working to improve it. In the meantime, we have shifted the active project to using a commercial video model, which read our checked nights closely, though none of those nights held a sick horse (see <a href="#known">Known issues and things to watch</a> below for what to watch out for). Our goal remains a complete, end to end open source solution where private footage never needs to leave the barn, the barn controls its own data and equipment, and the owner chooses what and when it watches. Like any monitoring tool, it is no substitute for regular welfare checks by people who know the horse, or for the insight and experience of a qualified veterinarian.</p>
 </div>
 
 <h2>How it works</h2>
@@ -168,7 +168,7 @@
 </ul>
 
 <h2>September to December: better pictures, same problem</h2>
-<p>On November 6, a new posture model went live that tells three postures apart: standing, resting on the chest, and lying flat. On a new autumn test set of 185 pictures from two October nights, each already cut down to the horse, it told standing from lying correctly on 184, against 139 for the model before it. (The posture model in the kit is the next version, trained on November 19 and live from November 21; it scored 180 of 185 on the same set.) The silent night watch passed 14 of 14 nights with no false warning (the one warning that fired was checked and true), and from November 12 it sent its warnings to me.</p>
+<p>On November 6, a new posture model went live that tells three postures apart: standing, resting on the chest, and lying flat. On a new autumn test set of 185 pictures from two October nights, each already cut down to the horse, it correctly identified standing or lying on 184, against 139 for the model before it. (The posture model in the kit is the next version, trained on November 19 and live from November 21; it scored 180 of 185 on the same set.) The silent night watch passed 14 of 14 nights with no false warning (the one warning that fired was checked and true), and from November 12 it sent its warnings to me.</p>
 <p>On real nights, however, the old problems remained. Five training runs to teach the horse finder to tell people from horses all fell short of the bar. On December 11, a frame by frame check of every logged lie down from one night found that all 9 were false: the horse had been standing at the wall each time. In the same days, the finder counted a stall cleaner as a horse in a stall whose horse had left. That day, we paused all new model work and wrote a new plan putting early colic warning first. Three days later, we tried a commercial video model for the first time.</p>
 <p>Better scores on single pictures did not fix whole nights, which is why the project changed course.</p>
 
@@ -300,7 +300,7 @@
 </ul>
 
 <h2>What an alert means</h2>
-<p>An alert means "go and look." Lying flat and rolling are normal, so neither triggers an alert by itself. The rules we are working toward (Draft 1.2 of our event definitions) measure each horse against its own normal and send an alert for:</p>
+<p>An alert means "go and look": it could be something of concern that needs your attention. Lying flat and rolling are normal, so neither triggers an alert by itself. The rules we are working toward (Draft 1.2 of our event definitions) measure each horse against its own normal and send an alert for:</p>
 <figure>
 <img src="img/chico-rolling.jpg" width="640" height="501" style="width:440px" loading="lazy" alt="Chico, a bay horse, rolling on his back in the bedding of his stall, seen from the camera above">
 <figcaption>Chico rolling in his stall in October, seen from the stall camera. An ordinary roll is normal and is not an alert.</figcaption>
@@ -368,7 +368,7 @@
 <li><strong>RTSP:</strong> A standard way for a network camera to hand its video to other software.</li>
 </ul>
 
-<p class="note"><em>Chico and Roman Candle are my horses. Like any monitoring tool, Zoka is an evolving project and no substitute for barn checks or a veterinarian.</em></p>
+<p class="note"><em>Chico (show name Crackerjack) and Roman (show name Roman Candle) are my horses. Zoka is an evolving monitoring tool. Like any monitoring tool, it is no substitute for regular welfare checks by people who know the horse, or for the insight and experience of a qualified veterinarian.</em></p>
 <p class="note"><em>The Canter Intelligence research project is hosted at Whip n Spur in Wilsonville, Oregon, owned by Rebekah and J.R. Swan. Many thanks to Beka, who puts the horses first above all else, and to her phenomenal staff, for their support of this project.</em></p>
 
 </main>

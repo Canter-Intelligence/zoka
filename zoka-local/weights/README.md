@@ -22,7 +22,7 @@ Ultralytics.
 | Output | Three numbers that add up to 1 |
 | Format | ONNX, opset 17. Runs with ONNX Runtime; the Ultralytics software is not needed to use it. |
 | Trained on | Pictures of horses in stalls at one barn, seen from above, day and night. The pictures are not part of this kit. |
-| Version | Trained on November 19 2026; live at our research site from November 21 2026 into December. On our autumn test set of 185 cut out pictures it told standing from lying correctly on 180 (the version before it, of November 6, on 184). |
+| Version | Trained on November 19 2026; live at our research site from November 21 2026 into December. On our autumn test set of 185 cut out pictures it correctly identified standing or lying on 180 (the version before it, of November 6, on 184). |
 | SHA-256 of `zoka_posture.onnx` | `4ba823056436a27663b7a857add23655995ec319379b86786e8702b6338301d3` |
 | SHA-256 of `zoka_posture_checkpoint.pt` | `18012b61fcf294527c679847a98e7fc00749be50687c1152c2ec13cbf027f36e` |
 

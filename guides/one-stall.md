@@ -4,8 +4,7 @@ This guide is for a horse owner, not an engineer. It takes you from nothing to a
 picture of your horse every 10 seconds, shows you a current picture on your phone with one tap at any hour, and
 reads the hours you choose (the night, to begin with) and writes a morning summary of what it read.
 
-**Be clear about what you are getting.** This is an evolving monitoring tool. Like any monitoring tool, it is no
-substitute for barn checks or a veterinarian. The free local model still falls short on real overnight video and is being improved. On our test
+**Be clear about what you are getting.** This is an evolving monitoring tool. Like any monitoring tool, it is no substitute for regular welfare checks by people who know the horse, or for the insight and experience of a qualified veterinarian. The free local model still falls short on real overnight video and is being improved. On our test
 night it missed the start and the end of one of the horse's two lie downs, read lie downs and get ups that did not
 happen, and would have sent three alerts when nothing was wrong; over all three test nights, 15 (the numbers are in `../zoka-local/README.md`). It
 never reports a roll, and it does not know what is usual for your horse. Until that is better, treat the local path
@@ -215,7 +214,7 @@ page to yourself, do one of these:
 - Add `--address 127.0.0.1` to the end of the line. The page then answers only on the barn computer itself.
 - Leave the second window out. The watch and the phone messages work without the page.
 
-The same goes for the camera: this kit sends no picture anywhere, but many cameras can send pictures to their
+The same goes for the camera: this kit sends no picture or video anywhere, but many cameras can send pictures to their
 maker's own app or cloud service. This kit can neither see nor stop that. If you do not want it, turn it off in the
 camera's own settings.
 
@@ -316,7 +315,7 @@ Three things to know about messages:
 | The watch cannot write its files | The disk is full, or a folder cannot be written. The watch goes on, but the picture page or the night's record may be out of date |
 | The watch is down | Nothing could be read for about 40 minutes: no pictures, a camera frozen on one picture, or pictures the model could not read |
 
-An alert means "go and look", nothing more. With the local model as it is today, expect false alerts, mostly "down,
+An alert means "go and look": it could be something of concern that needs your attention. With the local model as it is today, expect false alerts, mostly "down,
 up and down again". Only the text of a message goes through the ntfy service; no picture does.
 
 ## 10. The optional upgrade
