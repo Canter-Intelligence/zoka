@@ -56,8 +56,8 @@ Use a computer you already have if you can. Nothing here needs a graphics card.
 
 ## 2. Get the kit and install the free software (once)
 
-**Get the kit.** [TO BE FILLED IN WHEN THE REPOSITORY EXISTS: the address of the GitHub page.] On that page press
-the green **Code** button, choose **Download ZIP**, and unzip the file. Move the unzipped folder into your home folder (the one with your name). Do not keep it in Desktop, Documents or
+**Get the kit.** Open [https://github.com/Canter-Intelligence/zoka](https://github.com/Canter-Intelligence/zoka). On that page press
+the green **Code** button, choose **Download ZIP**, and unzip the file. You get a folder called `zoka-main`. Move that folder into your home folder (the one with your name). Do not keep it in Desktop, Documents or
 Downloads: step 8 does not work from there.
 
 **Open a terminal in that folder.** On a Mac, open the Terminal app. Type `cd` and a space, drag the kit's folder
