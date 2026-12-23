@@ -21,7 +21,7 @@ NAME = re.compile(r"p_(\d{8})_(\d{6})\.jpg$")
 
 def ffmpeg():
     f = shutil.which("ffmpeg")
-    if not f: sys.exit("ffmpeg is not installed (see the guide, step 2)")
+    if not f: sys.exit("ffmpeg is not installed (see the guide, step 4)")
     return f
 
 

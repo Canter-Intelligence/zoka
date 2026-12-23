@@ -6,7 +6,7 @@
   "camera_user": "",
   "camera_password": "",
 
-  "night_start": "20:00",
+  "night_start": "07:00",
   "night_end": "07:00",
 
   "posture_model": "weights/zoka_posture.onnx",

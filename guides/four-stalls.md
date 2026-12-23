@@ -41,7 +41,7 @@ that it left the other off.
 ```
 
 On a Mac, type `caffeinate -i` and a space in front of each line, so the computer does not go to sleep. If you set
-up step 8 of the one stall guide (starting by itself), turn it off first with `.venv/bin/python shared/autostart.py
+up step 9 of the one stall guide (starting by itself), turn it off first with `.venv/bin/python shared/autostart.py
 off`: it starts one watch from `zoka-local/settings.json`, which would run beside these four. Then move
 `zoka-local/settings.json` out of that folder or delete it, or its horse shows on the picture page as a fifth card.
 

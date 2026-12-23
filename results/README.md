@@ -147,7 +147,7 @@ python3 video-model/ask.py --selftest
 python3 benchmark/score.py chico_2026-12-17        # and chico_2026-12-18, chico_2026-12-19
 ```
 
-`rules.py`, `night.py`, `autostart.py`, `serve.py` and `score.py` need only Python. `pictures.py`, `reader.py` and the last two checks of `ask.py` need the packages and ffmpeg of step 2 of the guide, so run those as `.venv/bin/python zoka-local/reader.py --selftest` and so on. The self tests cover the rules and safeguards they name. They do not cover a real camera, a real phone, a paid request to the provider, or the two `watch.py` programs as a whole.
+`rules.py`, `night.py`, `autostart.py`, `serve.py` and `score.py` need only Python. `pictures.py`, `reader.py` and the last two checks of `ask.py` need the packages and ffmpeg of step 4 of the guide, so run those as `.venv/bin/python zoka-local/reader.py --selftest` and so on. The self tests cover the rules and safeguards they name. They do not cover a real camera, a real phone, a paid request to the provider, or the two `watch.py` programs as a whole.
 
 ## Known limitations
 

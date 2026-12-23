@@ -78,12 +78,12 @@ Four safeguards are built in, the first two from mistakes we saw:
 
 ## Set it up
 
-Do steps 1 to 6 of `../guides/one-stall.md` first; the camera and the settings are the same.
+Do steps 1 to 5 of `../guides/one-stall.md` first; the camera and the settings are the same.
 
 1. Open an account with the provider (OpenAI), add a payment method, and make an API key. Set a spending limit in the provider's own account pages as well, and read what it does: by the provider's own help page, a spend limit or alert there only sends a notice and requests go on, unless you also turn on **Enforce a hard limit**; and even then spending can pass the limit slightly. Paying in advance with automatic top up turned off is the other way to put a ceiling on it.
 2. `cp video-model/settings.example.json video-model/settings.json` and fill in the same camera lines as in the guide. `timezone_words` is told to the model with the start time, for example `US Pacific time`. Leave the `provider` and `model` lines as they are unless you mean to use another model (see "Another video model" below).
-3. Put your `ntfy_topic` in this settings file too (step 9 of the guide); with the line left empty, alerts are only printed in the window. The watch reads the settings when it starts, so do this before you start it in step 6.
-4. Run one watch on a camera, not both. If the local watch starts by itself (step 8 of the guide), turn that off first with `.venv/bin/python shared/autostart.py off`. That also stops the picture page; if you want the page, start it by hand in a window of its own, as in step 7 of the guide.
+3. Put your `ntfy_topic` in this settings file too (step 10 of the guide); with the line left empty, alerts are only printed in the window. The watch reads the settings when it starts, so do this before you start it in step 6.
+4. Run one watch on a camera, not both. If the local watch starts by itself (step 9 of the guide), turn that off first with `.venv/bin/python shared/autostart.py off`. That also stops the picture page; if you want the page, start it by hand in a window of its own, as in step 7 of the guide.
 5. In the terminal window you will run it from, type `read -s OPENAI_API_KEY; export OPENAI_API_KEY` and press Return, then paste your key and press Return again. Nothing is shown while you paste. Done this way the key is in that window only and is not kept in the terminal's history. (If you type `export OPENAI_API_KEY=` followed by the key instead, the terminal keeps that line, key included, in its history file.) The key is never written to a file by this kit and never printed. Do not put it in `settings.json`.
 6. `.venv/bin/python video-model/watch.py --check` (it prints the provider, the model and the address your videos and key will go to), then `.venv/bin/python video-model/watch.py`. On a Mac, type `caffeinate -i` and a space in front of that line, so the computer does not go to sleep.
 

@@ -32,7 +32,14 @@ messages it would have sent and the morning summary. It takes a few seconds. Its
 `zoka-local/run-trial/`, which you can delete.
 
 To run the live watch and the picture page without a camera, put the path of a video file on the `camera_address`
-line of `settings.json`; the guide's step 4 has the details.
+line of `settings.json`; the section "No camera yet?" near the end of the guide has the details. Such a trial is
+read at any time of day, whatever hours are set.
+
+The watch reads all day, every day, unless you set hours. That is what the same time on the `night_start` and
+`night_end` lines of `settings.json` means (the example file has `07:00` on both): a new day begins at that time, and
+the summary of the last 24 hours is written then. If the horse leaves the stall during the day, set the hours to when
+it is in; the guide's step 5 says how. `.venv/bin/python zoka-local/watch.py --test-message` sends one test message
+to your phone.
 
 ## How well it works today
 

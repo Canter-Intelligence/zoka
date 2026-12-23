@@ -1,5 +1,5 @@
 # Needs Python 3.10 to 3.14; the guide installs 3.13. If pip answers "No matching distribution found for onnxruntime",
-# the Python is too new: make the environment with python3.13 as in step 2 of guides/one-stall.md.
+# the Python is too new: make the environment with python3.13 as in step 4 of guides/one-stall.md.
 onnxruntime>=1.17
 numpy>=1.24
 pillow>=10.1

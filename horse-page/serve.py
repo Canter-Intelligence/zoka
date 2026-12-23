@@ -196,7 +196,7 @@ def main():
     try: srv = http.server.ThreadingHTTPServer((only or "0.0.0.0", port), functools.partial(Quiet, directory=str(HERE)))
     except OSError as e: sys.exit(f"the page could not be started on {only or 'this computer'}, port {port}: {e.strerror}. Is it already running, or is the address not one of this computer's?")
     if only: mine = only; print(f"the page answers only on {only}", flush=True)
-    else: print("NO LOGIN: anyone on the same network as this computer can open this page and see the pictures. On a shared barn Wi-Fi that is everyone on it. To keep it to yourself, see the top of serve.py or step 7 of the guide.", flush=True)
+    else: print("NO LOGIN: anyone on the same network as this computer can open this page and see the pictures. On a shared barn Wi-Fi that is everyone on it. To keep it to yourself, see the top of serve.py or step 8 of the guide.", flush=True)
     r = page_settings(); first = r["horses"][0]["id"] if r["horses"] else "horse1"
     if r["examples"]: print("no night watch settings found yet: the page shows the made up example horses", flush=True)
     else: print("horses on the page: " + ", ".join(h["name"] for h in r["horses"]), flush=True)

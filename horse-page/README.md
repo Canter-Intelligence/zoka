@@ -14,11 +14,11 @@ all of them can see the pictures, the names and the notes. "Who can see it" belo
   never be mistaken for a camera that has stopped.
 - If the picture is new but nothing has been read for 25 minutes, the card says so in red and shows no posture: an
   old reading is never shown as what the horse is doing now.
-- Outside the hours of the watch the card says "Not watching now". From the start hour it says "Not read yet" until
+- The local watch reads all day unless you set hours. If you have set hours, then outside them the card says "Not watching now". From the start it says "Not read yet" until
   the first reading; if nothing has been read 25 minutes after the watch began, it says so in red.
 - If your phone loses the barn computer, or gets no answer from it within 10 seconds, a red bar across the top says since when, and everything below it is greyed
   as old, also when one horse fills the screen.
-- When a recorded video stands in for the camera (step 4 of the guide), the card says TEST.
+- When a recorded video stands in for the camera ("No camera yet?" near the end of the guide), the card says TEST.
 - Tap a card and that horse's picture fills the screen.
 
 ## One tap

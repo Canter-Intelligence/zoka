@@ -5,7 +5,7 @@ start again if they ever stop. This is what brings the watch back after a power 
 From the top folder of the kit:
 
   .venv/bin/python shared/autostart.py on --page all          the watch, and the picture page for everyone on the
-                                                              same network (NO LOGIN: see step 7 of the guide)
+                                                              same network (NO LOGIN: see step 8 of the guide)
   .venv/bin/python shared/autostart.py on --page 127.0.0.1    the watch, and the picture page only on the address you
                                                               give (this computer itself, or its address in a
                                                               private network app)
@@ -16,7 +16,7 @@ From the top folder of the kit:
   .venv/bin/python shared/autostart.py off                    stop both and remove the set up
   .venv/bin/python shared/autostart.py --selftest
 
-The page is started the way you chose in step 7 of the guide, and never any other way: there is no choice that is
+The page is started the way you chose in step 8 of the guide, and never any other way: there is no choice that is
 made for you. A page for everyone on the network is said out loud here, in the terminal, not only in a log file.
 
 "on" writes one or two small files into the folder Library/LaunchAgents of your home folder (zoka.watch.plist, and
@@ -101,7 +101,7 @@ def start(label, f):
     return False
 
 
-CHOOSE = ("Say how the picture page should start, the same way you chose in step 7 of the guide. Add one of these to the line:\n"
+CHOOSE = ("Say how the picture page should start, the same way you chose in step 8 of the guide. Add one of these to the line:\n"
           "  --page all          for everyone on the same network as this computer. The page has NO LOGIN.\n"
           "  --page ADDRESS      only on that address: 127.0.0.1 for this computer itself, or its address in a private network app\n"
           "  --page none         no picture page; the watch and the phone messages work without it\n"
@@ -118,14 +118,14 @@ def on(page_words=None):
         if page is None: sys.exit(why + ".\n" + CHOOSE)
     where = asks_first(KIT, home)
     if where: sys.exit(f"The kit is inside your {where} folder. A program that starts by itself is not allowed to read that folder without asking.\n"
-                       "Move the kit's folder into your home folder (the one with your name), do the install lines of step 2 of the guide again there, and run this again.")
+                       "Move the kit's folder into your home folder (the one with your name), do the install lines of step 4 of the guide again there, and run this again.")
     sys.path.insert(0, str(HERE)); import night
-    s = night.load_settings(KIT / "zoka-local" / "settings.json")
-    if night.camera_missing(s): sys.exit(night.camera_missing(s) + "\nFill in zoka-local/settings.json first (step 6 of the guide).")
-    if night.stand_in(s): sys.exit("camera_address in zoka-local/settings.json names a recorded video, not a camera. That is for trying things out (step 4 of the guide).\n"
-                                   "A watch that starts by itself is for a real camera: put the camera's address there first (step 6), then run this again.")
+    s = night.load_settings(KIT / "zoka-local" / "settings.json", all_day=True)
+    if night.camera_missing(s): sys.exit(night.camera_missing(s) + "\nFill in zoka-local/settings.json first (step 5 of the guide).")
+    if night.stand_in(s): sys.exit("camera_address in zoka-local/settings.json names a recorded video, not a camera. That is for trying things out (see 'No camera yet?' near the end of the guide).\n"
+                                   "A watch that starts by itself is for a real camera: put the camera's address there first (step 5), then run this again.")
     ffmpeg = shutil.which("ffmpeg")
-    if not ffmpeg: sys.exit("ffmpeg is not installed (see the guide, step 2)")
+    if not ffmpeg: sys.exit("ffmpeg is not installed (see the guide, step 4)")
     if not (KIT / ".venv").exists() or KIT / ".venv" not in Path(sys.executable).parents: sys.exit("Start this with the kit's own Python, as the guide shows:  .venv/bin/python shared/autostart.py on")
     agents.mkdir(parents=True, exist_ok=True); (home / "Library/Logs").mkdir(parents=True, exist_ok=True)
     late = False
@@ -138,7 +138,7 @@ def on(page_words=None):
     print(page_words_for(page))
     if late: print("The set up is written. It could not be started from here; it will start the next time you log in on this Mac."); return 0
     print("Done. " + ("The watch is running now, and will start by itself" if page == "none" else "The watch and the picture page are running now, and will start by themselves") + " every time you log in on this Mac.\n"
-          "Close the terminal windows of step 7 if they are still open: you do not need them any more.\n"
+          "Close the terminal windows of steps 6 and 7 if they are still open: you do not need them any more.\n"
           "Check with:  .venv/bin/python shared/autostart.py status"); return 0
 
 
@@ -192,7 +192,7 @@ def selftest():
     args = inspect.signature(plists).parameters
     check("with no choice given, no picture page is set up at all: nothing is opened to the network without being asked", "page" in args and sorted(plists(kit, kit / ".venv/bin/python", "/opt/homebrew/bin", home)) == ["zoka.watch.plist"])
     one = plists(kit, kit / ".venv/bin/python", "/opt/homebrew/bin", home, "127.0.0.1") if "page" in args else {}
-    check("the choice of step 7 to keep the page on one address is the one used at login", one.get("zoka.page.plist", {}).get("ProgramArguments", [])[-2:] == ["--address", "127.0.0.1"])
+    check("the choice of step 8 to keep the page on one address is the one used at login", one.get("zoka.page.plist", {}).get("ProgramArguments", [])[-2:] == ["--address", "127.0.0.1"])
     check("the choice of no page sets up the watch alone", "page" in args and sorted(plists(kit, kit / ".venv/bin/python", "/opt/homebrew/bin", home, "none")) == ["zoka.watch.plist"])
     with tempfile.TemporaryDirectory() as d:
         d = Path(d); before = globals().get("chosen_before", lambda a: "missing")

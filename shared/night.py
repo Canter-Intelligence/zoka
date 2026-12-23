@@ -80,8 +80,23 @@ def straight(text):
     except ValueError: return text.translate({0x201C: '"', 0x201D: '"', 0x201E: '"', 0x201F: '"'})
 
 
-def problems(text):
-    """What is wrong with the text of a settings file: a list of plain sentences, empty when it is fine."""
+ALL_DAY = "07:00"          # the local watch reads all day unless hours are set: night_start and night_end hold the same time, and a new day begins then
+
+
+def all_day(s):
+    """True when night_start and night_end are the same time: the watch reads all day, every day, and a new day begins at that time."""
+    return s.get("night_start", "20:00") == s.get("night_end", "07:00")
+
+
+def hours(s):
+    """The hours of the watch, in words."""
+    return f"all day, every day (a new day begins at {s.get('night_end', '07:00')})" if all_day(s) else f"{s.get('night_start', '20:00')} to {s.get('night_end', '07:00')}"
+
+
+def problems(text, all_day=False):
+    """What is wrong with the text of a settings file: a list of plain sentences, empty when it is fine. all_day: the
+    same time on both lines is allowed and means all day (the local watch); without it that is refused (the video model,
+    which costs money for every 10 minutes it reads)."""
     text = straight(text)
     try: s = json.loads(text)
     except json.JSONDecodeError as e: return [explain(text, e)]
@@ -89,14 +104,14 @@ def problems(text):
     out = []
     lines = text.splitlines(); where = lambda k: next((f"line {i}: " for i, l in enumerate(lines, 1) if f'"{k}"' in l), "")
     for k in ("night_start", "night_end"):
-        v = s.get(k, "20:00")
+        v = s.get(k, ALL_DAY if all_day else "20:00")
         if not (isinstance(v, str) and re.fullmatch(r"([01]?\d|2[0-3]):[0-5]\d", v)): out.append(f'{where(k)}{k} must be a time between quote marks, like "20:00".')
-    hm = lambda k: s.get(k, "20:00" if k == "night_start" else "07:00")
+    hm = lambda k: s.get(k, ALL_DAY if all_day else "20:00" if k == "night_start" else "07:00")
     if not out:
         for k in ("night_start", "night_end"):                       # windows are 10 minutes long and start on the hour marks; a time in between would be rounded without a word
             if int(hm(k).split(":")[1]) % 10: out.append(f'{where(k)}{k} must be on a 10 minute mark, like "20:00" or "20:10", not "{hm(k)}".')
         a, b = (int(hm(k).split(":")[0]) * 60 + int(hm(k).split(":")[1]) for k in ("night_start", "night_end"))
-        if a == b: out.append(f'{where("night_end")}night_start and night_end are the same time. Give the hour the watch should begin and the hour it should end.')
+        if a == b and not all_day: out.append(f'{where("night_end")}night_start and night_end are the same time. Give the hour the watch should begin and the hour it should end.')
     for k in ("horse", "horse_id", "camera_address", "camera_user", "camera_password", "ntfy_topic"):
         if k in s and not isinstance(s[k], str): out.append(f"{where(k)}{k} must be between quote marks.")
     if isinstance(s.get("horse_id"), str) and not re.fullmatch(r"[A-Za-z0-9_-]+", s["horse_id"]): out.append(f"{where('horse_id')}horse_id must be one short word of letters and digits, with no spaces, like horse1.")
@@ -104,12 +119,13 @@ def problems(text):
     return out
 
 
-def load_settings(path):
+def load_settings(path, all_day=False):
     p = Path(path)
     if not p.exists(): sys.exit(f"{p.name} is missing: copy settings.example.json to settings.json and fill it in (see the guide)")
-    text = p.read_text(encoding="utf-8", errors="replace"); bad = problems(text)
+    text = p.read_text(encoding="utf-8", errors="replace"); bad = problems(text, all_day)
     if bad: sys.exit(f"{p.name} cannot be used as it is. Nothing was started.\n  " + "\n  ".join(bad) + "\nChange only the words between the quote marks, and keep every quote mark and comma.")
     s = json.loads(straight(text)); s["_folder"] = str(p.resolve().parent)
+    if all_day: s.setdefault("night_start", ALL_DAY); s.setdefault("night_end", ALL_DAY)
     return s
 
 
@@ -164,6 +180,14 @@ def check_camera(s):
     dst = Path(s["_folder"]) / "test.jpg"; why = pictures.one_picture(url, dst)
     if "://" not in url: print("camera: TEST. A recorded video is standing in for the camera; messages and the horse page will be marked as a test")
     print(f"camera: one picture saved as {dst.name} beside the settings; open it and check that the whole stall floor is in view" if not why else f"camera: NO picture ({why})")
+
+
+def test_message(s):
+    """One test message to the phone, so that phone alerts can be tried without waiting for a night. Returns what to tell the person."""
+    if not (s.get("ntfy_topic") or "").strip(): return 'No test message was sent: the ntfy_topic line in settings.json is empty. Put your topic name between its quote marks first.'
+    how = notify.send(s, "TEST from Zoka", "This is a test message from your barn computer. If you can read it on your phone, phone alerts work.", urgent=True, quiet=True)
+    if how == "sent": return "The test message was sent. It should appear on your phone within a few seconds. If it does not, the topic name in the ntfy app and the one in settings.json are not the same."
+    return f"The test message could NOT be sent ({how}). Is this computer connected to the internet?"
 
 
 class Night:
@@ -333,7 +357,7 @@ class Night:
         if late: text += f" The watch started at {self.began:%H:%M}; the time before that is not counted."
         text += f" If you have no morning message by {by_when(self.s)}, the watch is not running or its messages are not getting through."
         self.morning_done = True
-        self.say("morning", f"{horse}: the night", text, urgent=False, send=send)
+        self.say("morning", f"{horse}: the last 24 hours" if all_day(self.s) else f"{horse}: the night", text, urgent=False, send=send)
         return sm
 
     # ---- for the horse page
@@ -420,7 +444,7 @@ class Night:
         def _stop(*_): raise KeyboardInterrupt
         signal.signal(signal.SIGTERM, _stop); signal.signal(signal.SIGINT, _stop)      # stop cleanly however the stop is asked for, so the camera reader never stays behind
         if self.stand_in: print("TEST: camera_address names a recorded video, not a camera. Every message and the horse page are marked as a test, and everything is kept apart in " + self.root.name + "/.", flush=True)
-        print(f"watching {rules.HORSE} with {self.label}; night {self.s.get('night_start', '20:00')} to {self.s.get('night_end', '07:00')}. Stop with Ctrl-C.", flush=True)
+        print(f"watching {rules.HORSE} with {self.label}; hours: {hours(self.s)}. Stop with Ctrl-C.", flush=True)
         try:
             while True:
                 now = self.clock()
@@ -592,7 +616,14 @@ def selftest():
             setting = lambda a, b: '{\n  "night_start": "' + a + '",\n  "night_end": "' + b + '"\n}'
             check3("a start time of 20:07 is refused by name (it would be rounded to 20:00, before the hours you chose)", any("line 2: night_start must be on a 10 minute mark" in x for x in problems(setting("20:07", "07:00"))), problems(setting("20:07", "07:00")))
             check3("an end time of 07:07 is refused by name (its last 7 minutes would not be read)", any("night_end must be on a 10 minute mark" in x for x in problems(setting("20:00", "07:07"))))
-            check3("the same start and end time is refused (it would mean 24 hours without saying so)", any("same time" in x for x in problems(setting("20:00", "20:00"))))
+            check3("for the video model, which costs money for every 10 minutes read, the same start and end time is refused (it would mean 24 hours without saying so)", any("same time" in x for x in problems(setting("20:00", "20:00"))))
+            # all day, every day: the local watch (Dec 22 2026)
+            ad = {"night_start": "07:00", "night_end": "07:00"}
+            check3("for the local watch the same start and end time is accepted and means all day; so does a file without the two lines", problems(setting("07:00", "07:00"), all_day=True) == [] and problems("{}", all_day=True) == [] and all_day(ad) and not all_day({}) and "all day" in hours(ad) and hours({}) == "20:00 to 07:00")
+            check3("all day: at 16:14 and at 03:00 the watch is inside its hours, and a new day begins at 07:00", night_of(D("16:14:00"), ad) == (D("07:00:00"), D("07:00:00") + dt.timedelta(days=1)) and night_of(D("03:00:00"), ad) == (D("07:00:00") - dt.timedelta(days=1), D("07:00:00")))
+            dy = Night(dict(base, data_folder="allday", ntfy_topic="", **ad), lying, "stand in"); dy.pics.mkdir(parents=True); dy.clock = lambda: D("16:20:20"); fill(dy, "16:10:00", "16:20:00")
+            with contextlib.redirect_stdout(io.StringIO()): dy.launched = D("16:05:00"); dy.tick(D("16:20:20")); sm = dy.morning(send=False)
+            check3("all day: a watch started in the afternoon reads the window that is due, counts nothing before its start, and calls its summary the last 24 hours", sm["windows"] == 1 and sm["windows_read"] == 1 and dy.messages[-1]["title"] == "Thimble: the last 24 hours" and "by 8 AM" in dy.messages[-1]["message"], (sm["windows"], dy.messages[-1]))
             check3("hours within one day: after the end, the night is tomorrow's, so yesterday's posture is not shown", night_of(D("18:00:00"), {"night_start": "13:00", "night_end": "17:00"}) == (D("13:00:00") + dt.timedelta(days=1), D("17:00:00") + dt.timedelta(days=1)))
             check3("the usual hours are unchanged: at 21:00 and at 03:00 the night is 20:00 to 07:00", night_of(D("21:00:00"), {}) == (D("20:00:00"), D("07:00:00") + dt.timedelta(days=1)) and night_of(D("03:00:00"), {})[1] == D("07:00:00"))
             # a reader that takes far too long near the end of the night
@@ -640,6 +671,9 @@ def selftest():
             got["fail"] = False; got["posts"].clear(); got["paths"] = []; tp.s["ntfy_topic"] = "another-made-up-topic"
             with contextlib.redirect_stdout(io.StringIO()): tp.retry(D("20:30:00"))
             check3("it goes to the topic it was written for, also after the topic in the settings was changed", got["paths"] == ["/made-up-topic"] and not tp.pending, got["paths"])
+            got["fail"] = False; got["posts"].clear(); got["paths"] = []; told = test_message(dict(base, ntfy_topic="made-up-topic"))
+            check3("a test message goes to the topic in the settings and says TEST; with no topic set nothing is sent, and that is said", got["paths"] == ["/made-up-topic"] and got["posts"][0][0] == "TEST from Zoka" and "was sent" in told and "No test message was sent" in test_message(dict(base, ntfy_topic="")) and len(got["posts"]) == 1, (got["paths"], told))
+            got["fail"] = True; check3("a test message that cannot be sent says so", "could NOT be sent" in test_message(dict(base, ntfy_topic="made-up-topic"))); got["fail"] = False
             a1 = Night(dict(base, data_folder="aft", night_start="13:00", night_end="17:00"), lying, "x"); a1.open(D("13:00:00")); a2 = Night(dict(base, data_folder="aft"), lying, "x"); a2.open(D("20:00:00"))
             check3("an afternoon trial and the real night of the same date do not share a folder (or a morning message already marked sent)", a1.dir != a2.dir)
     finally:
