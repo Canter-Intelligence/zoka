@@ -421,7 +421,7 @@ class Night:
         self.guarded("reading the night", self.tick, now)
         self.guarded("sending the messages that are still waiting", self.retry, self.clock())
         self.guarded("tidying up old pictures", self.housekeeping, self.clock())
-        self.guarded("writing the horse page", lambda: self.page(max(self.pics.glob("p_*.jpg"), default=None, key=lambda p: p.name)))
+        self.guarded("writing the horse page", lambda: self.page(pictures.newest(self.pics)))
         if self.write_trouble and self.dir is not None:               # loud: on the phone too, once a night
             self.say(f"files@{self.start:%Y%m%d}", f"{rules.HORSE}: the watch cannot write its files", f"On the watching computer, {self.write_trouble}. Its disk may be full, or a folder cannot be written. The watch goes on reading and sending messages, but the picture page or the night's record may be out of date. Go and look at the computer.")
 
@@ -453,7 +453,7 @@ class Night:
                         if cam is not None and time.time() >= cam_wait:
                             print("the camera stream ended: " + pictures.redact((cam.stderr.read() or b"").decode(errors="replace"), url)[-200:].strip(), flush=True); cam = None; cam_wait = time.time() + 30          # the address is taken out BEFORE the text is cut short
                         if cam is None and time.time() >= cam_wait: cam = pictures.start_camera(url, self.pics); cam_since = time.time()
-                    newest = max(self.pics.glob("p_*.jpg"), default=None, key=lambda p: p.name)
+                    newest = pictures.newest(self.pics)
                     if cam is not None and cam.poll() is None and time.time() - cam_since > STALE_S and (newest is None or (now - pictures.time_of(newest)).total_seconds() > STALE_S):
                         print(f"no new picture for {STALE_S} seconds: starting the camera reader again", flush=True); cam.kill(); cam.wait(); cam = None; cam_wait = time.time() + 10
                 except KeyboardInterrupt: raise
@@ -646,6 +646,9 @@ def selftest():
             t = Night(dict(base, camera_address="night.mp4", horse_page_folder="page"), lying, "stand in"); t.pics.mkdir(parents=True); t.clock = lambda: D("20:15:00"); t.open(D("20:00:00"), D("21:00:00")); fill(t, "20:00:00", "20:10:00"); got["posts"].clear()
             with contextlib.redirect_stdout(io.StringIO()): t.say("k", "Thimble flat", "Flat."); t.page(max(t.pics.glob("p_*.jpg")), D("20:15:00"))
             st = json.loads((Path(d) / "page" / "status" / "horse1.json").read_text())
+            (t.pics / "p_20260110_201500.jpg").write_bytes(b""); t.guarded("the page", lambda: t.page(pictures.newest(t.pics), D("20:15:00")))
+            check3("an empty file left behind by a stopped camera reader is not put on the horse page: the page keeps the last whole picture", (Path(d) / "page" / "pictures" / "horse1.jpg").stat().st_size > 3000 and pictures.newest(t.pics).name == "p_20260110_200950.jpg", pictures.newest(t.pics))
+            (t.pics / "p_20260110_201500.jpg").unlink()
             check3("a recorded video in place of the camera: kept in a folder of its own, apart from the real watch", t.root.name == "run-recorded-video" and Night(dict(base, camera_address="rtsp://192.0.2.20/s"), lying, "x").root.name == "run")
             check3("its messages and its line on the horse page are marked as a test", got["posts"][0][0].startswith("TEST ") and got["posts"][0][1].startswith("TEST with a recorded video") and st["stand_in"] is True, (got["posts"], st))
             check3("the horse page is told whether the watch is reading now, and times in a form that is the same in every time zone", st["watching"] is True and st["picture_epoch"] == int(D("20:09:50").timestamp()) and st["written_epoch"] == int(D("20:15:00").timestamp()), st)

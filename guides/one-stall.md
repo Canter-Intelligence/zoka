@@ -201,7 +201,7 @@ Type this in the Terminal window and press Return:
 .venv/bin/python -m pip install -r zoka-local/requirements.txt
 ```
 
-It worked if near the end you see `Successfully installed` followed by a list of names (numpy, onnxruntime, pillow and others). A notice that a new release of pip is available is normal; ignore it. If you see `No matching distribution found for onnxruntime`, see "When something is wrong".
+It worked if near the end you see `Successfully installed` followed by a list of names (numpy, onnxruntime, pillow and others). A notice that a new release of pip is available is normal; ignore it, including the line that says `To update, run`. If you see `No matching distribution found for onnxruntime`, see "When something is wrong".
 
 ### 4f. Check that the software works
 
@@ -230,7 +230,7 @@ phone alerts: not set; messages are only printed
 
 ![The Terminal window after the check](img/terminal-check.png)
 
-It worked if the first line says `settings read; posture model loaded`. The software is installed correctly. `NO horse finder` and `camera address NOT set` are expected at this point. They are not errors: you fill in the camera in the next step.
+It worked if the first line says `settings read; posture model loaded`. The software is installed correctly. `NO horse finder` and `camera address NOT set` are expected. They are not errors. You fill in the camera in the next step. `NO horse finder` stays: this kit has no horse finder yet, and you leave the `horse_finder_model` line of the settings empty.
 
 ### On Linux (not yet tested by us)
 
@@ -260,6 +260,8 @@ Then do 4f.
 
 The settings are in one small text file, `zoka-local/settings.json`. You change three lines in it, using what you wrote down in step 2.
 
+(No camera yet? Read "See the recorded night on the picture page" near the end first: it gives you a line to use as the camera's address.)
+
 **Open the file.** Type this in the Terminal window and press Return:
 
 ```
@@ -270,7 +272,7 @@ The file opens in a program called TextEdit. (If it says the file does not exist
 
 **Before you type anything, turn off curly quotes.** In the TextEdit menu at the top of the screen, choose **Edit**, then **Substitutions**, and look at **Smart Quotes**. If it has a tick beside it, click it once so the tick goes away. Otherwise TextEdit changes the straight quote marks `"` into curly ones as you type. If `--check` says the settings cannot be read, a curly quote is the usual cause.
 
-**The rule for every line:** each line has the form `"name": "value",`. Change only the words between the second pair of quote marks. Keep every quote mark and every comma where it is.
+**The rule for every line you change:** the line has the form `"name": "value",`. Change only the words between the second pair of quote marks. Keep every quote mark and every comma where it is.
 
 **The camera's address.** Find this line:
 
@@ -377,7 +379,7 @@ You should see:
 watching Your horse with local posture model (no horse finder); hours: all day, every day (a new day begins at 07:00). Stop with Ctrl-C.
 ```
 
-with your horse's name in place of `Your horse`. Then nothing more for a while. That is right: it is working. Every 10 minutes it reads the pictures it has kept.
+with your horse's name in place of `Your horse`. Then nothing more is printed, also not when it reads. That is right: it is working. Every 10 minutes it reads the pictures it has kept, and the picture page of step 7 shows what it read.
 
 ![The Terminal window with the watch running](img/terminal-watch-running.png)
 
@@ -418,7 +420,7 @@ horse page: http://192.168.1.20:8010/   (one horse: add #horse1 to the address).
 
 ![The second Terminal window with the picture page running](img/terminal-picture-page.png)
 
-**Leave this window open too.**
+The second line shows your horse's name in place of `Your horse`. **Leave this window open too.**
 
 `NO LOGIN` means that the page has no password: anyone on the same Wi-Fi as the barn computer can open it. Step 8 shows how to keep it to yourself.
 
@@ -436,7 +438,7 @@ What the card says:
 
 - **Not read yet**: for the first 10 to 20 minutes after the watch starts. The picture is already current.
 - **Standing** or **Lying down**: with the time of the picture and the time up to which it has been read.
-- **Something in red**: the picture or the reading is old. "When something is wrong" lists what each one means.
+- **A sentence in red under the name**: the picture or the reading is old. "When something is wrong" lists what each one means.
 - **Not watching now**: only if you have set hours (step 5) and it is outside them. That is expected: the picture is live all day, and the watch reads the horse only inside the hours.
 
 Your horse is on the page without any more set up: the page takes the name from the settings you filled in. `../horse-page/README.md` has more about the page.
@@ -451,21 +453,23 @@ With an icon on the home screen, one tap shows your horse. First open the page a
 
 1. Tap the Share button (a square with an arrow pointing up). If you do not see it, tap the Page Menu button (three dots) first, then tap **Share**.
 2. Scroll down the list of options, then tap **Add to Home Screen**. (If it is not in the list, scroll to the bottom, tap **Edit Actions**, and add it.)
-3. Tap **Add**.
+3. The phone shows the name the icon will get (your horse's name). Leave it as it is and tap **Add**.
 
 **iPad (Safari).**
 
 1. Tap the Share button (a square with an arrow pointing up).
 2. Tap **View More**, then tap **Add to Home Screen**.
-3. Tap **Add**.
+3. Leave the name as it is and tap **Add**.
 
 **Android phone or tablet (Chrome).**
 
 1. To the right of the address bar, tap **More** (three dots).
-2. Tap **Install and create shortcut**, then **Create shortcut**. (Older versions of Chrome say **Add to Home screen** here.)
-3. Tap **Add**.
+2. Tap **Install and create shortcut**, then **Create shortcut**. (Older versions of Chrome show **Add to Home screen** here instead; tap that.)
+3. Leave the name as it is and tap **Add**.
 
-An icon with your horse's name is now on the home screen. Tap it: it opens the current picture of your horse, as on the right in the picture of step 7b.
+An icon with your horse's name is now on the home screen. Tap it: it opens the current picture of your horse, as on the right in the picture of step 7b. Your phone chooses what the icon looks like.
+
+The icon opens the same address as before, so it works only where the page does: on the barn Wi-Fi, or anywhere if you use a private network app (step 8).
 
 ## 8. Keep the picture page to yourself
 
@@ -580,6 +584,8 @@ Do not use this example, and do not use your horse's name or your barn's name. U
 2. In the field **Topic name**, type your topic name exactly.
 3. Tap **Subscribe**.
 
+A long name is easy to mistype on a phone. It helps to send the name to your phone, for example in a note or a message to yourself, and paste it into the field.
+
 ### 10d. Put the topic name in the settings
 
 Type this in the Terminal window and press Return:
@@ -630,7 +636,7 @@ If it does not arrive:
 
 ### 10f. Start the watch again
 
-The watch reads the settings when it starts, so it must be started again to use the topic.
+The watch reads the settings when it starts, so it must be started again to use the topic. (If a recorded video is still on the `camera_address` line, messages that begin with TEST will now come to your phone. They mean nothing.)
 
 - If the watch runs in a Terminal window (step 6): click in that window, hold the Control key and press C, then type the line of step 6 again.
 - If the watch starts by itself (step 9), type this in the Terminal window and press Return:
@@ -638,6 +644,8 @@ The watch reads the settings when it starts, so it must be started again to use 
 ```
 .venv/bin/python shared/autostart.py on
 ```
+
+To see that the topic is in use, type the `--check` line of step 5 again. Its last line now says `phone alerts: topic set`.
 
 ### What you will get
 
@@ -666,6 +674,7 @@ An alert means "go and look": it could be something of concern that needs your a
 | `command not found: brew` | Step 4c: run the lines under `==> Next steps:`, or open a new Terminal window. |
 | `no such file or directory` after a command | The Terminal window is not in the kit's folder. Type `cd ~/zoka-main` and press Return, then the command again. |
 | `ffmpeg is not installed` | Step 4d. |
+| `the page could not be started` and `Address already in use` | The picture page is already running, in another Terminal window or from step 9. You do not need to start it again. |
 | `No matching distribution found for onnxruntime`, or `This kit needs Python 3.10 to 3.14` | The environment was made with a Python that is too new or too old. Type `python3.13 -m venv --clear .venv` and press Return, and then the pip line of step 4e again. |
 | `settings.json is missing` | The `cp` line in step 4f. |
 | `settings.json cannot be used as it is` | A quote mark or a comma was lost while editing, or a quote mark became curly (step 5). The message names the line. If you cannot find it, start again from the `cp` line in step 4f. |
@@ -724,7 +733,7 @@ cp zoka-local/settings.json zoka-local/stall3.json
 cp zoka-local/settings.json zoka-local/stall4.json
 ```
 
-**3. Change four lines in each file**, so that no two files share them. Open each file the way you opened the settings in step 5, for example `open -e zoka-local/stall2.json`. For stall 2, with the horse Biscuit and a camera at `192.168.1.52`, the four lines are:
+**3. Change four lines in each file**, so that no two files share them. Open each file the way you opened the settings in step 5, for example `open -e zoka-local/stall2.json`, and check again that Smart Quotes is turned off. For stall 2, with the horse Biscuit and a camera at `192.168.1.52`, the four lines are:
 
 ```
   "horse": "Biscuit",
@@ -769,7 +778,7 @@ Type this in the Terminal window and press Return (it is one long line):
 .venv/bin/python zoka-local/watch.py --video benchmark/chico_2026-12-17/windows/chico_2026-12-17_2*.mp4 --start "2026-12-17 21:30:00"
 ```
 
-It reads 70 minutes of a real night of Chico as if it came from your camera. After a few seconds you should see lines that begin with `MESSAGE (not sent, replay)`, then a list, and at the very end:
+It reads 70 minutes of a real night of Chico as if it came from your camera. After a few seconds you should see lines that begin with `MESSAGE (not sent, replay)`, then about 45 lines in curly brackets (the record of the night; you do not need to read it), and at the very end:
 
 ```
  "windows_read": 7,
@@ -779,7 +788,7 @@ It reads 70 minutes of a real night of Chico as if it came from your camera. Aft
 
 It worked if the last lines say `"windows_read": 7` and `"windows": 7`.
 
-The `MESSAGE (not sent, replay)` lines are what the local model would have sent to a phone. Chico was fine that night. He lay down once, from 21:49 to 22:26. The local model reports several short lie downs instead of one, and messages like "down 3 times within 15 minutes, go and look now". That is the local model misreading the video, and it shows why its alerts are a prompt to look, not something to depend on. The checked answers for this night are in the `benchmark` folder.
+The `MESSAGE (not sent, replay)` lines are what the local model would have sent to a phone. They say `Your horse` if you have not put a name in the settings yet. Chico was fine that night. He lay down once, from 21:49 to 22:26. The local model reports several short lie downs instead of one, and messages like "down 3 times within 15 minutes, go and look now". That is the local model misreading the video, and it shows why its alerts are a prompt to look, not something to depend on. The checked answers for this night are in the `benchmark` folder.
 
 This keeps its pictures and answers in a folder of its own, `zoka-local/run-trial/`. You can delete that folder whenever you like. The real watch uses a different folder, `zoka-local/run/`, which does not exist until the real watch starts.
 
@@ -791,13 +800,16 @@ You can also run the watch and the picture page with the video in place of the c
   "camera_address": "../benchmark/chico_2026-12-17/windows/chico_2026-12-17_21-30-00.mp4",
 ```
 
-The check of step 5 then says `camera: TEST. A recorded video is standing in for the camera`. Start the watch (step 6) and the picture page (step 7). On your phone you should see a black and white picture of Chico in his stall and the words **TEST, recorded video: Not read yet**. After 10 to 20 minutes the words change to **TEST, recorded video: Standing**, because Chico stands in this part of the video.
+The check of step 5 then prints one more line than step 5 shows: `camera: TEST. A recorded video is standing in for the camera; messages and the horse page will be marked as a test`. Start the watch (step 6); it prints a first line that begins with `TEST:`, and its second line also says `(TEST: a recorded video, not a camera)`. Then start the picture page (step 7). On your phone you should see a black and white picture of Chico in his stall and, in a red label, the words **TEST, recorded video: Not read yet**. After 10 to 20 minutes the words change to **TEST, recorded video: Standing**, because Chico stands in this part of the video.
 
 The picture in step 7b shows what this looks like.
 
 Things to know about such a trial:
 
 - It works at any time of day, whatever hours are set.
+- The label on the card is red because it is marked TEST. That is not a fault.
+- The card shows the name on the `horse` line of your settings, above the picture of Chico.
+- The date and time in the corner of the picture are from the night the video was recorded. The time on the card is the time now.
 - The kit plays the video again and again as if it were a live camera, so the picture page shows a moving picture and the readings repeat.
 - So that a trial can never be taken for a real watch, the kit marks it everywhere: every message begins with the word TEST, and the horse's card on the picture page says TEST. Messages that arrive during a trial mean nothing.
 - The trial keeps its pictures and answers in a folder of its own (`zoka-local/run-recorded-video/`), apart from the real watch. You can delete that folder.

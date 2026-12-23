@@ -118,6 +118,19 @@ def window_start(t):
     return t.replace(minute=t.minute - t.minute % 10, second=0, microsecond=0)
 
 
+SMALLEST = 3000          # a picture file smaller than this many bytes is empty or cut short, and is never used
+
+
+def newest(folder):
+    """The newest whole picture in the folder, or None. When the camera reader is stopped it can leave an empty file
+    behind as its last picture; that file is never the newest picture (the horse page would show a blank)."""
+    for p in sorted(Path(folder).glob("p_*.jpg"), key=lambda p: p.name, reverse=True):
+        try:
+            if p.stat().st_size >= SMALLEST: return p
+        except OSError: pass
+    return None
+
+
 def window_pictures(folder, t0):
     """The 60 picture slots of the window that starts at t0 (:00, :10, ... :50 of each minute): [(slot time, path or
     None)]. A camera picture is not taken exactly on the slot, so each picture goes to the slot its own time falls in:
@@ -126,7 +139,7 @@ def window_pictures(folder, t0):
     slots = {}
     for p in sorted(Path(folder).glob(f"p_{t0:%Y%m%d}_*.jpg")) + (sorted(Path(folder).glob(f"p_{t0 + dt.timedelta(seconds=WINDOW_S):%Y%m%d}_*.jpg")) if (t0 + dt.timedelta(seconds=WINDOW_S)).date() != t0.date() else []):
         t = time_of(p)
-        if t is None or p.stat().st_size < 3000: continue
+        if t is None or p.stat().st_size < SMALLEST: continue
         k = int((t - t0).total_seconds() // STEP_S)
         if 0 <= k < WINDOW_S // STEP_S and k not in slots: slots[k] = p
     return [(t0 + dt.timedelta(seconds=STEP_S * k), slots.get(k)) for k in range(WINDOW_S // STEP_S)]
@@ -197,6 +210,9 @@ def selftest():
             t = t0 + dt.timedelta(seconds=10 * k + 3)                           # a camera never hits the slot exactly
             Image.effect_noise((768, 432), 40).convert("RGB").save(td / f"p_{t:%Y%m%d_%H%M%S}.jpg", quality=90)
         slots = window_pictures(td, t0)
+        last = newest(td); (td / "p_20260110_235959.jpg").write_bytes(b"")           # what a stopped camera reader can leave behind
+        check("an empty file left as the last picture is never the newest picture", newest(td) == last and last.stat().st_size > SMALLEST)
+        (td / "p_20260110_235959.jpg").unlink()
         check("60 slots, 3 of them empty", len(slots) == 60 and sum(1 for _, p in slots if p is None) == 3)
         pics, n = filled(slots)
         check("the 3 missing pictures are filled with the picture before", pics is not None and n == 3 and pics[5][1] == pics[4][1] and pics[6][1] == pics[4][1])
