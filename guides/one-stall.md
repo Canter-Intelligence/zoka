@@ -79,6 +79,8 @@ Three things to know about a Tapo camera:
 
 A Wi-Fi router hands out IP addresses, and it can give the camera a different one after a power cut. Zoka then loses the camera. To prevent this, ask whoever runs the Wi-Fi router to give the camera a fixed address. On the router this is called **address reservation** or **DHCP reservation**, and it needs the camera's MAC address, which is why you wrote it down.
 
+**Want complete privacy, with no pictures or video ever leaving your property?** After setting up the camera, you can block its internet in your router (look for "parental controls" or "block device"). Zoka keeps working on your Wi-Fi and still sends alerts (only the text of each alert goes out, through ntfy; turn alerts off if you want nothing at all to leave). But the Tapo app can no longer show the camera from away, the time printed on the camera's picture may drift, and the camera stops updating itself. Unblock it now and then to update.
+
 ### Other makes: the ending of the camera's address
 
 Zoka reaches the camera at an address that begins with `rtsp://`, then the camera's IP address, then an ending that depends on the maker. You put this address into the settings in step 5.
