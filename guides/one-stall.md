@@ -469,7 +469,11 @@ With an icon on the home screen, one tap shows your horse. First open the page a
 
 1. Tap the Share button (a square with an arrow pointing up). If you do not see it, tap the Page Menu button (three dots) first, then tap **Share**.
 2. Scroll down the list of options, then tap **Add to Home Screen**. (If it is not in the list, scroll to the bottom, tap **Edit Actions**, and add it.)
-3. The phone shows the name the icon will get (your horse's name). Leave it as it is and tap **Add**.
+3. The phone shows the name the icon will get (your horse's name). Leave it as it is, leave the switch **Open as Web App** as it is, and tap **Add**.
+
+<img src="img/phone-add-to-home.png" alt="The Add to Home Screen sheet on an iPhone, with the name, the page address and the Add button" width="320">
+
+This is what step 3 looks like on an iPhone. Here the name is Zoka and the address is the example from step 7a; yours will show your own.
 
 **iPad (Safari).**
 
@@ -483,7 +487,11 @@ With an icon on the home screen, one tap shows your horse. First open the page a
 2. Tap **Install and create shortcut**, then **Create shortcut**. (Older versions of Chrome show **Add to Home screen** here instead; tap that.)
 3. Leave the name as it is and tap **Add**.
 
-An icon with your horse's name is now on the home screen. Tap it: it opens the current picture of your horse, as on the right in the picture of step 7b. Your phone chooses what the icon looks like.
+An icon with the name from the last step is now on the home screen. In this picture it is the grey icon called Zoka, next to the ntfy app of step 10:
+
+<img src="img/phone-home-icon.png" alt="The new icon on the home screen of a phone, next to the ntfy app" width="260">
+
+Tap it: it opens the current picture of your horse, as on the right in the picture of step 7b. Your phone chooses what the icon looks like.
 
 The icon opens the same address as before, so it works only where the page does: on the barn Wi-Fi, or anywhere if you use a private network app (step 8).
 
@@ -640,9 +648,11 @@ The test message was sent. It should appear on your phone within a few seconds. 
 
 On your phone, a notification appears with the title **TEST from Zoka** and the words "This is a test message from your barn computer. If you can read it on your phone, phone alerts work."
 
-![The test message as ntfy shows it](img/ntfy-test-message.png)
+<img src="img/phone-test-alert.png" alt="The test message in the ntfy app on a phone" width="320">
 
-This picture shows the message on the ntfy web page at the size of a phone. In the app on your phone it reads the same.
+This is the test message in the ntfy app on a phone. The picture below shows the same message on the ntfy web page at the size of a phone.
+
+![The test message as ntfy shows it](img/ntfy-test-message.png)
 
 If it does not arrive:
 
