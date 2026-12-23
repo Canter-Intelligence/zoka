@@ -87,7 +87,8 @@ Zoka reaches the camera at an address that begins with `rtsp://`, then the camer
 |---|---|---|
 | TP-Link Tapo | `rtsp://IP:554/stream1` | Make the camera account (above). |
 | Reolink | `rtsp://IP:554/Preview_01_main` | On most models this stream is turned off at first. In the Reolink app, tap the gear icon, then **More Features**, **Advanced Network Settings**, **Server Settings**, and turn on RTSP. Reolink also says not to use special characters in the password. (Some older Reolink cameras use the ending `h264Preview_01_main`.) |
-| Amcrest and Dahua | `rtsp://IP:554/cam/realmonitor?channel=1&subtype=0` | Give the camera a user name and a password of your own. |
+| Dahua | `rtsp://IP:554/cam/realmonitor?channel=1&subtype=0` | Give the camera a user name and a password of your own. |
+| Amcrest | See your camera's manual or Amcrest's support site for the RTSP address. | Give the camera a user name and a password of your own. |
 | Hikvision | `rtsp://IP:554/Streaming/Channels/101` | Give the camera a user name and a password of your own. |
 
 Put your camera's IP address where the table says `IP`. For a Tapo camera at `192.168.1.50` the address is `rtsp://192.168.1.50:554/stream1`.
@@ -201,7 +202,20 @@ Type this in the Terminal window and press Return:
 .venv/bin/python -m pip install -r zoka-local/requirements.txt
 ```
 
-It worked if near the end you see `Successfully installed` followed by a list of names (numpy, onnxruntime, pillow and others). A notice that a new release of pip is available is normal; ignore it, including the line that says `To update, run`. If you see `No matching distribution found for onnxruntime`, see "When something is wrong".
+It prints many lines. The last two lines may start with `[notice]` and say a new release of pip is available: that is normal, and you can ignore it, including the `To update, run` line. Just above them you should see `Successfully installed` followed by a list of names (numpy, onnxruntime, pillow and others). That means it worked.
+
+The ending looks something like this (the numbers after the names may differ):
+
+```
+Successfully installed flatbuffers-26.12.11 numpy-2.5.5 onnxruntime-1.32.0 packaging-26.4 pillow-13.0.0 protobuf-7.37.1
+
+[notice] A new release of pip is available: 26.0 -> 26.3.1
+[notice] To update, run: /Users/you/zoka-main/.venv/bin/python -m pip install --upgrade pip
+```
+
+![The Terminal window at the end of the package install](img/terminal-pip-install.png)
+
+If you see `No matching distribution found for onnxruntime`, see "When something is wrong".
 
 ### 4f. Check that the software works
 
@@ -293,7 +307,7 @@ Put your camera's address in its place: `rtsp://`, then the IP address from step
   "camera_password": "",
 ```
 
-Put the user name and the password of the camera account from step 2 between the empty quote marks. These are the ones you made for the camera itself, not the login of the maker's app. With the user name `barncam` and the password `Hay4Winter2026` the lines become:
+Put the user name and the password of the camera account from step 2 between the empty quote marks. These are the ones you made for the camera itself, not the login of the maker's app. For example, with the made up user name `barncam` and password `Hay4Winter2026` (use the ones you chose in step 2), the lines become:
 
 ```
   "camera_user": "barncam",
