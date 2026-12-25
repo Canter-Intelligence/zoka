@@ -790,7 +790,7 @@ Starting by itself (step 9) starts one watch only, so with four stalls the four 
 
 ## What comes next
 
-Zoka is a modular open source project, and it is meant to grow. The parts you have just set up (the camera, the pictures every 10 seconds, the rules, the picture page and the messages) are meant to stay, and later releases are meant to plug into them: to track new patterns, for example visits to the salt block or a person coming into the stall, and to train the local model for new things. None of that is in the kit yet, and none of it has a date. The "Next steps" section of the [research page](../research-page/index.html) says what we are working toward.
+Zoka is a modular open source project, and it is meant to grow. The parts you have just set up (the camera, the pictures every 10 seconds, the rules, the picture page and the messages) are meant to stay, and later work is meant to plug into them. That could mean tracking new patterns, for example visits to the salt block or a person coming into the stall, or training the local model for new things. None of that is in the kit, none of it has a date, and we do not promise that any of it will be released. The "Next steps" section of the [research page](../research-page/index.html) says what we are working toward.
 
 ## No camera yet? Try it with a recorded night
 
