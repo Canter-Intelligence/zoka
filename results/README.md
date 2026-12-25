@@ -1,6 +1,6 @@
 # Results so far
 
-DRAFT. This file covers six nights. Three nights are given as times only; their horses are called Horse A, Horse B and Horse C, and no video or picture from those nights is part of this kit. Three more nights, of a horse named Chico, are the benchmark nights, and their pictures are in `../benchmark/`.
+This file covers six nights. Three nights are given as times only; their horses are called Horse A, Horse B and Horse C, and no video or picture from those nights is part of this kit. Three more nights, of a horse named Chico, are the benchmark nights, and their pictures are in `../benchmark/`.
 
 ## What worked
 
@@ -175,7 +175,6 @@ Plain words, one line each. The research page lists the ones an owner most needs
 - The check for a frozen camera picture was set on the pictures of one camera.
 - While the watch runs, the camera password can be seen in the computer's list of running programs.
 - The scores on single pictures, the labeling counts and the earlier nights rest on our own records and cannot be checked from this kit. The fixed test set of 110 pictures was also used to choose between versions, so it is not an independent test.
-- Files are still marked DRAFT.
 
 ## Cost of the commercial model
 

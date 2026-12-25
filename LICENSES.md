@@ -2,8 +2,6 @@
 
 Copyright 2026 Canter Intelligence LLC
 
-DRAFT. Each line is to be checked against its source before release.
-
 ## What is in this kit
 
 | Part | License | Note |
