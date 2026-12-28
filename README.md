@@ -2,7 +2,7 @@
 
 Colic is one of the leading causes of death in horses, and catching it often still comes down to luck: someone happening to glance at the right stall at the right moment and recognizing that something is off. Zoka is an open source posture model from Canter Intelligence built to change that. By watching a horse at night and whenever the owner cannot be there in person, the toolkit around it is built to learn what normal looks like for that individual animal, with the potential to flag early shifts in behavior before they become an emergency.
 
-The project is named for Zoë Mondorf, a young professional equestrian athlete, and Beka, who caught a colic episode in my horse, Roman, in time to get the vet out and get him to the veterinary teaching hospital at Oregon State University. Without them, he almost certainly would have died. That day made one thing clear: catching the earliest signs is everything. Zoka is designed to be a tireless extra set of eyes on the stall, never replacing barn staff or a final night check, just adding a quiet layer of protection that can catch what a passing owner, rider, or barn hand might miss.
+The project is named for Zoë Mondorf, a young professional equestrian athlete, and Rebekah Swan, who caught a colic episode in my horse, Roman, in time to get the vet out and get him to the veterinary teaching hospital at Oregon State University. Without them, he almost certainly would have died. That day made one thing clear: catching the earliest signs is everything. Zoka is designed to be a tireless extra set of eyes on the stall, never replacing barn staff or a final night check, just adding a quiet layer of protection that can catch what a passing owner, rider, or barn hand might miss.
 
 ## What Zoka is
 
